@@ -970,7 +970,7 @@ a:is(:hover, :focus-visible) .link-icon,
 .local-analysis .metric-label { font-size: 14px; }
 .local-analysis .metric-values { font-size: 18px; font-weight: 600; }
 .health-trend { stroke: var(--complete); stroke-width: 2.6; }
-.reaction-smile { transform-origin: 287px 81px; vector-effect: non-scaling-stroke; }
+.reaction-smile { transform-origin: 287.8px 78.4px; vector-effect: non-scaling-stroke; }
 .power-up { fill: var(--ecg); stroke: none; }
 .power-up g:first-child { --drift: 9px; }
 .power-up g:last-child { --drift: -9px; }

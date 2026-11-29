@@ -156,7 +156,9 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   smartphone to their home PC. Both devices and the one-way arrow remain
   visible in the still diagram. The planned sync uses no cloud service. A
   seated person sees two example results on the monitor: heart rate from
-  the ECG and breathing rate from the respiratory trace. After the traces
+  the ECG and breathing rate from the respiratory trace. The cartoon has
+  an oval head and two dot eyes facing the monitor. One foot reaches forward
+  and the other tucks back, so both legs are visible. After the traces
   and rates appear, a simulated health trend rises. The person's neutral
   mouth curves into a smile and three small red plus signs float up around
   their head. The still diagram shows the readings, rising trend, smile and
