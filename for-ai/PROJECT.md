@@ -168,9 +168,10 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   institute wordmarks and keep them legible in both themes. Show affiliations
   without wordmarks as named links. Opening a profile enlarges its portrait and
   text, and reveals its biography, publications or projects where available.
-  The site's Pretext pass recalculates text heights as the card grows. Native
-  disclosures stay usable without JavaScript. The card surface also toggles the
-  disclosure while links remain independent. Above 680 CSS px the cards appear
+  Pretext measures the target text layout before the card and its visible
+  content morph into place. The border glows cyclically under a mouse pointer
+  when motion is allowed. The card surface toggles the disclosure, and links
+  remain independent. Native disclosures stay usable without JavaScript. Above 680 CSS px the cards appear
   in two aligned pairs, and the selected card takes more of its row's width.
   On narrower screens the profiles stack and the selected card grows vertically.
   Keep the cards in reading order and allow one open profile at a time.
@@ -194,6 +195,17 @@ or selected detail, lay out the three foundation cards in one row, and pair
 milestone text with its illustration. On short landscape screens, use the
 measured bottom menu height to size the map and let open details grow in the
 page flow.
+
+## Motion
+
+Use [PowerPoint Morph](https://support.microsoft.com/en-us/powerpoint/morph-transition-tips-and-tricks)
+as the reference for every animated transition between interface states.
+Match persistent elements across states and interpolate their position, size,
+and styling from the rendered starting layout to the destination. Fade content
+that enters or exits, and animate affected neighbors as part of the same
+transition. Use the real destination layout for responsive measurements.
+With reduced motion, apply the destination state immediately. Signal playback,
+illustration loops, and hover emphasis retain their own timing while displayed.
 
 ## Architecture and ownership
 

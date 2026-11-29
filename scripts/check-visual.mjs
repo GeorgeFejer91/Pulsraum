@@ -706,6 +706,76 @@ async function checkTopicTeam(details, topic, { english = false, measured = true
     (!measured || row.measured) && row.translated === english), `${topic} must show readable, localized profiles beside portraits`);
 }
 
+async function checkTeamMorph(browser, name, viewport, phone = false) {
+  const page = await browser.newPage({ viewport, hasTouch: phone, isMobile: phone, reducedMotion: 'no-preference' });
+  try {
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
+    const card = page.locator('#team .person').first();
+    const summary = card.locator('summary');
+    await card.scrollIntoViewIfNeeded();
+    if (!phone) {
+      await card.hover();
+      const shadows = await card.evaluate(async profile => {
+        const pulse = profile.getAnimations().find(animation => animation.animationName === 'profile-border-glow');
+        if (!pulse || pulse.effect.getTiming().iterations !== Infinity) {
+          throw Error('The hovered card border must glow in a repeating cycle');
+        }
+        pulse.pause();
+        await pulse.ready;
+        return [0, .5].map(phase => {
+          pulse.currentTime = pulse.effect.getTiming().duration * phase;
+          return getComputedStyle(profile).boxShadow;
+        });
+      });
+      assert.notEqual(...shadows, 'Border glow must brighten within each cycle');
+      await card.screenshot({ path: `${screenshots}/${name}-team-glow.png` });
+      await page.mouse.move(0, 0);
+      assert.equal(await card.evaluate(profile => profile.getAnimations().length), 0, 'The pulse stops on pointer exit');
+    }
+
+    const before = await card.boundingBox();
+    if (phone) await card.locator('.portrait').tap();
+    else await summary.press('Enter');
+    await page.waitForFunction(() => document.getAnimations().some(animation =>
+      animation.effect.pseudoElement?.startsWith('::view-transition-group(')));
+    const after = await card.boundingBox();
+    const frames = await page.evaluate(async ({ before, after }) => {
+      const animations = document.getAnimations().filter(animation =>
+        animation.effect.pseudoElement?.startsWith('::view-transition-'));
+      const sameSize = (frame, box) => ['width', 'height'].every(key =>
+        Math.abs(parseFloat(frame[key]) - box[key]) < 1);
+      const morph = animations.find(animation => {
+        const keyframes = animation.effect.getKeyframes();
+        return sameSize(keyframes[0], before) && sameSize(keyframes.at(-1), after);
+      });
+      if (!morph) throw Error('The same card must morph from its compact size to its expanded size');
+      for (const animation of animations) animation.pause();
+      await Promise.all(animations.map(animation => animation.ready));
+      const duration = morph.effect.getTiming().duration;
+      for (const animation of animations) animation.currentTime = duration / 2;
+      const pseudo = morph.effect.pseudoElement.replace('match-element',
+        morph.animationName.slice('-ua-view-transition-group-anim-'.length));
+      const painted = getComputedStyle(document.documentElement, pseudo);
+      return { width: parseFloat(painted.width), height: parseFloat(painted.height) };
+    }, { before, after });
+    assert.ok(before.height < frames.height && frames.height < after.height, 'The border must grow through an intermediate height');
+    if (!phone) assert.ok(before.width < frames.width && frames.width < after.width, 'The border must also widen through an intermediate width');
+    await page.screenshot({ path: `${screenshots}/${name}-team-morph.png` });
+    await page.evaluate(() => document.getAnimations().filter(animation =>
+      animation.effect.pseudoElement?.startsWith('::view-transition-')).forEach(animation => animation.finish()));
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await summary.press('Escape');
+    assert.ok(await card.locator('.person-extra').isHidden());
+    assert.ok(await summary.evaluate(control => control === document.activeElement));
+    assert.equal(await page.locator('html:active-view-transition').count(), 0, 'Reduced motion must apply the profile state immediately');
+    console.log(`${name} ${viewport.width}px team morph: passed`);
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkTeamExpansion(page, phone, mode, { width, height }) {
   const profiles = page.locator('#team .person');
   assert.equal(await profiles.count(), 4);
@@ -1308,6 +1378,7 @@ try {
   const browser = await chromium.launch();
   try {
     await checkOverviewAutoplay(browser);
+    await checkTeamMorph(browser, 'chromium', { width: 1440, height: 900 });
     await checkPage(browser, 'chromium', 320, 568);
     await checkPage(browser, 'chromium', 390, 640);
     await checkPage(browser, 'chromium', 390, 932);
@@ -1325,6 +1396,7 @@ try {
   }
   const safari = await webkit.launch();
   try {
+    await checkTeamMorph(safari, 'webkit', { width: 390, height: 844 }, true);
     await checkPage(safari, 'webkit', 390, 844);
     await checkPage(safari, 'webkit', 844, 390);
     await checkPage(safari, 'webkit', 390, 844, 'dark');

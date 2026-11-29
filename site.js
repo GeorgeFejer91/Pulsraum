@@ -138,19 +138,43 @@ languageToggle.addEventListener('change', () => {
 languageToggle.closest('label').hidden = false;
 measure();
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const team = document.querySelector('#team');
+const canMorphProfiles = typeof document.startViewTransition === 'function' &&
+  CSS.supports('selector(:active-view-transition-type(team-profile))') &&
+  CSS.supports('view-transition-name: match-element') && CSS.supports('view-transition-class: profile-content');
+let profileMorph;
+
+function changeProfile(disclosure, close = false) {
+  const update = () => {
+    disclosure.open = !close && !disclosure.open;
+    if (close) disclosure.querySelector('summary').focus();
+    measure();
+  };
+  if (reducedMotion.matches || !canMorphProfiles) {
+    update();
+    return;
+  }
+  const transition = document.startViewTransition({ update, types: ['team-profile'] });
+  profileMorph = transition;
+  // A fresh interaction or viewport change can skip the snapshots.
+  transition.ready.catch(() => {});
+  transition.finished.then(() => {
+    if (profileMorph === transition) profileMorph = undefined;
+  });
+}
+
 team.addEventListener('click', event => {
   const profile = event.target.closest('.person');
-  if (!profile || event.target.closest('a, summary, .person-extra') || !getSelection().isCollapsed) return;
-  const disclosure = profile.querySelector('.person-details');
-  disclosure.open = !disclosure.open;
+  const summary = event.target.closest('summary');
+  if (!profile || event.target.closest('a, .person-extra') || (!summary && !getSelection().isCollapsed)) return;
+  event.preventDefault();
+  changeProfile(profile.querySelector('.person-details'));
 });
 team.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
   const disclosure = event.target.closest('.person')?.querySelector('.person-details[open]');
-  if (!disclosure) return;
-  disclosure.open = false;
-  disclosure.querySelector('summary').focus();
+  if (disclosure) changeProfile(disclosure, true);
 });
 
 const signalPanel = details.querySelector('.signal-panel');
@@ -165,7 +189,6 @@ const mapSignals = signalRows.map(row => {
     wave: map.querySelector(`.map-wave${channel}`),
   };
 });
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const spokes = Object.keys(spokeAngles).map(id => cloudNodes.find(node => node.getAttribute('aria-controls') === id));
 let titleMorph;
 let detailReveal;
@@ -270,6 +293,7 @@ reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) {
     titleMorph?.cancel();
     detailReveal?.cancel();
+    profileMorph?.skipTransition();
   }
   scheduleNextTopic();
 });

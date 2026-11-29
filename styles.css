@@ -423,6 +423,57 @@ a:is(:hover, :focus-visible) .link-icon,
   border-color: var(--ink);
 }
 [data-text-measurement="ready"] .person { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .team-row > .person:hover { border-color: var(--focus); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .team-row > .person:hover { animation: profile-border-glow 2.4s ease-in-out infinite; }
+}
+@keyframes profile-border-glow {
+  0%, 100% {
+    border-color: color-mix(in srgb, var(--focus) 35%, var(--box-rule));
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 32%, transparent),
+      0 0 14px color-mix(in srgb, var(--focus) 35%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(team-profile) { view-transition-name: none; }
+  :root:active-view-transition-type(team-profile) .team-row > .person {
+    view-transition-name: match-element;
+    view-transition-class: profile-box;
+  }
+  :root:active-view-transition-type(team-profile) :is(.person-heading > *, .person-description,
+    .profile-links, .affiliations, .person-details > summary, .site-footer) {
+    view-transition-name: match-element;
+    view-transition-class: profile-content;
+  }
+  :root:active-view-transition-type(team-profile) .person-extra { view-transition-name: match-element; }
+  :root:active-view-transition-type(team-profile) .site-header nav {
+    view-transition-name: profile-navigation;
+    view-transition-class: profile-content;
+  }
+  :root:active-view-transition-type(team-profile)::view-transition-group(*) {
+    animation-duration: .62s;
+    animation-timing-function: ease-in-out;
+  }
+  :root:active-view-transition-type(team-profile)::view-transition-group(profile-navigation) { z-index: 1; }
+  ::view-transition-old(.profile-box), ::view-transition-new(.profile-box) {
+    height: 100%;
+    object-fit: fill;
+  }
+  /* One image per shared element keeps moving text and icons sharp. */
+  ::view-transition-old(.profile-content) { visibility: hidden; animation: none; }
+  ::view-transition-new(.profile-content) {
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: normal;
+    animation: none;
+  }
+}
 .person-heading {
   display: grid;
   grid-template-columns: min(var(--portrait-size), 30cqi) minmax(0, max-content);
