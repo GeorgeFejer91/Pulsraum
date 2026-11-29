@@ -51,7 +51,8 @@ sections at desktop and phone sizes in light and dark themes. Check each
 [architecture and ownership](./PROJECT.md#architecture-and-ownership). Check
 the circular cloud on desktop and phone. Open each node’s details, switch
 between signals, open both at the hub, and check dismissal and focus.
-Verify the rotating nodes, upright labels and reduced-motion states. Confirm
+Verify the rotating nodes, upright icons, wheel controls with localized
+accessible names, absence of visible wheel labels, and reduced-motion states. Confirm
 the wheel advances after 15 seconds, follows the selected topic after a click,
 and preserves focus and scroll during autoplay. Review the title at rest,
 midway through the morph and in its compact position. Check that both

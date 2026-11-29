@@ -213,14 +213,12 @@ async function checkMapMotion(map) {
         }
         await paint();
         const frame = figure.getBoundingClientRect();
-        for (const part of node.querySelectorAll('[data-measure], .map-icon')) {
-          const r = part.getBoundingClientRect();
-          if (!r.width || !r.height) continue;
-          if (r.left < frame.left - 1 || r.right > frame.right + 1 ||
-              r.top < frame.top - 1 || r.bottom > frame.bottom + 1) throw Error('Floating labels and icons must fit inside the map');
+        const icon = node.querySelector('.map-icon').getBoundingClientRect();
+        if (icon.left < frame.left - 1 || icon.right > frame.right + 1 ||
+            icon.top < frame.top - 1 || icon.bottom > frame.bottom + 1) {
+          throw Error('Floating icons must fit inside the map');
         }
         const isHub = node.classList.contains('map-hub');
-        const icon = node.querySelector('.map-icon').getBoundingClientRect();
         for (const path of isHub ? paths : [paths[nodes.indexOf(node) - 1]]) {
           const point = path.getPointAtLength(isHub ? path.getTotalLength() : 0).matrixTransform(path.getScreenCTM());
           const offset = Math.hypot(point.x - (icon.left + icon.width / 2), point.y - (icon.top + icon.height / 2));
@@ -404,11 +402,10 @@ async function checkLayout(page) {
         issues.push('Each concept needs its own visible SVG symbol');
       }
       const box = node.getBoundingClientRect();
-      const label = node.querySelector('[data-measure]');
       // A rotated 44px target can lose a fraction of a pixel in its bounding rect.
       const touchTargetFits = box.width >= 43.99 && box.height >= 43.99;
-      if ((!map.classList.contains('compact-labels') && label.scrollWidth > label.clientWidth + 1) || !touchTargetFits) {
-        issues.push('Each concept needs a readable label and a full touch target');
+      if (!touchTargetFits) {
+        issues.push('Each concept needs a full touch target');
       }
       if (boxes.some(b => box.left < b.right - 1 && box.right > b.left + 1 && box.top < b.bottom - 1 && box.bottom > b.top + 1)) {
         issues.push('The suite and its five concepts must remain distinct');
@@ -427,13 +424,10 @@ async function checkLayout(page) {
       }
     }
     const frame = map.getBoundingClientRect();
-    const visibleParts = map.classList.contains('compact-labels') ? '.map-icon' : '.map-icon, [data-measure]';
-    const items = [...map.querySelectorAll(visibleParts)].map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
-    for (const [i, item] of items.entries()) {
-      if (item.left < frame.left - 1 || item.right > frame.right + 1 || item.bottom > frame.bottom + 1 ||
-          items.slice(0, i).some(b => item.left < b.right - 1 && item.right > b.left + 1 &&
-            item.top < b.bottom - 1 && item.bottom > b.top + 1)) {
-        issues.push('Map labels and pictograms must fit without overlapping');
+    for (const item of boxes) {
+      if (item.left < frame.left - 1 || item.right > frame.right + 1 ||
+          item.top < frame.top - 1 || item.bottom > frame.bottom + 1) {
+        issues.push('The map must contain all six icons');
       }
     }
     for (const section of document.querySelectorAll('main > section:not(#projekt)')) {
@@ -544,6 +538,17 @@ async function checkNavigation(page, phone) {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
+async function checkWheelLabels(map, { english = false, role = 'button' } = {}) {
+  assert.equal((await map.locator('.map-wheel').innerText()).trim(), '', 'The animation wheel must show no written labels');
+  assert.equal(await map.locator('svg text:visible').count(), 0, 'Wheel icons must contain no visible lettering');
+  const names = english
+    ? ['Pulsraum, open software suite', 'Open Source', 'Breathing', 'On-device data', 'ECG', 'Creative biofeedback']
+    : ['Pulsraum, offene Software-Suite', 'Open Source', 'Atmung', 'Lokale Daten', 'EKG', 'Kreatives Biofeedback'];
+  for (const name of names) {
+    assert.equal(await map.getByRole(role, { name, exact: true }).count(), 1, `The wheel needs a control named ${name}`);
+  }
+}
+
 async function checkOverviewAutoplay(browser) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   try {
@@ -553,6 +558,7 @@ async function checkOverviewAutoplay(browser) {
     await page.goto(url);
     await page.locator('.hero.in-view').waitFor();
     const hero = page.locator('.hero');
+    await checkWheelLabels(hero.locator('.idea-map'));
     const title = hero.locator('h1');
     const details = hero.locator('.overview-details');
     const selection = () => hero.locator('button[aria-expanded="true"]').getAttribute('aria-controls', { timeout: 1000 });
@@ -589,6 +595,8 @@ async function checkOverviewAutoplay(browser) {
     }
 
     await page.clock.runFor(14000);
+    // The virtual timer advances faster than the browser paints the wheel transition.
+    await hero.locator('.map-wheel').evaluate(wheel => Promise.all(wheel.getAnimations().map(animation => animation.finished)));
     const ecg = await hero.locator('button.signal-ecg .map-icon').boundingBox();
     await page.mouse.click(ecg.x + ecg.width / 2, ecg.y + ecg.height / 2);
     assert.equal(await selection(), 'herzsignal', 'Clicking a topic must select it immediately');
@@ -787,6 +795,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     const map = page.locator('.idea-map');
     const details = page.locator('.overview-details');
     const hub = map.locator('.map-hub');
+    await checkWheelLabels(map, { role: mode === 'no-js' ? 'link' : 'button' });
     if (mode !== 'no-js') {
       await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
       assert.ok(await details.isHidden());
@@ -931,9 +940,9 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         const matrix = new DOMMatrix(getComputedStyle(wheel).transform);
         if (Math.abs(matrix.b) < .1) throw Error('Choosing ECG must turn the cloud toward its detail');
         const node = wheel.querySelector('button.signal-ecg');
-        const labelRotation = parseFloat(getComputedStyle(node).rotate) * Math.PI / 180;
-        if (Math.cos(Math.atan2(matrix.b, matrix.a) + labelRotation) < .999)
-          throw Error('The node labels must remain upright as the cloud turns');
+        const iconRotation = parseFloat(getComputedStyle(node).rotate) * Math.PI / 180;
+        if (Math.cos(Math.atan2(matrix.b, matrix.a) + iconRotation) < .999)
+          throw Error('The icons must remain upright as the cloud turns');
       });
       await details.locator('button.close-topic').press('Enter');
       await hub.press('Enter');
@@ -1111,7 +1120,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.equal(await institute.getAttribute('title'), 'Max Planck Institute for Human Development');
       assert.equal(await affiliations.getByRole('link', { name: 'University of Konstanz' })
         .getAttribute('href'), 'https://www.uni-konstanz.de/en/');
-      const creative = page.locator('.idea-map').getByRole('button', { name: 'Creative biofeedback' });
+      await checkWheelLabels(map, { english: true });
+      const creative = map.getByRole('button', { name: 'Creative biofeedback' });
       assert.equal(await creative.getAttribute('aria-controls'), 'kreatives-biofeedback');
       if (phone) await creative.tap();
       else await creative.press('Enter');

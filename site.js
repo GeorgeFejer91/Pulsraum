@@ -9,12 +9,15 @@ const hero = document.querySelector('.hero');
 const map = hero.querySelector('.idea-map');
 const details = hero.querySelector('.overview-details');
 const title = hero.querySelector('h1');
+const topicHint = hero.querySelector('.topic-hint');
 const closeTopic = details.querySelector('button.close-topic');
 // Without enhancement these same nodes are ordinary links to the complete text.
 const cloudNodes = [...map.querySelectorAll('a')].map(link => {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = link.className;
+  button.setAttribute('aria-label', link.getAttribute('aria-label'));
+  if (link.dataset.enAriaLabel) button.dataset.enAriaLabel = link.dataset.enAriaLabel;
   button.setAttribute('aria-controls', link.hash.slice(1));
   button.setAttribute('aria-expanded', 'false');
   button.append(...link.childNodes);
@@ -27,9 +30,8 @@ const overviewOption = new Option('Übersicht', '');
 overviewOption.dataset.en = 'Overview';
 select.add(overviewOption);
 for (const node of cloudNodes) {
-  const label = node.querySelector('[data-measure]');
-  const option = new Option(label.textContent, node.getAttribute('aria-controls'));
-  if (label.dataset.en) option.dataset.en = label.dataset.en;
+  const option = new Option(node.getAttribute('aria-label'), node.getAttribute('aria-controls'));
+  if (node.dataset.enAriaLabel) option.dataset.en = node.dataset.enAriaLabel;
   select.add(option);
 }
 const translations = [];
@@ -69,13 +71,11 @@ let turn = 0;
 const elements = [...document.querySelectorAll('[data-measure]')];
 function measure() {
   const navHeight = navigation.offsetHeight;
-  // Short screens can leave less room for labels below the outer pictograms.
-  const compact = cloudNodes.some(node => parseFloat(getComputedStyle(node).lineHeight) * 15 > map.clientWidth);
+  const showPicker = parseFloat(getComputedStyle(topicHint).fontSize) * 18 > map.clientWidth;
   const measurements = new Map();
   for (const element of elements) {
     const css = getComputedStyle(element);
     const padding = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight);
-    // CSS layout widths stay stable as the cloud scales and the nodes drift.
     const width = (parseFloat(css.width) || element.offsetWidth) - padding;
     if (width <= 0 || !element.getClientRects().length) continue;
     const font = `${css.fontStyle} ${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
@@ -92,23 +92,10 @@ function measure() {
     const stats = measureLineStats(entry.prepared, width);
     const lineHeight = Number.parseFloat(css.lineHeight);
     measurements.set(element, {
-      height: stats.lineCount * lineHeight, width: Math.max(width, stats.maxLineWidth) + padding,
+      height: stats.lineCount * lineHeight,
       lines: stats.lineCount, natural: entry.natural,
     });
   }
-  // Reserve room for each wrapped label as the circles drift.
-  const travel = cloudNodes.map(node => {
-    const icon = parseFloat(getComputedStyle(node.querySelector('.map-icon')).width);
-    const labels = [...node.querySelectorAll('[data-measure]')].map(el => measurements.get(el));
-    const width = Math.max(icon, ...labels.map(label => label?.width ?? 0));
-    const height = labels.reduce((sum, label) => sum + (label?.height ?? 0), 0);
-    const clearance = Math.max(0, map.clientWidth * .27 - icon - height);
-    return {
-      x: Math.min(icon * .22, Math.max(3, (map.clientWidth * .32 - width) / 2)),
-      up: Math.min(icon * .18, Math.max(4, clearance / 2)),
-      down: Math.min(icon * .18, Math.max(4, clearance / 2)),
-    };
-  });
   // The CSS layout decides where the selected spoke faces, including after reflow.
   const id = selected?.getAttribute('aria-controls');
   const facing = Number(getComputedStyle(hero).getPropertyValue('--topic-facing'));
@@ -120,19 +107,13 @@ function measure() {
     turn = nextTurn;
     map.style.setProperty('--turn', turn + 'deg');
   }
-  map.classList.toggle('compact-labels', compact);
-  picker.hidden = !compact;
+  picker.hidden = !showPicker;
   root.style.setProperty('--navigation-block-size', `${navHeight}px`);
   for (const [element, size] of measurements) {
     element.style.minHeight = `${size.height}px`;
     if (element.dataset.measuredLines !== String(size.lines)) element.dataset.measuredLines = size.lines;
     if (element.dataset.measuredWidth !== String(size.natural)) element.dataset.measuredWidth = size.natural;
   }
-  cloudNodes.forEach((node, i) => {
-    for (const [axis, distance] of Object.entries(travel[i])) {
-      node.style.setProperty(`--drift-${axis}`, `${distance.toFixed(1)}px`);
-    }
-  });
   root.dataset.textMeasurement = 'ready';
 }
 let frame;
@@ -141,7 +122,6 @@ const observer = new ResizeObserver(() => {
   frame = requestAnimationFrame(measure);
 });
 elements.forEach(element => observer.observe(element));
-cloudNodes.forEach(node => observer.observe(node));
 observer.observe(map);
 observer.observe(hero);
 observer.observe(navigation);

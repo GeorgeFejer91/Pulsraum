@@ -70,8 +70,10 @@ nodes in the overview and separate boxes for foundations, milestones and people.
 
 - **Auf einen Blick** connects five illustrated concepts to the planned open
   software suite on both desktop and phone. Open source, breathing, local data,
-  ECG and creative biofeedback sit inside one dashed circle. Choosing a node
-  turns the cloud toward its inline explanation while the labels stay upright.
+  ECG and creative biofeedback sit inside one dashed circle. The five nodes
+  and central suite use icons with accessible names in German and English.
+  Choosing a node turns the cloud toward its inline explanation while the
+  icons stay upright.
   The visible overview advances through the five spokes every 15 seconds
   and starts a fresh countdown after a manual selection. It preserves keyboard
   focus and scroll position, and honors reduced motion. On desktop, the title
@@ -90,8 +92,8 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   The SVG symbols in `assets/illustrations/overview-icons.svg` were traced from
   `artwork/overview-pictograms.png`. The whole map expands and contracts in
   time with the breathing trace, while all five nodes and the central suite
-  float at individual horizontal and vertical speeds. Pretext measures the
-  labels on layout and language changes to reserve room for their travel.
+  float at individual horizontal and vertical speeds. Drift distances scale
+  with the icons.
   Every spoke follows the geometric centers of its node and the hub as they
   float. The ECG plot and spoke share the same NeuroKit2
   samples and playback clock. A canvas sized to the spoke draws the signal
