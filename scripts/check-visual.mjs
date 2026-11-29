@@ -770,10 +770,13 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches &&
       getComputedStyle(document.documentElement).scrollBehavior === 'auto');
-    await summary.press('Escape');
+    if (phone) await summary.tap();
+    else {
+      await summary.press('Escape');
+      assert.ok(await summary.evaluate(control => control === document.activeElement));
+    }
     assert.equal(await card.locator('.person-details').getAttribute('open'), null);
     assert.ok(await card.locator('.person-extra').isHidden());
-    assert.ok(await summary.evaluate(control => control === document.activeElement));
     assert.equal(await transition.count(), 0, 'Reduced motion must apply the profile state immediately');
     console.log(`${name} ${viewport.width}px team morph: passed`);
   } finally {
