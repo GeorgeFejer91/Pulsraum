@@ -94,9 +94,9 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   float at individual horizontal and vertical speeds. Drift distances scale
   with the icons.
   Every spoke follows the geometric centers of its node and the hub as they
-  float. The ECG plot and spoke share the same NeuroKit2
-  samples and playback clock. A canvas sized to the spoke draws the signal
-  from the ECG node toward the suite along the moving spoke.
+  float. The breathing and ECG spokes each draw the same NeuroKit2 samples as
+  their scrolling plot and share its playback clock. The waveforms travel from
+  the lung and heart icons toward the suite along their moving spokes.
   The breathing trace sits above the ECG. The lungs expand and contract with it,
   and the heart pulses as each R peak arrives at the right edge. Each row
   shows its source and simulated rate. Reduced-motion and JavaScript-free

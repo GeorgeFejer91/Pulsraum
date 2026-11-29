@@ -156,7 +156,15 @@ team.addEventListener('keydown', event => {
 const signalPanel = details.querySelector('.signal-panel');
 const signalRows = [...signalPanel.querySelectorAll('.signal-figure')];
 const articles = [...details.querySelectorAll(':scope > article')];
-const heart = map.querySelector('.signal-ecg .organ-motion');
+const mapSignals = signalRows.map(row => {
+  const channel = row.matches('.signal-resp') ? '.signal-resp' : '.signal-ecg';
+  return {
+    trace: row.querySelector('.signal-trace'),
+    organ: map.querySelector(`${channel} .organ-motion`),
+    curve: map.querySelector(`.map-spoke${channel}`),
+    wave: map.querySelector(`.map-wave${channel}`),
+  };
+});
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const spokes = Object.keys(spokeAngles).map(id => cloudNodes.find(node => node.getAttribute('aria-controls') === id));
 let titleMorph;
@@ -178,10 +186,9 @@ function scheduleNextTopic() {
 }
 
 function alignSignalClocks() {
-  for (const row of signalRows) {
-    const source = map.querySelector(row.classList.contains('signal-resp') ?
-      '.signal-resp .organ-motion' : '.signal-ecg .organ-motion').getAnimations()[0];
-    const plot = row.querySelector('.signal-trace').getAnimations()[0];
+  for (const { organ, trace } of mapSignals) {
+    const source = organ.getAnimations()[0];
+    const plot = trace.getAnimations()[0];
     if (!source || !plot) continue;
     if (source.startTime != null && source.playState === 'running') plot.startTime = source.startTime;
     else if (source.currentTime != null) plot.currentTime = source.currentTime;
@@ -291,12 +298,12 @@ function createBreathAnimation(rig) {
 
 function trackMapSpokes() {
   const links = map.querySelector('.map-links');
-  const wave = map.querySelector('.map-ecg-wave');
   const [hub, ...icons] = cloudNodes.map(node => node.querySelector('.map-icon'));
   const branches = [...links.querySelectorAll('.map-spoke')].map((path, i) => {
     const start = path.getPointAtLength(0);
     const end = path.getPointAtLength(path.getTotalLength());
-    return { path, icon: icons[i], start, dx: end.x - start.x, dy: end.y - start.y };
+    const wave = mapSignals.find(signal => signal.curve === path)?.wave;
+    return { path, wave, icon: icons[i], start, dx: end.x - start.x, dy: end.y - start.y };
   });
   let frame;
 
@@ -311,7 +318,7 @@ function trackMapSpokes() {
     const starts = branches.map(({ icon }) => center(icon));
     const sx = links.clientWidth / links.viewBox.baseVal.width;
     const sy = links.clientHeight / links.viewBox.baseVal.height;
-    branches.forEach(({ path, start, dx, dy }, i) => {
+    branches.forEach(({ path, wave, start, dx, dy }, i) => {
       const target = starts[i];
       const x = end.x - target.x, y = end.y - target.y;
       const spanSquared = dx * dx + dy * dy;
@@ -321,7 +328,7 @@ function trackMapSpokes() {
       const e = target.x - a * start.x + b * start.y;
       const f = target.y - b * start.x - a * start.y;
       path.setAttribute('transform', `matrix(${a} ${b} ${-b} ${a} ${e} ${f})`);
-      if (path.classList.contains('signal-ecg')) {
+      if (wave) {
         wave.style.transform = `matrix(${a}, ${b * sy / sx}, ${-b * sx / sy}, ${a}, ${e * sx}, ${f * sy})`;
       }
     });
@@ -333,8 +340,10 @@ function trackMapSpokes() {
     if (hero.classList.contains('in-view') && !reducedMotion.matches && !document.hidden) {
       frame = requestAnimationFrame(align);
     } else {
-      for (const { path } of branches) path.removeAttribute('transform');
-      wave.style.transform = '';
+      for (const { path, wave } of branches) {
+        path.removeAttribute('transform');
+        if (wave) wave.style.transform = '';
+      }
     }
   }
   reducedMotion.addEventListener('change', sync);
@@ -343,8 +352,8 @@ function trackMapSpokes() {
 }
 
 // Sample the connector once per layout. Its normals are in screen pixels so a
-// heartbeat stays legible when the SVG viewBox stretches on a narrow phone.
-function mapEcgStations(curve, sx, sy, left, top) {
+// waveform stays legible when the SVG viewBox stretches on a narrow phone.
+function mapSignalStations(curve, sx, sy, left, top) {
   const length = curve.getTotalLength();
   const positions = Array.from({ length: 241 }, (_, i) => curve.getPointAtLength(length * i / 240));
   return positions.map(({ x, y }, i) => {
@@ -357,17 +366,21 @@ function mapEcgStations(curve, sx, sy, left, top) {
   });
 }
 
-async function animateMapEcg(reducedMotion) {
-  const wave = document.querySelector('.map-ecg-wave');
+async function animateMapSignals() {
+  const source = mapSignals[0].trace.querySelector('use').getAttribute('href');
+  const response = await fetch(source);
+  if (!response.ok) throw Error('Could not load the signal samples');
+  const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+  for (const signal of mapSignals) {
+    const id = signal.trace.querySelector('use').getAttribute('href').split('#')[1];
+    animateMapSignal(signal, svg.getElementById(id).points);
+  }
+}
+
+function animateMapSignal({ wave, curve, trace, organ }, points) {
   const ctx = wave.getContext('2d');
   if (!ctx) return;
-  const curve = document.querySelector('.map-spoke.signal-ecg');
-  const trace = document.querySelector('.signal-figure.signal-ecg .signal-trace');
-  const source = new URL(trace.querySelector('use').getAttribute('href'), document.baseURI);
-  const response = await fetch(source);
-  if (!response.ok) throw Error('Could not load the ECG samples');
-  const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
-  const samples = Array.from(svg.getElementById(source.hash.slice(1)).points, ({ x, y }) => ({ x, y }));
+  const samples = Array.from(points, ({ x, y }) => ({ x, y }));
   const period = samples.at(-1).x;
   const rightEdge = period / 2;
   const baseline = trace.querySelector('.signal-baseline').getPointAtLength(0).y;
@@ -381,12 +394,12 @@ async function animateMapEcg(reducedMotion) {
 
   function draw() {
     if (!clock) {
-      clock = heart.getAnimations()[0];
+      clock = organ.getAnimations()[0];
       cycleMs = clock?.effect.getTiming().duration;
     }
     const time = clock?.currentTime;
     if (time != null && stations.length) {
-      // The newest sample enters at the ECG node. At the hub the stream is
+      // The newest sample enters at the signal node. At the hub the stream is
       // half a plot-window older. Traverse backwards in space, forwards in time.
       const newest = rightEdge + ((time % cycleMs) / cycleMs) * period;
       let index = 0;
@@ -427,7 +440,7 @@ async function animateMapEcg(reducedMotion) {
     const left = Math.floor(bounds.x * sx) - gutter, top = Math.floor(bounds.y * sy) - gutter;
     const width = Math.ceil((bounds.x + bounds.width) * sx) + gutter - left;
     const height = Math.ceil((bounds.y + bounds.height) * sy) + gutter - top;
-    stations = mapEcgStations(curve, sx, sy, left, top);
+    stations = mapSignalStations(curve, sx, sy, left, top);
     Object.assign(wave.style, {
       left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`,
       transformOrigin: `${-left}px ${-top}px`,
@@ -456,7 +469,7 @@ if ('IntersectionObserver' in window) {
   const figure = rig.ownerSVGElement;
   const breath = createBreathAnimation(rig);
   const syncSpokes = trackMapSpokes();
-  animateMapEcg(reducedMotion).catch(() => {
+  animateMapSignals().catch(() => {
     // The original curved connection remains visible if the sample asset is unavailable.
   });
   function syncBreathPlayback() {

@@ -216,9 +216,6 @@ async function checkBreathingPhases(drawing) {
 
 async function checkMapMotion(map) {
   await map.evaluate(async figure => {
-    const wave = figure.querySelector('.map-ecg-wave');
-    const curve = figure.querySelector('.map-spoke.signal-ecg');
-    const trace = document.querySelector('.signal-figure.signal-ecg .signal-trace');
     const breath = figure.getAnimations()[0];
     const lungs = document.querySelector('.signal-resp .organ-motion').getAnimations()[0];
     const nodes = [...figure.querySelectorAll('.idea-node, .map-hub')];
@@ -264,11 +261,9 @@ async function checkMapMotion(map) {
     if (Math.abs(breath.startTime - lungs.startTime) > 1 || breath.effect.getTiming().duration !== lungs.effect.getTiming().duration) {
       throw Error('The whole map and lungs must share the breathing cycle');
     }
-    const ecg = figure.querySelector('.signal-ecg .organ-motion').getAnimations()[0];
-    const breathStart = breath.startTime, ecgStart = ecg.startTime;
+    const breathStart = breath.startTime;
     breath.pause();
-    ecg.pause();
-    await Promise.all([breath.ready, ecg.ready]);
+    await breath.ready;
     try {
       const duration = breath.effect.getTiming().duration;
       breath.currentTime = duration * .17;
@@ -277,37 +272,51 @@ async function checkMapMotion(map) {
       const full = figure.getBoundingClientRect();
       if (full.width < rest.width * 1.035 || full.height < rest.height * 1.035 ||
           Math.abs(full.x + full.width / 2 - rest.x - rest.width / 2) > 1) throw Error('The map must breathe around its center');
-
-      const source = trace.querySelector('use').getAttribute('href');
-      const svg = new DOMParser().parseFromString(await (await fetch(source)).text(), 'image/svg+xml');
-      const samples = Array.from(svg.getElementById('ecg').points);
-      const peak = samples.filter(p => p.x > 440 && p.x < 520).reduce((a, b) => a.y < b.y ? a : b);
-      const length = curve.getTotalLength();
-      const links = curve.ownerSVGElement;
-      const sx = links.clientWidth / links.viewBox.baseVal.width;
-      const sy = links.clientHeight / links.viewBox.baseVal.height;
-      function hasPeakAt(fraction) {
-        const distance = length * fraction;
-        const base = curve.getPointAtLength(distance);
-        const before = curve.getPointAtLength(distance - .5), after = curve.getPointAtLength(distance + .5);
-        const dx = (after.x - before.x) * sx, dy = (after.y - before.y) * sy;
-        const amplitude = (66 - peak.y) * .32 / Math.hypot(dx, dy);
-        const x = (base.x * sx - wave.offsetLeft + dy * amplitude) * wave.width / wave.clientWidth;
-        const y = (base.y * sy - wave.offsetTop - dx * amplitude) * wave.height / wave.clientHeight;
-        const pixels = wave.getContext('2d').getImageData(Math.round(x) - 2, Math.round(y) - 2, 5, 5).data;
-        return pixels.some((value, i) => i % 4 === 3 && value > 60);
-      }
-      for (const fraction of [.3, .7]) {
-        // A sample takes a quarter of the eight-beat loop to cross the whole spoke.
-        ecg.currentTime = ecg.effect.getTiming().duration * ((peak.x - 440) / 880 + fraction / 4);
-        await paint();
-        if (!hasPeakAt(fraction) || hasPeakAt(fraction - .075)) {
-          throw Error('The sampled R peak must travel from ECG toward the hub on the original curve');
-        }
-      }
     } finally {
-      ecg.startTime = ecgStart;
       breath.startTime = breathStart;
+    }
+
+    for (const channel of ['signal-resp', 'signal-ecg']) {
+      const wave = figure.querySelector(`.map-wave.${channel}`);
+      const curve = figure.querySelector(`.map-spoke.${channel}`);
+      const trace = document.querySelector(`.signal-figure.${channel} .signal-trace`);
+      const clock = figure.querySelector(`.idea-node.${channel} .organ-motion`).getAnimations()[0];
+      const start = clock.startTime;
+      clock.pause();
+      await clock.ready;
+      try {
+        const source = trace.querySelector('use').getAttribute('href');
+        const svg = new DOMParser().parseFromString(await (await fetch(source)).text(), 'image/svg+xml');
+        const samples = Array.from(svg.getElementById(source.split('#')[1]).points);
+        const baseline = trace.querySelector('.signal-baseline').getPointAtLength(0).y;
+        const peak = samples.filter(p => p.x > 440 && p.x < 520).reduce((a, b) => a.y < b.y ? a : b);
+        const length = curve.getTotalLength();
+        const links = curve.ownerSVGElement;
+        const sx = links.clientWidth / links.viewBox.baseVal.width;
+        const sy = links.clientHeight / links.viewBox.baseVal.height;
+        function hasPeakAt(fraction) {
+          const distance = length * fraction;
+          const base = curve.getPointAtLength(distance);
+          const before = curve.getPointAtLength(distance - .5), after = curve.getPointAtLength(distance + .5);
+          const dx = (after.x - before.x) * sx, dy = (after.y - before.y) * sy;
+          const amplitude = (baseline - peak.y) * .32 / Math.hypot(dx, dy);
+          const x = (base.x * sx - wave.offsetLeft + dy * amplitude) * wave.width / wave.clientWidth;
+          const y = (base.y * sy - wave.offsetTop - dx * amplitude) * wave.height / wave.clientHeight;
+          const pixels = wave.getContext('2d').getImageData(Math.round(x) - 2, Math.round(y) - 2, 5, 5).data;
+          return pixels.some((value, i) => i % 4 === 3 && value > 60);
+        }
+        for (const fraction of [.3, .7]) {
+          // A sample takes a quarter of its loop to cross the whole spoke.
+          clock.currentTime = clock.effect.getTiming().duration * ((peak.x - 440) / 880 + fraction / 4);
+          await paint();
+          const earlier = channel === 'signal-resp' ? 1 - fraction : fraction - .075;
+          if (!hasPeakAt(fraction) || hasPeakAt(earlier)) {
+            throw Error(`The sampled ${channel} peak must travel from its icon toward the hub`);
+          }
+        }
+      } finally {
+        clock.startTime = start;
+      }
     }
   });
 }
@@ -901,7 +910,9 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.ok(breathingPlot.y + breathingPlot.height <= ecgPlot.y && Math.abs(breathingPlot.x - ecgPlot.x) < 1 &&
       Math.abs(breathingPlot.width - ecgPlot.width) < 1, 'Both plots must stack with aligned edges');
     if (mode === 'no-js') await page.emulateMedia({ reducedMotion: 'no-preference' });
-    const wave = map.locator('.map-ecg-wave');
+    const wave = map.locator('.map-wave.signal-ecg');
+    const breathWave = map.locator('.map-wave.signal-resp');
+    assert.equal(await breathWave.count(), 1, 'The lung node must have its own breathing waveform');
     const pauseOptions = page.locator('label').filter({
       hasText: /Bewegung der Karte pausieren|Animationen pausieren|Pause map motion|Pause animations/i,
     });
@@ -909,6 +920,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.equal(await map.evaluate(el => el.getAnimations().length), 0);
     assert.equal(await map.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
     assert.ok(await wave.isHidden());
+    assert.ok(await breathWave.isHidden());
     for (const figure of await signals.all()) {
       const channel = await figure.evaluate(el => el.classList.contains('signal-resp') ? 'signal-resp' : 'signal-ecg');
       const organ = map.locator('.' + channel + ' .organ-motion');
@@ -996,6 +1008,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await page.waitForFunction(() => getComputedStyle(document.documentElement).scrollBehavior === 'smooth');
       await map.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await wave.waitFor({ state: 'visible' });
+      await breathWave.waitFor({ state: 'visible' });
       const ecgNode = map.locator('button.signal-ecg');
       const icon = await ecgNode.locator('.map-icon').boundingBox();
       await page.mouse.click(icon.x + icon.width / 2, icon.y + icon.height / 2);
@@ -1015,6 +1028,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await map.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await page.waitForFunction(el => el.getAnimations()[0]?.playState === 'running', await map.elementHandle());
       await checkMapMotion(map);
+      await map.screenshot({ path: `${screenshots}/${name}-${width}x${height}-map-signals.png` });
       for (const figure of await signals.all()) {
         await figure.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
         const strip = await figure.locator('.signal-trace').elementHandle();
