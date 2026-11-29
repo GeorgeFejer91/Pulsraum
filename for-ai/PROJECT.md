@@ -38,10 +38,9 @@ Current website update:
   The first two of five milestones are complete according to the project owner.
   The remaining milestones describe planned validation, local analysis, and
   home sleep measurement research.
-- [x] Align the four team profiles in a two-by-two grid with matching circular
-  portraits. Local Chromium and WebKit
-  checks measured the golden-ratio portrait and spacing proportions and
-  verified the narrow single-column layout in both languages and themes.
+- [x] Add compact, expandable team profiles. Each card shows a portrait,
+  project role, profile links and affiliations. Opening a card enlarges its
+  portrait and text, widens it in the desktop row, and reveals the full profile.
 - [x] Show the responsible team members below each overview topic and the hub.
   The rendered suite checks the visible assignments, bilingual descriptions,
   and portrait-and-text layout, including enlarged text and text spacing.
@@ -158,35 +157,23 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   mouth curves into a smile and three small red plus signs float up around
   their head. The still diagram shows the readings, rising trend, smile and
   plus signs together.
-- **Team** gives each member a separate profile box with available details
-  confirmed for publication. George's card uses the portrait from his academic
-  website and links to his website, Google Scholar, GitHub, LinkedIn, ORCID and X.
-  Use the same accessible SVG icon buttons for equivalent links on all four
-  cards. All hyperlinks have an icon or a wordmark and a hover and focus state.
-  His card identifies the Max Planck Institute for Human Development and the
-  University of Konstanz as his research affiliations. Each transparent SVG
-  includes the institution's emblem and lettering. Use the German or English
-  institute wordmark with the page language and the university's German mark
-  in both languages. Keep the marks legible against the profile in both themes.
-  Alex Cuthbertson’s card uses his supplied portrait and links to Zen Specs.
-  Dr. Alexandros Kastrinogiannis’s card includes his portrait, project role in
-  psychophysiology and immersive research, the Leipzig Max Planck Institute’s
-  localized wordmark, and links to LinkedIn, ORCID and a Google Scholar
-  publication search. George’s two Viscereality papers and Alexandros’s
-  selected publications each get a bordered box with the title, citation and
-  linked DOI or repository URN. Daniel Artamendi’s card uses his supplied
-  portrait, links to his professional profiles and displays three project
-  boxes in both languages. The four profiles form two equal-width
-  columns above 680 CSS px and stack in reading order at narrower sizes.
-  Cards share the same height within each row. Portraits and names align at
-  the top. The card inset is 1.618 times the grid gap, and each portrait takes
-  up 38.2% of the card’s inner width.
+- **Team** shows four compact profile cards with matching circular portraits,
+  project roles and summaries, icon link buttons and affiliations. Use localized
+  institute wordmarks and keep them legible in both themes. Show affiliations
+  without wordmarks as named links. Opening a profile enlarges its portrait and
+  text, and reveals its biography, publications or projects where available.
+  The site's Pretext pass recalculates text heights as the card grows. Native
+  disclosures stay usable without JavaScript. The card surface also toggles the
+  disclosure while links remain independent. Above 680 CSS px the cards appear
+  in two aligned pairs, and the selected card takes more of its row's width.
+  On narrower screens the profiles stack and the selected card grows vertically.
+  Keep the cards in reading order and allow one open profile at a time.
   A link in the footer opens GitHub for participation.
 
 Apply the [accordion stretch geometry](skills/uncodixfy-pretext/references/accordion-stretch.md)
 to content boxes. Center content groups on both axes within their boxes.
 In stretched cards, share extra height equally above, between and below peer
-groups. Anchor team profile contents at the top to align each row's portraits.
+groups. Keep the compact team headers at the top of their cards.
 For the affiliation row, equalize the visible gaps from the card edges
 and between the two full logos. Center each logo on its own row when they wrap.
 Center milestone copy and art within their cells below the corner markers.

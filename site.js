@@ -138,6 +138,21 @@ languageToggle.addEventListener('change', () => {
 languageToggle.closest('label').hidden = false;
 measure();
 
+const team = document.querySelector('#team');
+team.addEventListener('click', event => {
+  const profile = event.target.closest('.person');
+  if (!profile || event.target.closest('a, summary, .person-extra') || !getSelection().isCollapsed) return;
+  const disclosure = profile.querySelector('.person-details');
+  disclosure.open = !disclosure.open;
+});
+team.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const disclosure = event.target.closest('.person')?.querySelector('.person-details[open]');
+  if (!disclosure) return;
+  disclosure.open = false;
+  disclosure.querySelector('summary').focus();
+});
+
 const signalPanel = details.querySelector('.signal-panel');
 const signalRows = [...signalPanel.querySelectorAll('.signal-figure')];
 const articles = [...details.querySelectorAll(':scope > article')];

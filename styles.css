@@ -364,43 +364,76 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 .section-heading { margin-bottom: var(--box-gap); }
 
+.team-grid {
+  display: grid;
+  gap: var(--box-gap);
+}
+.team-row > .person {
+  --portrait-size: clamp(2.75rem, 20cqi, 4rem);
+  --name-size: 1.125rem;
+  --description-size: .9375rem;
+  --wordmark-size: 1.875rem;
+  grid-template-rows: repeat(4, auto) 1fr;
+  align-content: start;
+  gap: .625rem;
+  container-type: inline-size;
+}
+.team-row:has(.person-details[open]) { align-items: start; }
+@media (min-width: 681px) {
+  .team-row:has(> .person:first-child .person-details[open]) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .team-row:has(> .person:last-child .person-details[open]) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+.person:has(.person-details[open]) {
+  --portrait-size: clamp(3.5rem, 25cqi, 6rem);
+  --name-size: clamp(1.25rem, 5cqi, 1.625rem);
+  --description-size: clamp(1rem, 4cqi, 1.125rem);
+  --wordmark-size: 2.375rem;
+  border-color: var(--ink);
+}
+[data-text-measurement="ready"] .person { cursor: pointer; }
 .person-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: .375rem;
-  width: 100%;
-}
-#team .box-grid > .person {
-  /* Golden-ratio inset from the shared grid gutter. */
-  --card-space: calc(1.618 * var(--box-gap));
-  align-content: start;
-  gap: var(--box-gap);
-  container-type: inline-size;
+  grid-template-columns: min(var(--portrait-size), 30cqi) minmax(0, max-content);
+  align-items: center;
+  gap: .625rem;
+  text-align: start;
 }
 .portrait {
   display: block;
-  /* The smaller part of a golden section of the card's content width. */
-  width: 38.1966cqi;
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   border: 1px solid var(--rule);
   border-radius: 50%;
 }
-.person .person-role {
-  font-size: .9375rem;
+@container (max-width: 12rem) {
+  .person-heading {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .person-heading .portrait { width: min(var(--portrait-size), 50cqi); }
 }
+.person .box-title { font-size: var(--name-size); }
+.person :is(.person-role, .person-description, .person-extra > p) {
+  font-size: var(--description-size);
+}
+.person .person-role { font-weight: 600; }
 .profile-links, .affiliation-logos {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-evenly;
   gap: var(--row-gap);
   padding-inline: var(--row-gap);
 }
 .profile-links {
   --row-gap: .375rem;
+  justify-content: center;
 }
 @container (max-width: 18.75rem) {
   .profile-links:has(a:nth-child(4)) {
@@ -424,9 +457,6 @@ a:is(:hover, :focus-visible) .link-icon,
   width: 22px;
   height: 22px;
 }
-.person .profile-work {
-  font-size: .875rem;
-}
 .affiliations, .profile-links {
   justify-self: stretch;
   margin-inline: calc(-1 * var(--card-space));
@@ -438,11 +468,8 @@ a:is(:hover, :focus-visible) .link-icon,
   font-size: .875rem;
 }
 .affiliation-logos {
-  --row-gap: var(--card-space);
-}
-@container (min-width: 19.5rem) {
-  .affiliation-logos a:first-child:not(:only-child) { max-width: 61%; }
-  .affiliation-logos a:last-child:not(:only-child) { max-width: 32%; }
+  --row-gap: .5rem;
+  justify-content: space-evenly;
 }
 .affiliation-logos a {
   display: grid;
@@ -452,8 +479,16 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 .affiliation-logos img {
   display: block;
+  width: auto;
   max-width: 100%;
-  height: auto;
+  height: var(--wordmark-size);
+  object-fit: contain;
+}
+.affiliation-logos .affiliation-name {
+  display: inline-flex;
+  gap: .375em;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .affiliation-logos a:is(:hover, :focus-visible) {
   background: var(--tint);
@@ -462,6 +497,52 @@ a:is(:hover, :focus-visible) .link-icon,
 :root[data-theme="dark"] .affiliation-logos img {
   filter: brightness(0) invert(1);
 }
+
+.person-details {
+  align-self: end;
+  width: 100%;
+}
+.person-details summary {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content) .5rem;
+  align-items: center;
+  gap: .625rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .25rem .75rem;
+  border: 1px solid var(--box-rule);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.person-details summary::-webkit-details-marker { display: none; }
+.person-details summary::after {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-.125rem) rotate(45deg);
+}
+.person-details[open] summary::after {
+  transform: translateY(.125rem) rotate(225deg);
+}
+.person-details summary:is(:hover, :focus-visible) {
+  background: var(--tint);
+  border-color: currentColor;
+}
+.person-details summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.person-extra {
+  display: grid;
+  justify-items: center;
+  gap: var(--box-gap);
+  padding-top: var(--box-gap);
+  cursor: auto;
+}
+.person-details:not([open]) .person-extra { display: none; }
+.person-extra > p { max-width: 48ch; }
 
 :is(.person-publications, .person-projects) {
   display: grid;

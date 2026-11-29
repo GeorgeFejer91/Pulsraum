@@ -318,8 +318,8 @@ async function checkLayout(page) {
     const centeredX = rect => (rect.left + rect.right) / 2;
     const centeredY = rect => (rect.top + rect.bottom) / 2;
     const evenlySpaced = distances => Math.max(...distances) - Math.min(...distances) <= 1.5;
-    const team = document.querySelector('#team .box-grid');
-    const people = [...team.children];
+    const team = document.querySelector('#team .team-grid');
+    const people = [...team.querySelectorAll('.person')];
     const frames = people.map(card => card.getBoundingClientRect());
     const columns = matchMedia('(max-width: 680px)').matches ? 1 : 2;
     const gridGap = parseFloat(getComputedStyle(team).gap);
@@ -338,33 +338,16 @@ async function checkLayout(page) {
     }
     for (const [i, card] of people.entries()) {
       const frame = frames[i];
-      const name = card.querySelector('h3');
-      const portrait = card.querySelector('.portrait');
-      const inset = gridGap * (1 + Math.sqrt(5)) / 2;
-      const contentWidth = frame.width - 2 * (inset + card.clientLeft);
-      if (!portrait) {
-        issues.push(`Missing portrait for ${name.textContent}`);
-        continue;
-      }
-      const photo = portrait.getBoundingClientRect();
-      const rowTitle = people[i - i % columns].querySelector('h3').getBoundingClientRect();
-      if (!close(centeredX(photo), centeredX(frame)) || !close(photo.top - frame.top - card.clientTop, inset) ||
-          !close(photo.width, contentWidth * (3 - Math.sqrt(5)) / 2) || !close(photo.width, photo.height) ||
-          !close(name.getBoundingClientRect().top, rowTitle.top)) {
-        issues.push(`Misaligned portrait or name for ${name.textContent}`);
+      const header = card.querySelector('.person-heading').getBoundingClientRect();
+      const photo = card.querySelector('.portrait').getBoundingClientRect();
+      const name = card.querySelector('h3').getBoundingClientRect();
+      if (!close(centeredX(header), centeredX(frame)) || !close(photo.width, photo.height) ||
+          photo.width > frame.width / 2 || name.right > header.right + 1 ||
+          (name.left < photo.right && name.top < photo.bottom)) {
+        issues.push(`Misaligned compact portrait or name for ${card.getAttribute('aria-labelledby')}`);
       }
     }
-    for (const entry of team.querySelectorAll('.publication-card, .person-projects li')) {
-      const frame = entry.getBoundingClientRect();
-      for (const child of entry.children) {
-        const rect = child.getBoundingClientRect();
-        if (rect.left < frame.left || rect.right > frame.right + 1 ||
-            child.scrollWidth > child.clientWidth + 1) {
-          issues.push(`Team entry text overflows: ${child.textContent.trim()}`);
-        }
-      }
-    }
-    const danielPortrait = team.querySelector('#daniel-artamendi')?.previousElementSibling;
+    const danielPortrait = team.querySelector('.person[aria-labelledby="daniel-artamendi"] .portrait');
     if (!danielPortrait?.matches('img.portrait[src="assets/team/daniel-artamendi.webp"][alt=""]') ||
         !danielPortrait.complete || !danielPortrait.naturalWidth) {
       issues.push('Daniel’s portrait must load and leave his name to the adjacent heading');
@@ -390,6 +373,9 @@ async function checkLayout(page) {
     const logoRow = document.querySelector('.affiliation-logos');
     const edges = logoRow.closest('article').getBoundingClientRect();
     const [mpi, konstanz] = [...logoRow.querySelectorAll('img')].map(img => img.getBoundingClientRect());
+    if ([...team.querySelectorAll('.affiliation-logos img')].some(logo => logo.getBoundingClientRect().width < 60)) {
+      issues.push('Each institutional wordmark must render at a readable width');
+    }
     if (konstanz.top >= mpi.bottom) {
       if ([mpi, konstanz].some(logo => Math.abs(centeredX(edges) - centeredX(logo)) > 1)) {
         issues.push('Each stacked wordmark must be centered in the card');
@@ -669,7 +655,7 @@ async function checkTopicTeam(details, topic, { english = false, measured = true
   const rows = await team.locator('li:visible').evaluateAll((items, software) => items.map(item => {
     const portrait = item.querySelector('.portrait');
     const name = item.querySelector('.topic-person-name').textContent;
-    const danielPortrait = document.querySelector('#daniel-artamendi')?.previousElementSibling;
+    const danielPortrait = document.querySelector('.person[aria-labelledby="daniel-artamendi"] .portrait');
     const bio = item.querySelector('p:last-child');
     const photo = portrait.getBoundingClientRect();
     const text = bio.getBoundingClientRect();
@@ -684,6 +670,68 @@ async function checkTopicTeam(details, topic, { english = false, measured = true
   }), software);
   assert.ok(rows.every(row => row.sideBySide && row.avatar && row.fits &&
     (!measured || row.measured) && row.translated === english), `${topic} must show readable, localized profiles beside portraits`);
+}
+
+async function checkTeamExpansion(page, phone, mode, { width, height }) {
+  const profiles = page.locator('#team .person');
+  assert.equal(await profiles.count(), 4);
+  const details = profiles.locator('.person-details');
+  assert.equal(await details.count(), 4, 'Every team card needs an expandable profile');
+  assert.equal(await details.locator('.person-extra:visible').count(), 0, 'Profiles start compact');
+  const size = profile => profile.evaluate(card => ({
+    width: card.getBoundingClientRect().width,
+    height: card.getBoundingClientRect().height,
+    portrait: card.querySelector('.portrait').getBoundingClientRect().width,
+    role: parseFloat(getComputedStyle(card.querySelector('.person-description')).fontSize),
+  }));
+  const before = await size(profiles.first());
+  const first = details.first().locator('summary');
+  if (mode === 'no-js') await first.click();
+  else if (phone) await profiles.first().locator('.portrait').tap();
+  else await first.press('Enter');
+  assert.ok(await details.first().locator('.person-extra').isVisible(), 'Activation reveals the full profile');
+  const after = await size(profiles.first());
+  assert.ok(after.height > before.height && after.portrait > before.portrait,
+    'The expanded profile and portrait must grow');
+  assert.ok(after.role >= before.role && (mode === 'large-text' || after.role > before.role),
+    'The role description must grow while respecting an explicit font-size override');
+  if (width > 680) {
+    assert.ok(after.width > before.width, 'The expanded profile must widen in a two-column row');
+  }
+  const second = details.nth(1).locator('summary');
+  await second.click();
+  assert.equal(await details.locator('.person-extra:visible').count(), 1, 'Opening a profile closes its peer');
+  assert.ok(await details.nth(1).locator('.person-extra').isVisible());
+  if (mode !== 'no-js') {
+    await second.press('Escape');
+    assert.ok(await second.evaluate(summary => summary === document.activeElement));
+  } else await second.click();
+  assert.equal(await details.locator('.person-extra:visible').count(), 0, 'The active profile can be closed');
+
+  for (const [index, profile] of (await profiles.all()).entries()) {
+    const order = await profile.evaluate(card => [...card.children].map(region => region.className));
+    assert.deepEqual(order, ['person-heading', 'person-description', 'profile-links', 'affiliations', 'person-details']);
+    const summary = profile.locator('summary');
+    await summary.click();
+    const extra = profile.locator('.person-extra');
+    const text = profile.locator('[data-measure]:visible');
+    if (mode !== 'no-js') {
+      await page.waitForFunction(card => [...card.querySelectorAll('[data-measure]')].every(element =>
+        !element.getClientRects().length || Number(element.dataset.measuredLines) > 0), await profile.elementHandle());
+    }
+    assert.deepEqual(await text.evaluateAll(elements => elements
+      .filter(element => element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1)
+      .map(element => element.textContent.trim())), [], 'Expanded text must fit without clipping');
+    for (const link of await extra.locator('.inline-link').all()) {
+      const bounds = await link.boundingBox();
+      assert.ok(bounds?.height >= 44 && bounds.width >= 44, 'Published work links need full touch targets');
+    }
+    if (index === 0 && (width === 1440 || (width === 390 && height === 844))) {
+      const browser = page.context().browser().browserType().name();
+      await profile.screenshot({ path: `${screenshots}/${browser}-${width}x${height}-${mode}-team-open.png` });
+    }
+    await summary.click();
+  }
 }
 
 async function checkPage(browser, name, width, height, mode = 'default') {
@@ -732,7 +780,6 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.equal(await page.getByRole('contentinfo').getByRole('link', { name: 'Auf GitHub mitmachen' }).getAttribute('href'),
       'https://github.com/GeorgeFejer91/Pulsraum/issues');
     const profiles = page.locator('#team .person');
-    assert.ok(await profiles.count() >= 2, 'Each team member needs a profile box');
     for (const profile of await profiles.all()) {
       assert.equal(await profile.locator('h3').count(), 1);
       assert.ok(await profile.locator('.person-role').textContent());
@@ -756,7 +803,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       'X': 'https://twitter.com/GeorgeFejer',
     };
     for (const [name, url] of Object.entries(profileUrls)) {
-      const link = george.getByRole('link', { name, exact: true });
+      const link = george.locator('.profile-links').getByRole('link', { name, exact: true });
       assert.equal(await link.getAttribute('href'), url);
       assert.ok(await link.locator('svg').isVisible(), `${name} needs a visible icon`);
       const bounds = await link.boundingBox();
@@ -773,11 +820,11 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.deepEqual(await profiles.evaluateAll(cards => cards.map(card =>
       [...card.querySelectorAll('.profile-links use')].map(icon => icon.getAttribute('href')))), [
       ['#link-website', '#link-scholar', '#link-github', '#link-linkedin', '#link-orcid', '#link-x'],
-      ['#link-website'],
+      ['#link-website', '#link-linkedin'],
       ['#link-scholar', '#link-linkedin', '#link-orcid'],
       ['#link-website', '#link-linkedin', '#link-github'],
     ]);
-    for (const link of await profiles.locator('.profile-links a, .publication-card a').all()) {
+    for (const link of await profiles.locator('.profile-links a').all()) {
       const bounds = await link.boundingBox();
       assert.ok(bounds?.height >= 44 && bounds.width >= 44, 'Profile and publication links need full touch targets');
     }
@@ -793,16 +840,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       'https://doi.org/10.1177/25152459241297674',
       'https://nbn-resolving.org/urn:nbn:de:gbv:18-ediss-135173',
     ]);
-    assert.equal(await publications.getByRole('heading').count(), await publications.count());
+    assert.equal(await publications.locator('h4, h5').count(), await publications.count());
     assert.equal(await publications.locator('.publication-meta').count(), await publications.count());
-    assert.deepEqual(await publications.locator('[data-measure]').evaluateAll(elements => elements
-      .filter(element => element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1)
-      .map(element => element.textContent)), [], 'Publication text must fit its card');
-    if (mode !== 'no-js') {
-      await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
-      assert.equal(await publications.locator('[data-measured-lines]').count(),
-        await publications.locator('[data-measure]').count());
-    }
     for (const image of await page.locator('#team img').all()) {
       await image.scrollIntoViewIfNeeded();
       assert.ok(await image.evaluate(element => element.complete && element.naturalWidth > 0), 'Published images must load');
@@ -1063,6 +1102,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.ok(await stages.nth(3).locator('.health-indicator').evaluate(group =>
       group.querySelector('text').getBoundingClientRect().right + 1 < group.querySelector('path').getBoundingClientRect().left),
     'The health label must leave space for the trend, including with increased letter spacing');
+    await checkTeamExpansion(page, phone, mode, { width, height });
     const validation = stages.nth(2).locator('.validation-phone');
     const streams = await validation.locator('.trace').evaluateAll(paths => paths.map(path => {
       const label = path.parentElement.parentElement.querySelector('.plot-label');
@@ -1092,6 +1132,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.equal(await stageText.locator('xpath=self::*[@data-measured-lines]').count(), await stageText.count());
     }
     const prefix = `${screenshots}/${name}-${width}x${height}-${mode}`;
+    await page.evaluate(() => {
+      document.activeElement?.blur();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
     await page.screenshot({ path: `${prefix}.png`, fullPage: true });
     const language = navigation.getByRole('switch', { name: 'Website auf Englisch', checked: false });
     const theme = navigation.getByRole('switch', { name: 'Dunkelmodus', checked: mode === 'dark' });
@@ -1143,7 +1187,11 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.equal(await leipzigEnglish.locator('img').getAttribute('src'), 'assets/team/mpi-cbs-en.svg');
       await leipzigEnglish.locator('img').evaluate(image => image.decode());
       assert.ok(await kastrinogiannis.getByRole('link', { name: 'Google Scholar search' }).isVisible());
+      const profileDisclosure = kastrinogiannis.locator('summary');
+      assert.equal(await profileDisclosure.getAttribute('aria-label'), 'Profile for Dr. Alexandros Kastrinogiannis');
+      await profileDisclosure.press('Enter');
       assert.ok(await kastrinogiannis.getByText('Kastrinogiannis · Doctoral dissertation, University of Hamburg · 2025').isVisible());
+      await profileDisclosure.click();
       const institute = affiliations.getByRole('link', { name: 'Max Planck Institute for Human Development' });
       assert.equal(await institute.locator('img').getAttribute('src'), 'assets/team/mpib-en.svg');
       await institute.locator('img').evaluate(image => image.decode());
@@ -1188,6 +1236,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       const rest = await icon.evaluate(svg => getComputedStyle(svg).color);
       await link.hover();
       assert.notEqual(await icon.evaluate(svg => getComputedStyle(svg).color), rest, 'Profile icons must respond to hover');
+      await kastrinogiannis.locator('summary').click();
       const paper = kastrinogiannis.getByRole('link', { name: 'DOI: 10.1111/psyp.70278' });
       const card = paper.locator('..');
       const background = await card.evaluate(box => getComputedStyle(box).backgroundColor);
