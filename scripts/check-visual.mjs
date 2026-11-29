@@ -66,6 +66,33 @@ async function checkBluetoothBelt(drawing) {
   assert.ok(Math.abs(end.width - rest.width) <= 1, 'The strap must return to its resting width');
 }
 
+async function checkHealthFeedback(drawing) {
+  const frames = await drawing.evaluate(async svg => {
+    const animations = svg.getAnimations({ subtree: true });
+    animations.forEach(animation => animation.pause());
+    await Promise.all(animations.map(animation => animation.ready));
+    const style = selector => getComputedStyle(svg.querySelector(selector));
+    const chartRight = svg.querySelector('.health-indicator').getBoundingClientRect().right;
+    return [.46, .63, .71, .85, 1.01].map(fraction => {
+      for (const animation of animations) animation.currentTime = fraction * animation.effect.getTiming().duration;
+      return {
+        values: Number(style('.metric-values').opacity),
+        draw: parseFloat(style('.health-trend').strokeDashoffset),
+        smile: svg.querySelector('.reaction-smile').getBoundingClientRect().height,
+        pluses: [...svg.querySelectorAll('.power-up use')].map(plus => Number(getComputedStyle(plus).opacity)),
+        clearOfChart: svg.querySelector('.power-up').getBoundingClientRect().left > chartRight,
+      };
+    });
+  });
+  const [readings, rising, reacting, reward, restart] = frames;
+  assert.ok(readings.values === 1 && readings.draw === 100);
+  assert.ok(rising.draw < readings.draw && rising.draw > reacting.draw && reward.draw === 0);
+  assert.ok(Math.abs(rising.smile - readings.smile) < .1 && reacting.smile > rising.smile && reward.smile > reacting.smile);
+  assert.ok(rising.pluses.every(opacity => opacity === 0) && reward.pluses.length === 3 && reward.pluses.every(opacity => opacity === 1));
+  assert.ok(reacting.clearOfChart && reward.clearOfChart, 'The plus signs must rise by the face, clear of the chart');
+  assert.ok(restart.values === 0 && restart.draw === 100 && restart.pluses.every(opacity => opacity === 0));
+}
+
 async function checkValidationBreath(drawing) {
   const samples = await drawing.evaluate(async svg => {
     const [clock] = svg.getAnimations();
@@ -1027,11 +1054,15 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         if (await drawing.evaluate(svg => svg.matches('.h10-transfer'))) await checkBluetoothBelt(drawing);
         if (await drawing.locator('.breathing-rig').count()) await checkBreathingPhases(drawing);
         if (await drawing.evaluate(svg => svg.matches('.validation-phone'))) await checkValidationBreath(drawing);
+        if (await drawing.evaluate(svg => svg.matches('.local-analysis'))) await checkHealthFeedback(drawing);
       }
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
     await checkLayout(page);
+    assert.ok(await stages.nth(3).locator('.health-indicator').evaluate(group =>
+      group.querySelector('text').getBoundingClientRect().right + 1 < group.querySelector('path').getBoundingClientRect().left),
+    'The health label must leave space for the trend, including with increased letter spacing');
     const validation = stages.nth(2).locator('.validation-phone');
     const streams = await validation.locator('.trace').evaluateAll(paths => paths.map(path => {
       const label = path.parentElement.parentElement.querySelector('.plot-label');

@@ -446,11 +446,12 @@
                 <p data-measure data-en="You could analyze your recordings on your phone or send them directly to your home computer without using the cloud. The app would calculate heart rate from the ECG and breathing rate from the breathing trace so you could see how both change over time. We plan to offer the open-source software as a browser app, an installable progressive web app (PWA), and apps for Android and iPhone.">Du sollst deine Messdaten auf dem Smartphone auswerten oder ohne Cloud direkt an deinen Heim-PC senden können. Die Anwendung soll aus dem EKG deinen Puls und aus der Atemkurve deine Atemfrequenz berechnen. So könntest du verfolgen, wie sich beide Werte im Laufe der Zeit verändern. Wir planen die Open-Source-Anwendung als Browserversion, als installierbare Progressive Web App (PWA) und als App für Android und iPhone.</p>
               </div>
               <svg class="milestone-figure local-analysis" viewBox="0 0 360 204" role="img" aria-labelledby="analysis-figure">
-                <title id="analysis-figure" data-en="A person sits at their home computer and sees two example readings: 72 heartbeats per minute from the ECG and 14 breaths per minute from the breathing trace. Their phone sends both signals directly to the computer without using the cloud.">Eine Person betrachtet am Heim-PC zwei Beispielwerte: 72 Herzschläge pro Minute aus dem EKG und 14 Atemzüge pro Minute aus der Atemkurve. Ihr Smartphone sendet beide Signale direkt und ohne Cloud an den PC.</title>
+                <title id="analysis-figure" data-en="A phone sends ECG and breathing signals directly to a home PC without using the cloud. The monitor shows two example values, 72 heartbeats and 14 breaths per minute. A simulated health indicator rises from these readings. The person at the PC smiles and little red plus signs float up around their head.">Ein Smartphone sendet EKG und Atemkurve ohne Cloud direkt an den Heim-PC. Der Monitor zeigt zwei Beispielwerte, 72 Herzschläge und 14 Atemzüge pro Minute. Aus diesen Werten entsteht eine simulierte Gesundheitsanzeige. Als die Kurve steigt, lächelt die Person am PC und kleine rote Pluszeichen steigen um ihren Kopf auf.</title>
                 <g class="device">
                   <defs>
                     <path id="sync-ecg" pathLength="100" d="M0 0h5q2-4 5 0h3l2 3 3-15 3 21 3-9h3q3-6 6 0h5"/>
                     <path id="sync-breath" pathLength="100" d="M0 0c4 0 5-7 10-7s6 14 11 14S27-7 32-7s5 7 8 7"/>
+                    <path id="health-plus" d="M-1.5-4.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z"/>
                   </defs>
                   <path class="detail" d="M57 88h47m-5-5 5 5-5 5"/>
                   <g class="sync-packet">
@@ -466,21 +467,25 @@
                   <text x="55" y="36" text-anchor="middle" class="plot-label" data-en="No cloud">Ohne Cloud</text>
                   <text x="6" y="155" class="plot-label">Smartphone</text>
 
-                  <path class="device-shell" d="M177 128h15l2 15h-19z"/>
-                  <rect class="device-shell" x="109" y="13" width="157" height="116" rx="5"/>
-                  <rect class="device-face" x="114" y="18" width="147" height="105" rx="2"/>
-                  <text x="121" y="36" class="metric-label" data-en="Example values">Beispielwerte</text>
-                  <path class="guide" d="M121 43h133m-133 38h133"/>
-                  <use class="trace signal-ecg sync-received" href="#sync-ecg" transform="translate(122 64) scale(.84)"/>
-                  <use class="trace signal-resp sync-received" href="#sync-breath" transform="translate(122 103) scale(.84)"/>
-                  <path class="detail" d="m163 59 5 5-5 5m0 29 5 5-5 5"/>
+                  <path class="device-shell" d="M177 132h15l2 11h-19z"/>
+                  <rect class="device-shell" x="109" y="5" width="157" height="129" rx="5"/>
+                  <rect class="device-face" x="114" y="10" width="147" height="119" rx="2"/>
+                  <text x="121" y="26" class="metric-label" data-en="Example values">Beispielwerte</text>
+                  <path class="guide" d="M121 32h133m-133 35h133m-133 35h133"/>
+                  <use class="trace signal-ecg sync-received" href="#sync-ecg" transform="translate(122 50) scale(.84)"/>
+                  <use class="trace signal-resp sync-received" href="#sync-breath" transform="translate(122 85) scale(.84)"/>
+                  <path class="detail" d="m163 45 5 5-5 5m0 25 5 5-5 5"/>
                   <g class="metric-label">
-                    <text x="175" y="58" data-en="Heart rate">Puls</text>
-                    <text x="175" y="96" data-en="Breaths">Atemzüge</text>
+                    <text x="175" y="46" data-en="Heart rate">Puls</text>
+                    <text x="175" y="81" data-en="Breaths">Atemzüge</text>
                   </g>
                   <g class="metric-values">
-                    <text x="175" y="76">72/min</text>
-                    <text x="175" y="115">14/min</text>
+                    <text x="175" y="63">72/min</text>
+                    <text x="175" y="98">14/min</text>
+                  </g>
+                  <g class="health-indicator">
+                    <text x="121" y="121" class="metric-label" data-en="Health">Gesundheit</text>
+                    <path class="health-trend" pathLength="100" d="M215 122h4l5-3 4 2 7-7 4 2 6-6h3l5-5"/>
                   </g>
                   <path class="detail" d="M164 143h42"/>
                   <path class="device-face" d="M211 141h47l4 6h-55z"/>
@@ -496,6 +501,12 @@
                   <path class="device-face" d="M300 86q-7 4-13 0l-1-5-4-1 4-8q-1-16 13-19 17-4 23 10 4 10-5 19l-3 6 2 9-11 6-8-10z"/>
                   <path class="device-shell" d="M285 66q-1-15 13-17 16-3 24 9 6 13-5 26l-6 1-3-9q5-4 2-7t-6 1l-3-7q-6 4-16 3z"/>
                   <path class="detail" d="m288 71 3 0"/>
+                  <path class="reaction-smile" d="M287 81q6 3 11-4"/>
+                  <g class="power-up">
+                    <g transform="translate(282 37)"><use href="#health-plus"/></g>
+                    <g transform="translate(306 23)"><use href="#health-plus"/></g>
+                    <g transform="translate(332 39)"><use href="#health-plus"/></g>
+                  </g>
                   <path class="device-shell" d="M300 93q-10 3-13 17l-4 20-18 6-10-1-8 4q-3 2-1 4h14l27-4q5-1 8-7l4-9-4 23q13 9 34 7l-4-36q-1-15-11-22l-5 4z"/>
                   <path class="detail" d="m304 110-5 13m-35 13 2 6m-16-3 6-1"/>
                 </g>

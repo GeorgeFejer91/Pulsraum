@@ -859,7 +859,12 @@ a:is(:hover, :focus-visible) .link-icon,
 .milestone-figure .plot-label { font-size: 15px; }
 .local-analysis { max-width: 28rem; }
 .local-analysis .metric-label { font-size: 14px; }
-.local-analysis .metric-values { font-size: 20px; font-weight: 600; }
+.local-analysis .metric-values { font-size: 18px; font-weight: 600; }
+.health-trend { stroke: var(--complete); stroke-width: 2.6; }
+.reaction-smile { transform-origin: 287px 81px; vector-effect: non-scaling-stroke; }
+.power-up { fill: var(--ecg); stroke: none; }
+.power-up g:first-child { --drift: 9px; }
+.power-up g:last-child { --drift: -9px; }
 .validation-phone {
   max-width: 28rem;
   border: 0;
@@ -962,13 +967,19 @@ a:is(:hover, :focus-visible) .link-icon,
     stroke-dasharray: 100;
     animation: draw-trace 3.8s linear infinite;
   }
-  .local-analysis { --analysis-period: 5s; }
+  .local-analysis { --analysis-period: 8s; }
   .in-view .sync-packet { animation: send-measurement var(--analysis-period) linear infinite; }
   .in-view .sync-received {
     stroke-dasharray: 100;
     animation: receive-measurement var(--analysis-period) linear infinite;
   }
   .in-view .metric-values { animation: show-metrics var(--analysis-period) ease-out infinite; }
+  .in-view .health-indicator { animation: show-indicator var(--analysis-period) ease-out infinite; }
+  .in-view .health-trend { stroke-dasharray: 100; animation: draw-health var(--analysis-period) linear infinite; }
+  .in-view .reaction-smile { animation: smile-at-result var(--analysis-period) ease-in-out infinite; }
+  .in-view .power-up use { animation: float-plus var(--analysis-period) ease-out infinite both; }
+  .in-view .power-up g:nth-child(2) use { animation-delay: .16s; }
+  .in-view .power-up g:last-child use { animation-delay: .32s; }
   .validation-phone.in-view { animation: validation-breath 4.5s linear infinite; }
   .h10-transfer.in-view { animation: expand-h10 2s steps(48) infinite alternate; }
   .in-view .pod-breath { opacity: var(--h10-travel); }
@@ -1009,16 +1020,34 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 /* The packet starts behind the phone and disappears behind the monitor. */
 @keyframes send-measurement {
-  0%, 8% { transform: translateX(-46px); }
-  38%, 100% { transform: translateX(44px); }
+  0%, 4% { transform: translateX(-46px); }
+  23%, 100% { transform: translateX(44px); }
 }
 @keyframes receive-measurement {
-  0%, 36% { stroke-dashoffset: 100; }
-  56%, 100% { stroke-dashoffset: 0; }
+  0%, 22% { stroke-dashoffset: 100; }
+  37%, 100% { stroke-dashoffset: 0; }
 }
 @keyframes show-metrics {
-  0%, 56%, 100% { opacity: 0; }
-  64%, 96% { opacity: 1; }
+  0%, 37%, 100% { opacity: 0; }
+  44%, 96% { opacity: 1; }
+}
+@keyframes show-indicator {
+  0%, 50%, 100% { opacity: 0; }
+  56%, 96% { opacity: 1; }
+}
+@keyframes draw-health {
+  0%, 54% { stroke-dashoffset: 100; }
+  74%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes smile-at-result {
+  0%, 64%, 100% { transform: scale(.48, .12); }
+  77%, 95% { transform: scale(1); }
+}
+@keyframes float-plus {
+  0%, 71% { opacity: 0; transform: translate(var(--drift, 0px), 17px) scale(.4); }
+  76% { opacity: 1; }
+  88% { opacity: 1; transform: translate(0, 0) scale(1); }
+  95%, 100% { opacity: 0; transform: translate(0, -6px) scale(.85); }
 }
 @keyframes validation-breath { from { --validation-frame: 0; } to { --validation-frame: 54; } }
 @keyframes expand-h10 { from { --h10-pose: 0; } to { --h10-pose: 48; } }
