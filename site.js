@@ -373,8 +373,69 @@ async function animateMapSignals() {
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
   for (const signal of mapSignals) {
     const id = signal.trace.querySelector('use').getAttribute('href').split('#')[1];
-    animateMapSignal(signal, svg.getElementById(id).points);
+    const points = svg.getElementById(id).points;
+    animateMapSignal(signal, points);
+    if (id === 'ecg') animateFlightPreview(points);
   }
+}
+
+function animateFlightPreview(points) {
+  const preview = details.querySelector('.flight-preview');
+  const aircraft = preview.querySelector('.flight-plane');
+  const rings = [...preview.querySelectorAll('.flight-rings circle')];
+  const strip = preview.querySelector('.flight-ecg g');
+  const gauge = preview.querySelector('.flight-gauge i');
+  const samples = Array.from(points);
+  // The R peaks in the site's simulated ECG are local screen-space minima above the other waves.
+  const peaks = samples.filter(({ y }, i) => y < 38 && y < samples[i - 1]?.y && y <= samples[i + 1]?.y).map(p => p.x);
+  if (peaks.length < 2) return;
+  const period = samples.at(-1).x;
+  const unitsPerSecond = period / (peaks.length * 60 / 72);
+  const gaps = peaks.map((x, i) => (x - peaks.at(i - 1) + period) % period);
+  const shortest = Math.min(...gaps), longest = Math.max(...gaps);
+  // A simplified game control: shorter completed RR intervals produce more lift.
+  const levels = gaps.map(gap => (longest - gap) / (longest - shortest || 1));
+  function pose(time) {
+    const newest = (period / 2 + time * unitsPerSecond) % period;
+    const next = peaks.findIndex(x => x > newest);
+    const i = ((next < 0 ? peaks.length : next) + peaks.length - 1) % peaks.length;
+    const blend = Math.min(1, ((newest - peaks[i] + period) % period) / (unitsPerSecond * .55));
+    const level = levels.at(i - 1) + (levels[i] - levels.at(i - 1)) * blend;
+    return { level, x: 240 + 32 * Math.sin(time * .75), y: 144 - 68 * level };
+  }
+
+  function draw(time) {
+    const { level, x, y } = pose(time);
+    strip.setAttribute('transform', `translate(${-(time * unitsPerSecond % period)} 0)`);
+    gauge.style.transform = `scaleX(${.08 + .92 * level})`;
+    aircraft.setAttribute('transform', `translate(${x} ${y}) rotate(${8 * Math.cos(time * .75)})`);
+    // Project upcoming gates toward the point the aircraft reaches at each pass.
+    const firstPass = Math.ceil((time - .8) / 3) * 3;
+    rings.forEach((ring, i) => {
+      const pass = firstPass + (rings.length - 1 - i) * 3;
+      const ahead = pass - time;
+      const scale = 1 / (1 + ahead);
+      const gate = pose(pass);
+      ring.setAttribute('transform', `translate(${240 + (gate.x - 240) * scale} ${90 + (gate.y - 90) * scale}) scale(${scale})`);
+      ring.style.opacity = Math.min(1, (ahead + .8) * 3, (8.2 - ahead));
+    });
+  }
+
+  let visible = false, frame, start;
+  function tick(now) {
+    start ??= now;
+    draw(1 + (now - start) / 1000);
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    start = undefined;
+    if (visible && !document.hidden && !reducedMotion.matches) frame = requestAnimationFrame(tick);
+    else draw(1);
+  }
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(preview);
+  reducedMotion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
 }
 
 function animateMapSignal({ wave, curve, trace, organ }, points) {

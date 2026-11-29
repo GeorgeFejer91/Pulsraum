@@ -194,7 +194,30 @@
         </article>
         <article id="kreatives-biofeedback">
           <h2 class="box-title" data-measure data-en="Creative biofeedback">Kreatives Biofeedback</h2>
-          <p data-measure data-en="A shape on screen could grow and shrink with your breath during a breathing exercise. In a game, each heartbeat could move a character.">Bei einer Atemübung könnte eine Form auf dem Bildschirm mit deinem Atem wachsen und schrumpfen. In einem Spiel könnte jeder Herzschlag eine Figur bewegen.</p>
+          <figure class="flight-preview">
+            <figcaption><strong data-measure>Polar Plane</strong><span data-measure data-en="Simulated flight">Simulierter Flug</span></figcaption>
+            <svg class="flight-scene" viewBox="0 0 480 188" aria-hidden="true">
+              <image href="assets/illustrations/polar-plane.svg" width="480" height="188"/>
+              <g class="flight-rings" fill="none" stroke="#ffda61" stroke-width="6">
+                <circle r="57" transform="translate(241 94) scale(.14)"/><circle r="57" transform="translate(244 96) scale(.23)"/><circle r="57" transform="translate(252 106) scale(.56)"/>
+              </g>
+              <g class="flight-plane" transform="translate(250 130) rotate(6)"><use href="assets/illustrations/polar-plane.svg#aircraft"/></g>
+            </svg>
+            <div class="flight-instruments" aria-hidden="true">
+              <div>
+                <span data-measure data-en="ECG">EKG</span>
+                <svg viewBox="0 0 440 104" preserveAspectRatio="none" class="flight-ecg">
+                  <g><use href="assets/illustrations/signals.svg#ecg"/><use href="assets/illustrations/signals.svg#ecg" x="880"/></g>
+                </svg>
+              </div>
+              <div>
+                <span data-measure data-en="Excitement">Aufregung</span>
+                <div class="flight-gauge"><i></i></div>
+              </div>
+            </div>
+          </figure>
+          <p data-measure data-en="In this preview, shorter gaps between ECG peaks raise the simulated Excite-O-Meter score. The plane climbs through the rings as the score rises and descends as it falls.">Je kürzer die Abstände zwischen den EKG-Spitzen, desto höher der simulierte Excite-O-Meter-Wert. Steigt der Wert, fliegt das Flugzeug höher durch die Ringe. Fällt er, sinkt es wieder.</p>
+          <a class="inline-link" href="https://ec-games.space/"><span data-measure data-en="Find Polar Plane on EC Games">Polar Plane auf EC Games öffnen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
             <li>
               <img class="portrait" src="assets/team/crop_selfie.png" alt="" width="398" height="398" decoding="async">

@@ -10,7 +10,7 @@ const screenshots = process.env.PULSRAUM_VISUAL_DIR ?? '.for-ai-local/visual';
 const contentTypes = { html: 'text/html', css: 'text/css', js: 'text/javascript', webp: 'image/webp', mp4: 'video/mp4', png: 'image/png', svg: 'image/svg+xml', blend: 'application/octet-stream' };
 const server = createServer(async (request, response) => {
   const pathname = request.url === '/' ? '/index.html' : request.url;
-  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
+  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
     response.writeHead(404).end();
     return;
   }
@@ -640,6 +640,31 @@ async function checkOverviewAutoplay(browser) {
     await page.clock.runFor(30000);
     assert.ok(await details.isHidden(), 'Reduced motion must disable automatic topic changes');
     assert.equal(await title.evaluate(heading => heading.getAnimations().length), 0);
+    const game = hero.locator('.flight-preview');
+    await hero.locator('button.map-creative').press('Enter');
+    await game.scrollIntoViewIfNeeded();
+    const flightFrame = () => game.evaluate(figure => ({
+      altitudeY: figure.querySelector('.flight-plane').transform.baseVal.getItem(0).matrix.f,
+      gauge: new DOMMatrix(getComputedStyle(figure.querySelector('.flight-gauge i')).transform).a,
+      ecg: figure.querySelector('.flight-ecg g').getAttribute('transform'),
+      ring: figure.querySelector('.flight-rings circle:last-child').getAttribute('transform'),
+    }));
+    const still = await flightFrame();
+    await page.clock.runFor(500);
+    assert.deepEqual(await flightFrame(), still, 'Reduced motion must keep the gameplay preview still');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const frames = [];
+    for (let i = 0; i < 16; i++) {
+      await page.clock.runFor(450);
+      frames.push(await flightFrame());
+    }
+    const high = frames.reduce((a, b) => a.gauge > b.gauge ? a : b);
+    const low = frames.reduce((a, b) => a.gauge < b.gauge ? a : b);
+    assert.ok(high.gauge - low.gauge > .7 && low.altitudeY - high.altitudeY > 50,
+      'A rising excitement signal must lift the plane through the course');
+    assert.ok(new Set(frames.map(frame => frame.ecg)).size > 8 && new Set(frames.map(frame => frame.ring)).size > 8,
+      'The ECG strip and approaching rings must advance during flight');
+    await game.screenshot({ path: `${screenshots}/polar-plane-flight.png` });
     console.log('chromium desktop overview autoplay and title morph: passed');
   } finally {
     await page.close();
@@ -891,6 +916,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await hub.press('Space');
     } else {
       assert.ok(await details.isHidden());
+      await map.locator('.idea-node.map-creative').click();
+      assert.ok(await details.locator('.flight-preview').isVisible());
+      assert.equal(await details.getByRole('link', { name: 'Polar Plane auf EC Games öffnen' }).getAttribute('href'),
+        'https://ec-games.space/');
       await map.locator('.idea-node.signal-ecg').click();
       assert.ok(await page.locator('#herzsignal').isVisible());
       assert.ok(await page.locator('#atemsignal').isHidden());
@@ -1221,6 +1250,11 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.equal(await creative.getAttribute('aria-expanded'), 'true');
       assert.ok(await page.locator('#kreatives-biofeedback').isVisible());
       assert.equal(await page.locator('#kreatives-biofeedback h2').innerText(), 'Creative biofeedback');
+      assert.ok(await details.getByText('Simulated flight', { exact: true }).isVisible());
+      assert.ok(await details.getByText('Excitement', { exact: true }).isVisible());
+      assert.equal(await details.getByRole('link', { name: 'Find Polar Plane on EC Games' }).getAttribute('href'),
+        'https://ec-games.space/');
+      if (mode === 'dark' && phone) await details.locator('.flight-preview').screenshot({ path: `${prefix}-flight.png` });
       await checkTopicTeam(details, 'kreatives-biofeedback', { english: true });
       await page.evaluate(() => window.scrollTo(0, 0));
       await checkLayout(page);

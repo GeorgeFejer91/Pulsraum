@@ -240,6 +240,33 @@ a:is(:hover, :focus-visible) .link-icon,
   text-align: center;
 }
 .overview-details p { color: var(--muted); }
+.flight-preview {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--box-rule);
+  background: var(--box-paper);
+  text-align: start;
+}
+.flight-preview figcaption, .flight-instruments {
+  padding: .5rem .75rem;
+  gap: .25rem 1rem;
+}
+.flight-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.flight-preview figcaption span, .flight-instruments span {
+  color: var(--muted);
+  font-size: .875rem;
+}
+.flight-scene { display: block; width: 100%; height: auto; overflow: hidden; }
+.flight-instruments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+.flight-instruments > div { display: grid; min-width: 0; }
+.flight-ecg { width: 100%; height: 1.5rem; stroke: var(--ecg); stroke-width: 1.6; fill: none; }
+.flight-gauge { align-self: center; height: .45rem; background: var(--signal-grid); }
+.flight-gauge i { display: block; height: 100%; background: var(--ink); transform: scaleX(.45); transform-origin: left; }
 .overview-details :is(.box-title, .inline-link) { margin: 0; }
 .hero:is(.is-reading, :not(.interactive-map):has(.overview-details :target)) .overview-details { padding: .75rem; border-block: 1px solid var(--rule); }
 .topic-hint { color: var(--muted); font-size: .875rem; }

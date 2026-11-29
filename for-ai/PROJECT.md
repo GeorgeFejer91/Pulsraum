@@ -83,6 +83,10 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   hardware ergonomics on the breathing and ECG topics and by Daniel for
   creative biofeedback. The hub shows all four. The site reuses the Team
   portraits.
+  Selecting the gamepad opens a miniature Polar Plane flight through rings.
+  The preview uses the simulated ECG's beat intervals to drive its excitement
+  gauge and the plane's altitude. It links to EC Games and shows a still
+  flight when motion is reduced or JavaScript is unavailable.
   The heart and lungs animate inside their nodes. Each reveals its own trace.
   The hub shows both stacked traces. The close control or Escape
   returns focus to the selected node. With enlarged text, a labeled picker

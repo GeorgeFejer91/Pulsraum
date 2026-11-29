@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 188">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8fc8ce"/><stop offset="1" stop-color="#f8edd3"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b6d4c7"/><stop offset="1" stop-color="#60998b"/>
+    </linearGradient>
+    <g id="cloud"><path fill="#f6f8e9" d="m0 14 6-6 9-1 8-7 14 1 7 6 11 1 8 7-13 2-34-1z"/><path fill="#d4e5da" d="m0 14 21-2 13 1 10-6 11 1 8 7-13 2-34-1z"/></g>
+  </defs>
+  <g>
+    <path fill="url(#sky)" d="M0 0h480v112H0z"/>
+    <circle fill="#ffe096" cx="120" cy="38" r="16"/>
+    <use href="#cloud" transform="translate(19 24) scale(.83)"/><use href="#cloud" transform="translate(319 37) scale(.75)"/><use href="#cloud" transform="translate(392 16)"/>
+    <path fill="#afc3b7" d="m0 92 41-19 29 9 28-21 14 14 22-6 37 26 26-12 23 8 27-13 32 12 35-24 26 13 21-9 26 13 43-22 50 35v17H0z"/>
+    <path fill="url(#water)" d="M0 96h480v92H0z"/>
+    <path fill="#a7807a" d="m0 65 19-8 21 19 37-39 39 45 18-8 36 26-35 9-89 3-46-4z"/>
+    <path fill="#d3a38c" d="M0 65l19-8 9 35zm40 11 37-39-12 58zm53 12 23-6 18-8-15 28z"/>
+    <path fill="#896c6c" d="m0 84 28 8 12-16 25 19 12-58 16 51 26 14-54 4-65-1z"/>
+    <path fill="#ba8f7d" d="m311 99 35-26 18 6 23-27 18 18 24-39 51 43v49l-86-11z"/>
+    <path fill="#d6a88e" d="m346 73-4 25-31 1zm18 6 23-27-5 43zm41-9 24-39-4 63z"/>
+    <path fill="#916e6b" d="m387 52 18 18 20 24 4-63 21 63 30 13v16l-86-11-33-10 21-7z"/>
+    <path fill="#c6d9c5" d="m0 108 72 4 62-4 36-8-20 9-67 9-83-3zm310-9 85 13 85 10v6l-88-12z"/>
+    <path fill="#d3e6d5" opacity=".67" d="m37 132 67-2-9 2zm252-14 37-1 11 2zm36 39 55-2 16 2zm-142 22 38-3 35 2z"/>
+    <path fill="#5d8173" d="m0 133 34 11 35 5 25 16-52 23H0zm480 14-37 12-29 20-32 9h98z"/>
+    <path fill="#799484" d="m0 133 34 11 7 11 28-6 25 16-48-3-46-14zm480 14-37 12 8 9-37 11 66-9z"/>
+  </g>
+  <defs>
+    <!-- Chase view, with the nose pointing away and the tail nearest the viewer. -->
+    <g id="aircraft" stroke-linejoin="round">
+      <path fill="#873b37" d="m-8-3-36 7-3 4 8 3 34-3h10l34 3 8-3-3-4L8-3z"/>
+      <path fill="#f3e7c9" d="m-8-5-36 9-3 4 40-4h14l40 4-3-4L8-5z"/>
+      <path fill="#bf4840" d="m-36 2-8 2-3 4 9-1zm72 0 8 2 3 4-9-1z"/>
+      <path fill="#d45b46" d="m0-21 5 3 3 11-2 15-6 10-6-10-2-15 3-11z"/>
+      <path fill="#f7a66b" d="m0-21-5 3-3 11 2 12 3-11z"/>
+      <path fill="#315a60" d="m-4-12 4-3 4 3 1 7-5 2-5-2z"/>
+      <path fill="#a5d2cb" d="m-4-12 4-3-1 8-4 2z"/>
+      <path fill="#f2dfb9" stroke="#944038" stroke-width="1" d="m-3 8-12 4-2 3 16-2 1 4 1-4 16 2-2-3L3 8z"/>
+      <path fill="#a63f35" d="m-2 14 1-15 3 2 1 11-3 5z"/>
+    </g>
+  </defs>
+</svg>
