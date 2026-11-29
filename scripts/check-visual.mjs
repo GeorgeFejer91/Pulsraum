@@ -764,12 +764,17 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
     await page.screenshot({ path: `${screenshots}/${name}-team-morph.png` });
     await page.evaluate(() => document.getAnimations().filter(animation =>
       animation.effect.pseudoElement?.startsWith('::view-transition-')).forEach(animation => animation.finish()));
+    const transition = page.locator('html:active-view-transition');
+    await transition.waitFor({ state: 'detached' });
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      getComputedStyle(document.documentElement).scrollBehavior === 'auto');
     await summary.press('Escape');
+    assert.equal(await card.locator('.person-details').getAttribute('open'), null);
     assert.ok(await card.locator('.person-extra').isHidden());
     assert.ok(await summary.evaluate(control => control === document.activeElement));
-    assert.equal(await page.locator('html:active-view-transition').count(), 0, 'Reduced motion must apply the profile state immediately');
+    assert.equal(await transition.count(), 0, 'Reduced motion must apply the profile state immediately');
     console.log(`${name} ${viewport.width}px team morph: passed`);
   } finally {
     await page.close();
