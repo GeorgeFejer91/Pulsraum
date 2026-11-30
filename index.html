@@ -16,6 +16,7 @@
 <body>
   <span id="new-window" hidden data-en="Opens in a new tab or window">Öffnet in einem neuen Tab oder Fenster</span>
   <svg class="link-symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="link-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-6 7 6 7m8-14 6 7-6 7m-3-17-2 20"/></symbol>
     <symbol id="link-website" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
     <symbol id="link-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
     <symbol id="link-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
@@ -106,7 +107,7 @@
           <div class="topic-copy">
             <h2 id="anwendungen-title" class="box-title" data-measure data-en="Open-source software">Offene Software</h2>
             <p data-measure data-en="We plan to bring ECG, breathing measurements and biofeedback together in one open-source browser suite. A smartphone and a Polar H10 chest strap will supply the signals.">In einer offenen Software-Suite für den Browser wollen wir EKG, Atemmessung und Biofeedback zusammenbringen. Ein Smartphone und der Polar-H10-Brustgurt sollen die Signale liefern.</p>
-            <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum"><span data-measure data-en="View project on GitHub">Projekt auf GitHub ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
+            <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum"><svg class="link-icon" aria-hidden="true"><use href="#link-pulse"/></svg><span data-measure data-en="View project on GitHub">Projekt auf GitHub ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
           </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
             <li>
@@ -151,10 +152,12 @@
               <p class="signal-rate" data-measure data-en="Simulated · 15 breaths/min">Simuliert · 15 Atemzüge/min</p>
               <div class="signal-note">
                 <p data-measure data-en="A smartphone worn on the abdomen will track how it rises and falls with each breath. Earlier research with SleepAp used a smartphone’s motion and audio recordings to screen for sleep apnea.">Ein Smartphone am Bauch soll erfassen, wie sich die Bauchdecke beim Atmen hebt und senkt. Das Forschungsprojekt SleepAp nutzte Bewegungsdaten und Tonaufnahmen eines Smartphones für das Schlafapnoe-Screening.</p>
+                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://ec-games.space/games/phone-breather/"><svg class="link-icon" aria-hidden="true"><use href="#link-website"/></svg><span data-measure data-en="Try Phone Breather">Phone Breather ausprobieren</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                 <div class="publication-card">
-                  <h3 data-measure>SleepAp: An Automated Obstructive Sleep Apnoea Screening Application for Smartphones</h3>
+                  <h3 id="sleepap-title" data-measure>SleepAp: An Automated Obstructive Sleep Apnoea Screening Application for Smartphones</h3>
                   <p class="publication-meta" data-measure>Behar et al. · IEEE Journal of Biomedical and Health Informatics · 2015</p>
-                  <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><span data-measure>DOI: 10.1109/JBHI.2014.2307913</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                  <p class="publication-identifier" data-measure>DOI: 10.1109/JBHI.2014.2307913</p>
+                  <a class="inline-link" target="_blank" rel="noopener" aria-labelledby="sleepap-action sleepap-title" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span id="sleepap-action" data-measure data-en="Read the SleepAp study">SleepAp-Studie lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                 </div>
               </div>
             </figure>
@@ -173,13 +176,14 @@
               <p class="signal-rate" data-measure data-en="Simulated · 72 beats/min">Simuliert · 72 Schläge/min</p>
               <div class="signal-note">
                 <p data-measure data-en="The Polar H10 chest strap records the heart’s electrical activity. Our Polar Stream software captures the raw ECG data for further processing. Pulsraum will use each heartbeat to trigger visual feedback.">Der Polar-H10-Brustgurt erfasst die elektrische Aktivität des Herzens. Polar Stream zeichnet die EKG-Rohdaten für die Weiterverarbeitung auf. In Pulsraum soll jeder Herzschlag eine sichtbare Rückmeldung auslösen können.</p>
-                <a class="inline-link polar-stream-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Polar-Stream">
-                  <img src="assets/illustrations/polar-stream-logo.png" alt="" width="32" height="32">
-                  <span class="polar-stream-label">
+                <div class="related-links">
+                  <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://georgefejer91.github.io/Polar-Stream/"><img class="link-mark" src="assets/illustrations/polar-stream-logo.png" alt="" width="24" height="24"><span data-measure data-en="Try Polar Stream">Polar Stream ausprobieren</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+                  <a class="inline-link polar-stream-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Polar-Stream">
+                    <img class="link-mark" src="assets/illustrations/polar-stream-logo.png" alt="" width="24" height="24">
                     <span data-measure data-en="Polar Stream on GitHub">Polar Stream auf GitHub</span>
                     <svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg>
-                  </span>
-                </a>
+                  </a>
+                </div>
               </div>
             </figure>
           </div>
@@ -241,8 +245,8 @@
             </figure>
             <p data-measure data-en="We plan to use heart and breathing signals to control games and visualizations. In the preview of EC Gaming’s Polar Plane, shorter gaps between ECG peaks raise the simulated Excite-O-Meter score. The plane rises or falls with the score.">Herz- und Atemsignale sollen Spiele und Visualisierungen steuern. In der Polar-Plane-Vorschau von EC Gaming steigt der simulierte Excite-O-Meter-Wert bei kürzeren Abständen zwischen EKG-Spitzen. Das Flugzeug folgt dem Wert.</p>
             <div class="related-links">
-              <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://ec-games.space/"><span data-measure data-en="Find Polar Plane on EC Games">Polar Plane auf EC Games öffnen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
-              <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/ECGaming"><span data-measure data-en="EC Gaming on GitHub">EC Gaming auf GitHub</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
+              <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://ec-games.space/"><svg class="link-icon" aria-hidden="true"><use href="#link-website"/></svg><span data-measure data-en="Find Polar Plane on EC Games">Polar Plane auf EC Games öffnen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+              <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/ECGaming"><svg class="link-icon" aria-hidden="true"><use href="#link-code"/></svg><span data-measure data-en="EC Gaming on GitHub">EC Gaming auf GitHub</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
             </div>
           </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
@@ -288,11 +292,9 @@
                 <h3 class="box-title" data-measure data-en="Connect the Polar H10 via Bluetooth">Polar H10 per Bluetooth anbinden</h3>
                 <p data-measure data-en="The Polar H10 chest strap connects to the browser via Bluetooth, making ECG and heart rate data available to web apps.">Die Bluetooth-Anbindung verbindet den EKG-Brustgurt Polar H10 mit dem Browser und stellt EKG- und Herzfrequenzdaten für Web-Apps bereit.</p>
                 <a class="inline-link polar-stream-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Polar-Stream">
-                  <img src="assets/illustrations/polar-stream-logo.png" alt="" width="32" height="32">
-                  <span class="polar-stream-label">
-                    <span data-measure data-en="Polar Stream on GitHub">Polar Stream auf GitHub</span>
-                    <svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg>
-                  </span>
+                  <img class="link-mark" src="assets/illustrations/polar-stream-logo.png" alt="" width="24" height="24">
+                  <span data-measure data-en="Polar Stream on GitHub">Polar Stream auf GitHub</span>
+                  <svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg>
                 </a>
               </div>
               <svg class="milestone-figure h10-transfer" viewBox="0 0 320 144" role="img" aria-labelledby="h10-figure">
@@ -343,7 +345,7 @@
               <div>
                 <h3 class="box-title" data-measure data-en="Track breathing movements with a smartphone">Atembewegungen mit dem Smartphone erfassen</h3>
                 <p data-measure data-en="The browser app reads the smartphone’s accelerometer to detect breathing movements.">Die Browseranwendung liest den Beschleunigungssensor des Smartphones aus, um Atembewegungen zu erfassen.</p>
-                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><span data-measure data-en="SleepAp study">SleepAp-Studie</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span data-measure data-en="Read the SleepAp study">SleepAp-Studie lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
               </div>
               <svg class="milestone-figure" viewBox="0 0 320 160" role="img" aria-labelledby="breath-figure">
                 <title id="breath-figure" data-en="As the person inhales, blue air particles flow into the mouth, the abdomen lifts the phone, and the dot draws a rising blue line. As the person exhales, ochre particles flow out, the abdomen settles, and the dot draws the falling ochre line.">Beim Einatmen strömen blaue Luftteilchen in den Mund, der Bauch hebt das Smartphone und der Punkt zeichnet die ansteigende blaue Kurve. Beim Ausatmen strömen ockerfarbene Teilchen aus dem Mund, der Bauch senkt sich und der Punkt zeichnet die abfallende ockerfarbene Kurve.</title>
@@ -583,7 +585,7 @@
               <div>
                 <h3 class="box-title" data-measure data-en="Test sleep monitoring at home">Schlafmessung zu Hause erproben</h3>
                 <p data-measure data-en="We want to develop a comfortable smartphone holder that is easy to put on and keeps the phone in place overnight. To assess whether our breathing and heart rate measurements could help diagnose sleep disorders, we plan to compare at-home recordings with simultaneous measurements from a medical cardiorespiratory reference device.">Wir wollen eine komfortable, leicht anzulegende Smartphone-Halterung entwickeln, die das Gerät über Nacht in einer stabilen Position hält. Für die Auswertung von Schlafdaten zu Hause wollen wir die Messprotokolle für Atmung und Herzfrequenz mit parallelen Messungen eines medizinischen kardiorespiratorischen Referenzgeräts vergleichen und ihre Eignung für die Schlafdiagnostik untersuchen.</p>
-                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><span data-measure data-en="SleepAp study">SleepAp-Studie</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span data-measure data-en="Read the SleepAp study">SleepAp-Studie lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
               </div>
               <svg class="milestone-figure" viewBox="0 0 320 144" role="img" aria-labelledby="sleep-figure">
                 <title id="sleep-figure" data-en="A holder keeps a smartphone against a sleeping person’s abdomen. Beside them, a reference device records breathing and heart signals.">Eine Halterung hält das Smartphone am Bauch einer schlafenden Person. Daneben zeichnet ein Referenzgerät Atem- und Herzsignal auf.</title>
@@ -669,14 +671,16 @@
                   <h4 data-measure data-en="Selected publications">Ausgewählte Publikationen</h4>
                   <ul role="list">
                     <li class="publication-card">
-                      <h5 data-measure>Breathing Space: Spatial Mapping of Breath and Cardiac Biofeedback for Affective State Representation and Coherence Training in Viscereality</h5>
+                      <h5 id="breathing-space-title" data-measure>Breathing Space: Spatial Mapping of Breath and Cardiac Biofeedback for Affective State Representation and Coherence Training in Viscereality</h5>
                       <p class="publication-meta" data-measure>Fejer et al. · Human-Computer Interaction in the Alps · 2026</p>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1145/3780045.3780061"><span data-measure>DOI: 10.1145/3780045.3780061</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                      <p class="publication-identifier" data-measure>DOI: 10.1145/3780045.3780061</p>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-labelledby="breathing-space-action breathing-space-title" aria-describedby="new-window" href="https://doi.org/10.1145/3780045.3780061"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span id="breathing-space-action" data-measure data-en="Read publication">Publikation lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                     </li>
                     <li class="publication-card">
-                      <h5 data-measure>Viscereality: A Bio-responsive VR System for Breath-Based Interactions and Coupled Oscillator Dynamics to Augment Altered States of Consciousness</h5>
+                      <h5 id="viscereality-title" data-measure>Viscereality: A Bio-responsive VR System for Breath-Based Interactions and Coupled Oscillator Dynamics to Augment Altered States of Consciousness</h5>
                       <p class="publication-meta" data-measure>Fejer et al. · Mensch und Computer · 2025</p>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.18420/muc2025-mci-ws11-174"><span data-measure>DOI: 10.18420/muc2025-mci-ws11-174</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                      <p class="publication-identifier" data-measure>DOI: 10.18420/muc2025-mci-ws11-174</p>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-labelledby="viscereality-action viscereality-title" aria-describedby="new-window" href="https://doi.org/10.18420/muc2025-mci-ws11-174"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span id="viscereality-action" data-measure data-en="Read publication">Publikation lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                     </li>
                   </ul>
                 </div>
@@ -699,7 +703,7 @@
             <figure class="affiliations">
               <figcaption data-measure data-en="Affiliations">Organisationen</figcaption>
               <div class="affiliation-logos">
-                <a class="affiliation-name" target="_blank" rel="noopener" aria-describedby="new-window" href="https://zen-specs.com/en/"><span data-measure>Zen Specs</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://zen-specs.com/en/"><svg class="link-icon" aria-hidden="true"><use href="#link-website"/></svg><span data-measure>Zen Specs</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
               </div>
             </figure>
             <details class="person-details" name="team-profile">
@@ -731,6 +735,7 @@
               <figcaption data-measure data-en="Affiliations">Organisationen</figcaption>
               <div class="affiliation-logos">
                 <a target="_blank" rel="noopener" aria-describedby="new-window" href="https://www.cbs.mpg.de/person/130985" data-en-href="https://www.cbs.mpg.de/person/kastrino/371395"
+                   aria-label="Profil von Alexandros Kastrinogiannis am Max-Planck-Institut für Kognitions- und Neurowissenschaften" data-en-aria-label="Alexandros Kastrinogiannis’s profile at the Max Planck Institute for Human Cognitive and Brain Sciences"
                    title="Max-Planck-Institut für Kognitions- und Neurowissenschaften" data-en-title="Max Planck Institute for Human Cognitive and Brain Sciences">
                   <img src="assets/team/mpi-cbs-de.svg" data-en-src="assets/team/mpi-cbs-en.svg" width="250" height="50"
                        alt="Max-Planck-Institut für Kognitions- und Neurowissenschaften" data-en-alt="Max Planck Institute for Human Cognitive and Brain Sciences">
@@ -746,24 +751,28 @@
                   <h4 data-measure data-en="Selected publications">Ausgewählte Publikationen</h4>
                   <ul role="list">
                     <li class="publication-card">
-                      <h5 data-measure>How Temporal Predictability of Threat and Action Preparation Affect Defensive Freezing Responses</h5>
+                      <h5 id="defensive-freezing-title" data-measure>How Temporal Predictability of Threat and Action Preparation Affect Defensive Freezing Responses</h5>
                       <p class="publication-meta" data-measure>Koppold et al. · Psychophysiology · 2026</p>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1111/psyp.70278"><span data-measure>DOI: 10.1111/psyp.70278</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                      <p class="publication-identifier" data-measure>DOI: 10.1111/psyp.70278</p>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-labelledby="defensive-freezing-action defensive-freezing-title" aria-describedby="new-window" href="https://doi.org/10.1111/psyp.70278"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span id="defensive-freezing-action" data-measure data-en="Read publication">Publikation lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                     </li>
                     <li class="publication-card">
-                      <h5 data-measure>ARIADNE: A Scientific Navigator to Find Your Way Through the Resource Labyrinth of Psychological Sciences</h5>
+                      <h5 id="ariadne-title" data-measure>ARIADNE: A Scientific Navigator to Find Your Way Through the Resource Labyrinth of Psychological Sciences</h5>
                       <p class="publication-meta" data-measure>Hartmann et al. · Advances in Methods and Practices in Psychological Science · 2025</p>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1177/25152459241297674"><span data-measure>DOI: 10.1177/25152459241297674</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                      <p class="publication-identifier" data-measure>DOI: 10.1177/25152459241297674</p>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-labelledby="ariadne-action ariadne-title" aria-describedby="new-window" href="https://doi.org/10.1177/25152459241297674"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span id="ariadne-action" data-measure data-en="Read publication">Publikation lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                     </li>
                     <li class="publication-card">
-                      <h5 data-measure>Bridging Lab and Reality: A Multi-Level Investigation of Early Adversity, Physiological Processing, and Motivated Behavior in Gamified Virtual Reality</h5>
+                      <h5 id="adversity-dissertation-title" data-measure>Bridging Lab and Reality: A Multi-Level Investigation of Early Adversity, Physiological Processing, and Motivated Behavior in Gamified Virtual Reality</h5>
                       <p class="publication-meta" data-measure data-en="Kastrinogiannis · Doctoral dissertation, University of Hamburg · 2025">Kastrinogiannis · Dissertation, Universität Hamburg · 2025</p>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://nbn-resolving.org/urn:nbn:de:gbv:18-ediss-135173"><span data-measure>URN: urn:nbn:de:gbv:18-ediss-135173</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                      <p class="publication-identifier" data-measure>URN: urn:nbn:de:gbv:18-ediss-135173</p>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-labelledby="adversity-dissertation-action adversity-dissertation-title" aria-describedby="new-window" href="https://nbn-resolving.org/urn:nbn:de:gbv:18-ediss-135173"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span id="adversity-dissertation-action" data-measure data-en="Read dissertation">Dissertation lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                     </li>
                     <li class="publication-card">
-                      <h5 data-measure>Watching with Argus eyes: Characterization of emotional and physiological responding in adults exposed to childhood maltreatment and/or recent adversity</h5>
+                      <h5 id="argus-eyes-title" data-measure>Watching with Argus eyes: Characterization of emotional and physiological responding in adults exposed to childhood maltreatment and/or recent adversity</h5>
                       <p class="publication-meta" data-measure data-en="Koppold et al. · Psychophysiology · 2023 · Kastrinogiannis, joint first author">Koppold et al. · Psychophysiology · 2023 · Kastrinogiannis, geteilte Erstautorenschaft</p>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1111/psyp.14253"><span data-measure>DOI: 10.1111/psyp.14253</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                      <p class="publication-identifier" data-measure>DOI: 10.1111/psyp.14253</p>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-labelledby="argus-eyes-action argus-eyes-title" aria-describedby="new-window" href="https://doi.org/10.1111/psyp.14253"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span id="argus-eyes-action" data-measure data-en="Read publication">Publikation lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                     </li>
                   </ul>
                 </div>
@@ -787,7 +796,7 @@
             <figure class="affiliations">
               <figcaption data-measure data-en="Affiliations">Organisationen</figcaption>
               <div class="affiliation-logos">
-                <a class="affiliation-name" target="_blank" rel="noopener" aria-describedby="new-window" href="https://devcult.io/"><span data-measure>DevCult</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://devcult.io/"><svg class="link-icon" aria-hidden="true"><use href="#link-website"/></svg><span data-measure>DevCult</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
               </div>
             </figure>
             <details class="person-details" name="team-profile">
@@ -799,15 +808,15 @@
                   <h4 data-measure data-en="Selected projects">Ausgewählte Projekte</h4>
                   <ul role="list">
                     <li>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://ars.electronica.art/outofthebox/en/teleagriculture/"><span data-measure>Teleagriculture</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://ars.electronica.art/outofthebox/en/teleagriculture/"><svg class="link-icon" aria-hidden="true"><use href="#link-website"/></svg><span data-measure>Teleagriculture</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                       <p data-measure data-en="Daniel developed the backend, REST API, and physical computing platform, including the hardware (sensors, actuators, Arduino, and Raspberry Pi) and its software logic.">Daniel entwickelte das Backend, die REST-API und die Physical-Computing-Plattform. Dazu gehörten die Hardware mit Sensoren, Aktoren, Arduino und Raspberry Pi sowie die zugehörige Softwarelogik.</p>
                     </li>
                     <li>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://tommasolanza.com/projects/eiuc/"><span data-measure>Everything is under ctrl</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://tommasolanza.com/projects/eiuc/"><svg class="link-icon" aria-hidden="true"><use href="#link-website"/></svg><span data-measure>Everything is under ctrl</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
                       <p data-measure data-en="Daniel developed the physical platform and its computing logic.">Daniel entwickelte die physische Plattform und ihre Rechnerlogik.</p>
                     </li>
                     <li>
-                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/wabkebab/agentic-flow"><span data-measure>Agentic Flow</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
+                      <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/wabkebab/agentic-flow"><svg class="link-icon" aria-hidden="true"><use href="#link-code"/></svg><span data-measure>Agentic Flow</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
                       <p data-measure data-en="Daniel designed and developed an open-source agent harness to streamline software development. It draws on harness engineering, context engineering, and software factories.">Daniel konzipierte und entwickelte ein quelloffenes Agent Harness, das die Softwareentwicklung vereinfacht. Es greift Konzepte aus Harness Engineering, Context Engineering und Software Factories auf.</p>
                     </li>
                   </ul>
@@ -822,7 +831,7 @@
   <footer class="wrap site-footer" id="mitmachen">
     <a class="footer-brand" href="#projekt"><svg class="link-icon" aria-hidden="true"><use href="#link-pulse"/></svg>Pulsraum</a>
     <p data-en="Open software. Local data. Your choice.">Offene Software. Lokale Daten. Eigene Entscheidungen.</p>
-    <a target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum/issues"><span data-measure data-en="Get involved on GitHub">Auf GitHub mitmachen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
+    <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum/issues"><svg class="link-icon" aria-hidden="true"><use href="#link-pulse"/></svg><span data-measure data-en="Get involved on GitHub">Auf GitHub mitmachen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
   </footer>
 </body>
 </html>

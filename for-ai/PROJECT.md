@@ -35,9 +35,9 @@ Current website update:
   The rendered suite checks placement, selected states, labels, keyboard and
   touch operation, reflow, and persistence across reloads.
 - [x] Combine the overview and foundations into Grundlagen. The heart, lung
-  and gamepad topics show the Polar Stream repository, SleepAp publication and
-  EC Gaming repository respectively. Projektverlauf and Team follow as separate
-  sections.
+  and gamepad topics show the Polar Stream browser prototype and repository,
+  Phone Breather and the SleepAp publication, and EC Gaming respectively.
+  Projektverlauf and Team follow as separate sections.
 - [x] The first two of five milestones are complete according to the project
   owner. The remaining milestones describe planned validation, local analysis,
   and home sleep measurement research.
@@ -112,8 +112,10 @@ and use the established miniature GitHub widget where available.
   gauge and the plane's altitude. It links to EC Games and shows a still
   flight when motion is reduced or JavaScript is unavailable.
   The heart and lungs animate inside their nodes. Each reveals its own trace.
-  The heart topic links to Polar Stream in a box with the original app logo.
-  The lung topic cites SleepAp in the same publication box used in Team.
+  The heart and lung topics link to the working Polar Stream and Phone Breather
+  prototypes before the repository and the SleepAp citation. The Polar Stream
+  links use the original app logo. SleepAp uses the same citation box as the
+  Team publications.
   The gamepad topic links to the EC Gaming repository beside the Polar Plane
   link. The hub shows both stacked traces. The old `#bausteine` bookmark
   leads to the merged introduction. The close control or Escape
@@ -213,6 +215,11 @@ In stretched cards, share extra height equally above, between and below peer
 groups. Keep the compact team headers at the top of their cards.
 For the affiliation row, equalize the visible gaps from the card edges
 and between the two full logos. Center each logo on its own row when they wrap.
+Use equal 24 px marks at both ends of stand-alone external links, with centered
+labels, 8 px gaps and 13 px inline insets. In narrow containers, place the
+marks together above the label so larger text has the full width. Keep the
+original proportions of full affiliation wordmarks.
+Use destination-specific actions and keep DOI and URN text with the citation.
 Center milestone copy and art within their cells below the corner markers.
 Menu bars use edge anchors. On desktop, start the sidebar at the top and align
 the brand and link text to the leading side. On phones, anchor the brand to the

@@ -636,11 +636,17 @@ const foundationLinks = {
   atemsignal: 'https://doi.org/10.1109/JBHI.2014.2307913',
   'kreatives-biofeedback': 'https://github.com/GeorgeFejer91/ECGaming',
 };
+const prototypeLinks = {
+  herzsignal: 'https://georgefejer91.github.io/Polar-Stream/',
+  atemsignal: 'https://ec-games.space/games/phone-breather/',
+};
 
 async function checkFoundationLinks(details, topic) {
   const visible = await details.locator('a:visible').evaluateAll(links => links.map(link => link.href));
-  assert.deepEqual(visible.filter(href => Object.values(foundationLinks).includes(href)),
-    topic in foundationLinks ? [foundationLinks[topic]] : [], 'Show foundation links only in their matching topics');
+  const topicLinks = [...Object.values(prototypeLinks), ...Object.values(foundationLinks)];
+  assert.deepEqual(visible.filter(href => topicLinks.includes(href)),
+    [prototypeLinks[topic], foundationLinks[topic]].filter(Boolean),
+    'Show the working demo before the code or study in its matching topic');
 }
 
 async function checkTopicFit(details) {
@@ -1331,7 +1337,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       return image.naturalWidth > 0;
     }), 'Phase 01 must show the Polar Stream logo');
     for (const index of [1, 4]) {
-      assert.equal(await stages.nth(index).getByRole('link', { name: 'SleepAp-Studie' }).getAttribute('href'),
+      assert.equal(await stages.nth(index).getByRole('link', { name: 'SleepAp-Studie lesen' }).getAttribute('href'),
         'https://doi.org/10.1109/JBHI.2014.2307913');
     }
     for (const [index, stage] of (await stages.all()).entries()) {
@@ -1678,7 +1684,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await link.hover();
       assert.notEqual(await icon.evaluate(svg => getComputedStyle(svg).color), rest, 'Profile icons must respond to hover');
       await kastrinogiannis.locator('.portrait').click();
-      const paper = kastrinogiannis.getByRole('link', { name: 'DOI: 10.1111/psyp.70278' });
+      const paper = kastrinogiannis.locator('a[href="https://doi.org/10.1111/psyp.70278"]');
       const card = paper.locator('..');
       const background = await card.evaluate(box => getComputedStyle(box).backgroundColor);
       await paper.hover();
@@ -1700,10 +1706,51 @@ async function checkPage(browser, name, width, height, mode = 'default') {
   }
 }
 
+async function checkExternalLinks(browser, name) {
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+  });
+  try {
+    await page.goto(url);
+    const polar = page.locator('#projektverlauf').getByRole('link', { name: 'Polar Stream auf GitHub' });
+    const link = await polar.boundingBox();
+    const left = await polar.locator('img').boundingBox();
+    const right = await polar.locator('svg').last().boundingBox();
+    const label = await polar.locator('[data-measure]').boundingBox();
+    assert.ok(Math.abs(left.height - right.height) < 1, 'Polar Stream and GitHub must have equal-size marks');
+    assert.ok(Math.abs(link.x + link.width / 2 - label.x - label.width / 2) < 1,
+      'The two marks must balance the centered label');
+
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.addStyleTag({ content: `
+      html { font-size: 200% !important; }
+      * { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
+      p { margin-block-end: 2em !important; }
+    ` });
+    await page.locator('.person').filter({ hasText: 'Alexandros Kastrinogiannis' }).locator('summary').press('Enter');
+    const dissertation = page.locator('.publication-card').filter({ has: page.locator('a[href^="https://nbn-resolving.org/"]') });
+    for (const target of [polar, dissertation]) {
+      const box = await target.boundingBox();
+      assert.ok(box && box.x >= 0 && box.x + box.width <= 320,
+        'External links must fit at 320 CSS px with enlarged and spaced text');
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 321),
+      'Enlarged and spaced text must fit without horizontal page scrolling');
+    assert.ok(await page.locator('.skip-link').evaluate(link => link.getBoundingClientRect().bottom <= 0),
+      'The unfocused skip link must stay above the viewport as text grows');
+    await dissertation.screenshot({ path: join(screenshots, `${name}-external-links-large.png`) });
+    console.log(`${name} external link balance and reflow: passed`);
+  } finally {
+    await page.close();
+  }
+}
+
 await mkdir(screenshots, { recursive: true });
 try {
   const browser = await chromium.launch();
   try {
+    await checkExternalLinks(browser, 'chromium');
     await checkZoomedMapSignals(browser);
     await checkTeamHover(browser);
     await checkOverviewAutoplay(browser);
@@ -1725,6 +1772,7 @@ try {
   }
   const safari = await webkit.launch();
   try {
+    await checkExternalLinks(safari, 'webkit');
     await checkTeamHover(safari);
     await checkTeamMorph(safari, 'webkit', { width: 390, height: 844 }, true);
     await checkPage(safari, 'webkit', 390, 844);
