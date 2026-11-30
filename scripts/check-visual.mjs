@@ -10,7 +10,7 @@ const screenshots = process.env.PULSRAUM_VISUAL_DIR ?? '.for-ai-local/visual';
 const contentTypes = { html: 'text/html', css: 'text/css', js: 'text/javascript', webp: 'image/webp', mp4: 'video/mp4', png: 'image/png', svg: 'image/svg+xml', blend: 'application/octet-stream' };
 const server = createServer(async (request, response) => {
   const pathname = request.url === '/' ? '/index.html' : request.url;
-  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|polar-stream-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane|polar-stream-mini|breathing-benchmark)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
+  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|(?:polar-stream|excite-o-meter)-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane|polar-stream-mini|breathing-benchmark)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
     response.writeHead(404).end();
     return;
   }
@@ -653,6 +653,14 @@ async function checkFoundationLinks(details, topic) {
     assert.ok(await mini.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
       'The Polar Stream Mini logo must load inside the link');
   }
+  if (topic === 'kreatives-biofeedback') {
+    const credit = details.getByRole('link', { name: 'Excite-O-Meter', exact: true });
+    assert.equal(await credit.getAttribute('href'), 'https://sites.google.com/view/exciteometer/eom');
+    assert.ok(await credit.locator('img').evaluate(async logo => {
+      await logo.decode();
+      return logo.naturalWidth > 0;
+    }), 'Show the local Excite-O-Meter logo inside the project link');
+  }
 }
 
 async function checkBenchmarkTopic(details, english = false) {
@@ -1219,7 +1227,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.deepEqual(await page.locator('a[href]').evaluateAll(links => links.filter(link =>
       link.getAttribute('href').startsWith('#') ? link.target :
         link.target !== '_blank' || !link.relList.contains('noopener') ||
-        !document.getElementById(link.getAttribute('aria-describedby'))?.textContent.trim()
+        !link.getAttribute('aria-describedby')?.split(/\s+/)
+          .some(id => id === 'new-window' && document.getElementById(id)?.textContent.trim())
     ).map(link => link.getAttribute('href'))), [], 'Page and media links open separately and describe this behavior');
     const publications = page.locator('.publication-card');
     assert.deepEqual(await publications.locator('a').evaluateAll(links => links.map(link => link.href)), [

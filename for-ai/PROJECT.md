@@ -125,7 +125,10 @@ and use the established miniature GitHub widget where available.
   citation box as the Team publications. Respyra 2.0 links to the method
   through Polar Mini’s waveform documentation.
   The gamepad topic links to the EC Gaming repository beside the Polar Plane
-  link. The hub shows both stacked traces. The old `#bausteine` bookmark
+  link. The Excite-O-Meter project link includes the original logo and credits
+  it as the foundation for Polar Stream Mini and EC Gaming that Pulsraum
+  continues to build on.
+  The hub shows both stacked traces. The old `#bausteine` bookmark
   leads to the merged introduction. The close control or Escape
   returns focus to the selected node. With enlarged text, a labeled picker
   complements the pictograms. Native fragment links reveal the same topics

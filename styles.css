@@ -432,6 +432,10 @@ a:is(:hover, :focus-visible) .link-icon,
   min-inline-size: 0;
   max-inline-size: 100%;
 }
+.project-credit { padding-block: 5px; text-decoration: none; }
+.project-credit > span { display: grid; }
+.project-credit strong { text-decoration: underline; }
+.project-credit small { color: var(--muted); font-size: .875rem; font-weight: 400; }
 .signal-panel, .signal-figure { width: 100%; min-width: 0; }
 .signal-figure figcaption { display: grid; gap: .25rem; margin-bottom: .5rem; }
 @media (max-width: 27.5rem) {
@@ -480,6 +484,8 @@ a:is(:hover, :focus-visible) .link-icon,
                         minmax(var(--topic-team-height, 0px), auto);
   }
   .topic-copy { padding: var(--box-gap) .75rem; border-block-start: 1px solid var(--rule); }
+  .topic-copy:has(> .flight-preview) { gap: .75rem; }
+  .flight-preview { max-inline-size: 24rem; }
   .topic-team {
     grid-column: 1 / -1;
     justify-content: center;
