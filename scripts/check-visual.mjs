@@ -659,6 +659,17 @@ async function checkTopicFit(details) {
       .map(element => element.id || element.className || element.textContent.trim());
   });
   assert.deepEqual(overflow, [], 'Each topic must expose its full content without a nested scroller');
+  const matchesLayout = await details.evaluate(panel => {
+    const wheel = panel.closest('.hero').querySelector('.idea-map').getBoundingClientRect();
+    const heading = panel.closest('.hero').querySelector('.hero-heading').getBoundingClientRect();
+    if (heading.right > wheel.left) return true;
+    const article = [...panel.querySelectorAll(':scope > article')].find(element => element.getClientRects().length);
+    const copy = article.querySelector('.topic-copy')?.getBoundingClientRect();
+    const team = article.querySelector('.topic-team').getBoundingClientRect();
+    return !!copy && copy.right <= wheel.left && team.top >= wheel.bottom - 1 &&
+      team.right >= wheel.left + wheel.width / 2;
+  });
+  assert.ok(matchesLayout, 'Wide topics need their main content left of the wheel and their profiles below it');
 }
 
 async function checkOverviewAutoplay(browser) {
@@ -1080,12 +1091,14 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.ok(response?.ok(), 'Website must load successfully');
     const sections = page.locator('main > section > div:first-child :is(h1, h2)');
     assert.deepEqual(await sections.allTextContents(), ['Pulsraum', 'Projektverlauf', 'Team']);
-    if (mode === 'default' && [844, 900].includes(width)) {
+    if (width >= 844) {
       const heading = await page.locator('.hero-heading').boundingBox();
       const map = await page.locator('.idea-map').boundingBox();
       const hero = await page.locator('.hero').boundingBox();
-      assert.ok(Math.abs(map.x - hero.x) < 1 && map.x + map.width <= heading.x,
-        'The wheel should sit at the left edge of the overview, beside the text');
+      assert.ok(Math.abs(map.x + map.width - hero.x - hero.width) < 1 && heading.x + heading.width <= map.x,
+        'The wheel should sit at the right edge of the overview, beside the text');
+    }
+    if (mode === 'default' && [844, 900].includes(width)) {
       if (phone) {
         const menu = await page.locator('.site-header nav').boundingBox();
         const lastNode = await page.locator('.idea-node, .map-hub').evaluateAll(nodes =>
@@ -1186,12 +1199,14 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     const details = page.locator('.overview-details');
     const hub = map.locator('.map-hub');
     const prefix = `${screenshots}/${name}-${width}x${height}-${mode}`;
+    const topicGroups = details.locator('article:visible > :is(.topic-copy, .topic-team)');
     await checkWheelLabels(map, { role: mode === 'no-js' ? 'link' : 'button' });
     if (mode !== 'no-js') {
       await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
       assert.ok(await details.isHidden());
       const position = await overviewPosition(page);
       let panelHeight;
+      let topicSlotHeights;
       let openPosition;
       for (const node of await map.locator('.idea-node').all()) {
         await node.press('Enter');
@@ -1202,6 +1217,12 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         assert.equal(await details.locator(':scope > article:visible').count(), 1);
         if (await target.evaluate(el => el.matches('.signal-figure'))) assert.equal(await details.locator('.signal-figure:visible').count(), 1);
         assert.ok(await target.locator('h2').evaluate(el => el === document.activeElement));
+        if (width >= 844) {
+          const spoke = await node.boundingBox();
+          const center = await hub.boundingBox();
+          assert.ok(spoke.x + spoke.width / 2 < center.x + center.width / 2,
+            'A selected spoke must turn toward its details on the left');
+        }
         await checkTopicTeam(details, topic);
         await checkTopicFit(details);
         await checkFoundationLinks(details, topic);
@@ -1209,6 +1230,12 @@ async function checkPage(browser, name, width, height, mode = 'default') {
           await details.screenshot({ path: `${prefix}-${topic}.png` });
         }
         panelHeight ??= await details.evaluate(panel => panel.offsetHeight);
+        if (width >= 844) {
+          const heights = await topicGroups.evaluateAll(groups => groups.map(group => group.offsetHeight));
+          assert.equal(heights.length, 2);
+          topicSlotHeights ??= heights;
+          assert.deepEqual(heights, topicSlotHeights, 'Every topic must use the same two slot heights');
+        }
         openPosition ??= await overviewPosition(page);
         assert.deepEqual(await overviewPosition(page), openPosition, 'Changing topics must keep the wheel and following section in place');
         assert.equal(await details.evaluate(panel => panel.offsetHeight), panelHeight);
@@ -1222,6 +1249,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await checkTopicFit(details);
       assert.deepEqual(await overviewPosition(page), openPosition, 'The hub must occupy the same layout as other topics');
       assert.equal(await details.evaluate(panel => panel.offsetHeight), panelHeight);
+      if (topicSlotHeights) {
+        assert.deepEqual(await topicGroups.evaluateAll(groups => groups.map(group => group.offsetHeight)), topicSlotHeights,
+          'The hub must use the same measured space as the spokes');
+      }
     } else {
       await page.locator('.hero-heading').evaluate(heading => { location.hash = 'bausteine'; });
       await page.locator('#projekt #bausteine:target').waitFor({ state: 'visible' });
@@ -1352,6 +1383,20 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await checkTopicTeam(details, 'atemsignal');
       await checkTopicFit(details);
       await details.locator('button.close-topic').press('Enter');
+    }
+    const title = page.getByRole('heading', { name: 'Pulsraum', exact: true });
+    const logo = title.locator('svg[aria-hidden="true"]');
+    assert.equal(await logo.count(), 1, 'The main title needs the menu logo');
+    assert.equal(await logo.locator('use').getAttribute('href'), await page.locator('.wordmark use').getAttribute('href'));
+    const mark = await logo.boundingBox();
+    const label = await title.locator('span').boundingBox();
+    const heading = await title.boundingBox();
+    assert.ok(mark.width > 0 && mark.x + mark.width <= label.x &&
+      Math.abs(mark.y + mark.height / 2 - label.y - label.height / 2) < 1,
+    'The pulse logo must sit to the left of the title and share its vertical center');
+    if (width <= 480) {
+      const wheel = await map.boundingBox();
+      assert.ok(heading.y + heading.height <= wheel.y, 'The wheel should sit below the title on narrow screens');
     }
     const phaseLabels = stages.locator('.milestone-card > .milestone-phase');
     const expectedPhases = ['Phase 01', 'Phase 02', 'Phase 03', 'Phase 04', 'Phase 05'];
@@ -1600,6 +1645,9 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       if (mode === 'dark' && phone) await details.locator('.flight-preview').screenshot({ path: `${prefix}-flight.png` });
       await checkTopicTeam(details, 'kreatives-biofeedback', { english: true });
       await checkTopicFit(details);
+      if (width === 1440 && mode === 'dark') {
+        await page.locator('.hero').screenshot({ path: `${prefix}-overview-open.png` });
+      }
       assert.deepEqual(await phaseLabels.allTextContents(), expectedPhases);
       await page.evaluate(() => window.scrollTo(0, 0));
       await checkLayout(page);

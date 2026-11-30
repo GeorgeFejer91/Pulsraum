@@ -27,11 +27,12 @@
     <symbol id="link-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="link-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
     <symbol id="link-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h5l2-4 4 8 2-4h7"/></symbol>
+    <symbol id="brand-pulse" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="13"/><path d="M2 16h7l3-6 5 12 4-6h9"/></symbol>
   </svg>
   <a class="skip-link" href="#projekt"><span data-en="Skip to content">Zum Inhalt</span><svg class="link-icon" aria-hidden="true"><use href="#link-section"/></svg></a>
   <header class="site-header">
     <div class="header-brand">
-      <a class="wordmark" href="#projekt" aria-label="Pulsraum, zum Projektanfang" data-en-aria-label="Pulsraum, back to the overview"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M2 16h7l3-6 5 12 4-6h9"/></svg><span data-measure>Pulsraum</span></a>
+      <a class="wordmark" href="#projekt" aria-label="Pulsraum, zum Projektanfang" data-en-aria-label="Pulsraum, back to the overview"><svg aria-hidden="true"><use href="#brand-pulse"/></svg><span data-measure>Pulsraum</span></a>
     </div>
     <nav aria-label="Hauptnavigation" data-en-aria-label="Main navigation">
       <a href="#projekt"><span data-measure data-en="Foundations">Grundlagen</span><svg class="link-icon" aria-hidden="true"><use href="#link-section"/></svg></a>
@@ -58,7 +59,7 @@
   <main>
     <section class="hero wrap" id="projekt" aria-labelledby="overview-title">
       <div class="hero-heading" id="bausteine">
-        <h1 id="overview-title" data-measure>Pulsraum</h1>
+        <h1 id="overview-title"><svg aria-hidden="true"><use href="#brand-pulse"/></svg><span data-measure>Pulsraum</span></h1>
         <p class="lead" data-measure data-en="Open biosensing for health and creative approaches to managing stress. Pulsraum builds on existing hardware, software and research.">Offene Biosensorik für Gesundheit und kreative Medien zur Stressregulation. Pulsraum baut auf vorhandener Hardware, Software und Forschung auf.</p>
         <p class="topic-hint" data-measure data-en="Choose a topic in the circle.">Wähle ein Thema im Kreis.</p>
       </div>
@@ -102,9 +103,11 @@
         <a class="close-topic fallback-close" href="#projekt" aria-label="Zurück zur Karte"><svg class="link-icon" aria-hidden="true"><use href="#link-close"/></svg></a>
         <button class="close-topic" type="button" hidden aria-label="Details schließen" data-en-aria-label="Close details">×</button>
         <article id="anwendungen" aria-labelledby="anwendungen-title">
-          <h2 id="anwendungen-title" class="box-title" data-measure data-en="Open-source software">Offene Software</h2>
-          <p data-measure data-en="We plan to bring ECG, breathing measurements and biofeedback together in one open-source browser suite. A smartphone and a Polar H10 chest strap will supply the signals.">In einer offenen Software-Suite für den Browser wollen wir EKG, Atemmessung und Biofeedback zusammenbringen. Ein Smartphone und der Polar-H10-Brustgurt sollen die Signale liefern.</p>
-          <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum"><span data-measure data-en="View project on GitHub">Projekt auf GitHub ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
+          <div class="topic-copy">
+            <h2 id="anwendungen-title" class="box-title" data-measure data-en="Open-source software">Offene Software</h2>
+            <p data-measure data-en="We plan to bring ECG, breathing measurements and biofeedback together in one open-source browser suite. A smartphone and a Polar H10 chest strap will supply the signals.">In einer offenen Software-Suite für den Browser wollen wir EKG, Atemmessung und Biofeedback zusammenbringen. Ein Smartphone und der Polar-H10-Brustgurt sollen die Signale liefern.</p>
+            <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum"><span data-measure data-en="View project on GitHub">Projekt auf GitHub ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
+          </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
             <li>
               <img class="portrait" src="assets/team/daniel-artamendi.webp" alt="" width="576" height="766" decoding="async">
@@ -116,8 +119,10 @@
           </ul>
         </article>
         <article id="lokale-daten" aria-labelledby="lokale-daten-title">
-          <h2 id="lokale-daten-title" class="box-title" data-measure data-en="Biosignals without the cloud">Biosignale ohne Cloud</h2>
-          <p data-measure data-en="Pulsraum is building an open-source alternative to Polar Flow for heart-rate recording, Kubios Cloud for breathing-rate analysis, and the HeartMath App for biofeedback. You’ll be able to record, store and analyze ECG and breathing data on your own devices without a vendor account.">Pulsraum entwickelt eine Open-Source-Alternative zu Polar Flow für die Pulsaufzeichnung, zu Kubios Cloud für die Analyse der Atemfrequenz und zur HeartMath-App für Biofeedback. Du sollst EKG- und Atemdaten auf deinen Geräten aufzeichnen, speichern und auswerten können, ganz ohne Anbieterkonto.</p>
+          <div class="topic-copy">
+            <h2 id="lokale-daten-title" class="box-title" data-measure data-en="Biosignals without the cloud">Biosignale ohne Cloud</h2>
+            <p data-measure data-en="Pulsraum is building an open-source alternative to Polar Flow for heart-rate recording, Kubios Cloud for breathing-rate analysis, and the HeartMath App for biofeedback. You’ll be able to record, store and analyze ECG and breathing data on your own devices without a vendor account.">Pulsraum entwickelt eine Open-Source-Alternative zu Polar Flow für die Pulsaufzeichnung, zu Kubios Cloud für die Analyse der Atemfrequenz und zur HeartMath-App für Biofeedback. Du sollst EKG- und Atemdaten auf deinen Geräten aufzeichnen, speichern und auswerten können, ganz ohne Anbieterkonto.</p>
+          </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
             <li>
               <img class="portrait" src="assets/team/daniel-artamendi.webp" alt="" width="576" height="766" decoding="async">
@@ -129,53 +134,55 @@
           </ul>
         </article>
         <article id="signale" class="signal-panel" aria-label="Körpersignale" data-en-aria-label="Body signals">
-          <h2 class="suite-intro box-title" data-measure data-en="The Pulsraum suite">Die Pulsraum-Suite</h2>
-          <figure id="atemsignal" class="signal-figure signal-resp" aria-labelledby="respiration-title">
-            <figcaption>
-              <h2 id="respiration-title" class="box-title" data-measure data-en="Breathing signal">Atemsignal</h2>
-              <p data-measure data-en="Tracking breathing with a smartphone">Atembewegung per Smartphone</p>
-            </figcaption>
-            <div class="signal-drawing" aria-hidden="true">
-              <svg class="signal-trace" viewBox="0 0 1760 104" preserveAspectRatio="none">
-                <path class="signal-baseline" d="M0 52H1760"/>
-                <use href="assets/illustrations/signals.svg#respiration"/>
-                <use href="assets/illustrations/signals.svg#respiration" x="880"/>
-              </svg>
-            </div>
-            <p class="signal-rate" data-measure data-en="Simulated · 15 breaths/min">Simuliert · 15 Atemzüge/min</p>
-            <div class="signal-note">
-              <p data-measure data-en="A smartphone worn on the abdomen will track how it rises and falls with each breath. Earlier research with SleepAp used a smartphone’s motion and audio recordings to screen for sleep apnea.">Ein Smartphone am Bauch soll erfassen, wie sich die Bauchdecke beim Atmen hebt und senkt. Das Forschungsprojekt SleepAp nutzte Bewegungsdaten und Tonaufnahmen eines Smartphones für das Schlafapnoe-Screening.</p>
-              <div class="publication-card">
-                <h3 data-measure>SleepAp: An Automated Obstructive Sleep Apnoea Screening Application for Smartphones</h3>
-                <p class="publication-meta" data-measure>Behar et al. · IEEE Journal of Biomedical and Health Informatics · 2015</p>
-                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><span data-measure>DOI: 10.1109/JBHI.2014.2307913</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+          <div class="topic-copy">
+            <h2 class="suite-intro box-title" data-measure data-en="The Pulsraum suite">Die Pulsraum-Suite</h2>
+            <figure id="atemsignal" class="signal-figure signal-resp" aria-labelledby="respiration-title">
+              <figcaption>
+                <h2 id="respiration-title" class="box-title" data-measure data-en="Breathing signal">Atemsignal</h2>
+                <p data-measure data-en="Tracking breathing with a smartphone">Atembewegung per Smartphone</p>
+              </figcaption>
+              <div class="signal-drawing" aria-hidden="true">
+                <svg class="signal-trace" viewBox="0 0 1760 104" preserveAspectRatio="none">
+                  <path class="signal-baseline" d="M0 52H1760"/>
+                  <use href="assets/illustrations/signals.svg#respiration"/>
+                  <use href="assets/illustrations/signals.svg#respiration" x="880"/>
+                </svg>
               </div>
-            </div>
-          </figure>
-          <figure id="herzsignal" class="signal-figure signal-ecg" aria-labelledby="ecg-title">
-            <figcaption>
-              <h2 id="ecg-title" class="box-title" data-measure data-en="ECG">EKG</h2>
-              <p data-measure data-en="Heart signal from the Polar H10">Herzsignal vom Polar H10</p>
-            </figcaption>
-            <div class="signal-drawing" aria-hidden="true">
-              <svg class="signal-trace" viewBox="0 0 1760 104" preserveAspectRatio="none">
-                <path class="signal-baseline" d="M0 66H1760"/>
-                <use href="assets/illustrations/signals.svg#ecg"/>
-                <use href="assets/illustrations/signals.svg#ecg" x="880"/>
-              </svg>
-            </div>
-            <p class="signal-rate" data-measure data-en="Simulated · 72 beats/min">Simuliert · 72 Schläge/min</p>
-            <div class="signal-note">
-              <p data-measure data-en="The Polar H10 chest strap records the heart’s electrical activity. Our Polar Stream software captures the raw ECG data for further processing. Pulsraum will use each heartbeat to trigger visual feedback.">Der Polar-H10-Brustgurt erfasst die elektrische Aktivität des Herzens. Polar Stream zeichnet die EKG-Rohdaten für die Weiterverarbeitung auf. In Pulsraum soll jeder Herzschlag eine sichtbare Rückmeldung auslösen können.</p>
-              <a class="inline-link polar-stream-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Polar-Stream">
-                <img src="assets/illustrations/polar-stream-logo.png" alt="" width="32" height="32">
-                <span class="polar-stream-label">
-                  <span data-measure data-en="Polar Stream on GitHub">Polar Stream auf GitHub</span>
-                  <svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg>
-                </span>
-              </a>
-            </div>
-          </figure>
+              <p class="signal-rate" data-measure data-en="Simulated · 15 breaths/min">Simuliert · 15 Atemzüge/min</p>
+              <div class="signal-note">
+                <p data-measure data-en="A smartphone worn on the abdomen will track how it rises and falls with each breath. Earlier research with SleepAp used a smartphone’s motion and audio recordings to screen for sleep apnea.">Ein Smartphone am Bauch soll erfassen, wie sich die Bauchdecke beim Atmen hebt und senkt. Das Forschungsprojekt SleepAp nutzte Bewegungsdaten und Tonaufnahmen eines Smartphones für das Schlafapnoe-Screening.</p>
+                <div class="publication-card">
+                  <h3 data-measure>SleepAp: An Automated Obstructive Sleep Apnoea Screening Application for Smartphones</h3>
+                  <p class="publication-meta" data-measure>Behar et al. · IEEE Journal of Biomedical and Health Informatics · 2015</p>
+                  <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><span data-measure>DOI: 10.1109/JBHI.2014.2307913</span><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg></a>
+                </div>
+              </div>
+            </figure>
+            <figure id="herzsignal" class="signal-figure signal-ecg" aria-labelledby="ecg-title">
+              <figcaption>
+                <h2 id="ecg-title" class="box-title" data-measure data-en="ECG">EKG</h2>
+                <p data-measure data-en="Heart signal from the Polar H10">Herzsignal vom Polar H10</p>
+              </figcaption>
+              <div class="signal-drawing" aria-hidden="true">
+                <svg class="signal-trace" viewBox="0 0 1760 104" preserveAspectRatio="none">
+                  <path class="signal-baseline" d="M0 66H1760"/>
+                  <use href="assets/illustrations/signals.svg#ecg"/>
+                  <use href="assets/illustrations/signals.svg#ecg" x="880"/>
+                </svg>
+              </div>
+              <p class="signal-rate" data-measure data-en="Simulated · 72 beats/min">Simuliert · 72 Schläge/min</p>
+              <div class="signal-note">
+                <p data-measure data-en="The Polar H10 chest strap records the heart’s electrical activity. Our Polar Stream software captures the raw ECG data for further processing. Pulsraum will use each heartbeat to trigger visual feedback.">Der Polar-H10-Brustgurt erfasst die elektrische Aktivität des Herzens. Polar Stream zeichnet die EKG-Rohdaten für die Weiterverarbeitung auf. In Pulsraum soll jeder Herzschlag eine sichtbare Rückmeldung auslösen können.</p>
+                <a class="inline-link polar-stream-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Polar-Stream">
+                  <img src="assets/illustrations/polar-stream-logo.png" alt="" width="32" height="32">
+                  <span class="polar-stream-label">
+                    <span data-measure data-en="Polar Stream on GitHub">Polar Stream auf GitHub</span>
+                    <svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg>
+                  </span>
+                </a>
+              </div>
+            </figure>
+          </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
             <li>
               <img class="portrait" src="assets/team/crop_selfie.png" alt="" width="398" height="398" decoding="async">
@@ -208,33 +215,35 @@
           </ul>
         </article>
         <article id="kreatives-biofeedback" aria-labelledby="kreatives-biofeedback-title">
-          <h2 id="kreatives-biofeedback-title" class="box-title" data-measure data-en="Creative biofeedback">Kreatives Biofeedback</h2>
-          <figure class="flight-preview">
-            <figcaption><strong data-measure>Polar Plane</strong><span data-measure data-en="Simulated flight">Simulierter Flug</span></figcaption>
-            <svg class="flight-scene" viewBox="0 0 480 188" aria-hidden="true">
-              <image href="assets/illustrations/polar-plane.svg" width="480" height="188"/>
-              <g class="flight-rings" fill="none" stroke="#ffda61" stroke-width="6">
-                <circle r="57" transform="translate(241 94) scale(.14)"/><circle r="57" transform="translate(244 96) scale(.23)"/><circle r="57" transform="translate(252 106) scale(.56)"/>
-              </g>
-              <g class="flight-plane" transform="translate(250 130) rotate(6)"><use href="assets/illustrations/polar-plane.svg#aircraft"/></g>
-            </svg>
-            <div class="flight-instruments" aria-hidden="true">
-              <div>
-                <span data-measure data-en="ECG">EKG</span>
-                <svg viewBox="0 0 440 104" preserveAspectRatio="none" class="flight-ecg">
-                  <g><use href="assets/illustrations/signals.svg#ecg"/><use href="assets/illustrations/signals.svg#ecg" x="880"/></g>
-                </svg>
+          <div class="topic-copy">
+            <h2 id="kreatives-biofeedback-title" class="box-title" data-measure data-en="Creative biofeedback">Kreatives Biofeedback</h2>
+            <figure class="flight-preview">
+              <figcaption><strong data-measure>Polar Plane</strong><span data-measure data-en="Simulated flight">Simulierter Flug</span></figcaption>
+              <svg class="flight-scene" viewBox="0 0 480 188" aria-hidden="true">
+                <image href="assets/illustrations/polar-plane.svg" width="480" height="188"/>
+                <g class="flight-rings" fill="none" stroke="#ffda61" stroke-width="6">
+                  <circle r="57" transform="translate(241 94) scale(.14)"/><circle r="57" transform="translate(244 96) scale(.23)"/><circle r="57" transform="translate(252 106) scale(.56)"/>
+                </g>
+                <g class="flight-plane" transform="translate(250 130) rotate(6)"><use href="assets/illustrations/polar-plane.svg#aircraft"/></g>
+              </svg>
+              <div class="flight-instruments" aria-hidden="true">
+                <div>
+                  <span data-measure data-en="ECG">EKG</span>
+                  <svg viewBox="0 0 440 104" preserveAspectRatio="none" class="flight-ecg">
+                    <g><use href="assets/illustrations/signals.svg#ecg"/><use href="assets/illustrations/signals.svg#ecg" x="880"/></g>
+                  </svg>
+                </div>
+                <div>
+                  <span data-measure data-en="Excitement">Aufregung</span>
+                  <div class="flight-gauge"><i></i></div>
+                </div>
               </div>
-              <div>
-                <span data-measure data-en="Excitement">Aufregung</span>
-                <div class="flight-gauge"><i></i></div>
-              </div>
+            </figure>
+            <p data-measure data-en="We plan to use heart and breathing signals to control games and visualizations. In the preview of EC Gaming’s Polar Plane, shorter gaps between ECG peaks raise the simulated Excite-O-Meter score. The plane rises or falls with the score.">Herz- und Atemsignale sollen Spiele und Visualisierungen steuern. In der Polar-Plane-Vorschau von EC Gaming steigt der simulierte Excite-O-Meter-Wert bei kürzeren Abständen zwischen EKG-Spitzen. Das Flugzeug folgt dem Wert.</p>
+            <div class="related-links">
+              <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://ec-games.space/"><span data-measure data-en="Find Polar Plane on EC Games">Polar Plane auf EC Games öffnen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+              <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/ECGaming"><span data-measure data-en="EC Gaming on GitHub">EC Gaming auf GitHub</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
             </div>
-          </figure>
-          <p data-measure data-en="We plan to use heart and breathing signals to control games and visualizations. In the preview of EC Gaming’s Polar Plane, shorter gaps between ECG peaks raise the simulated Excite-O-Meter score. The plane rises or falls with the score.">Herz- und Atemsignale sollen Spiele und Visualisierungen steuern. In der Polar-Plane-Vorschau von EC Gaming steigt der simulierte Excite-O-Meter-Wert bei kürzeren Abständen zwischen EKG-Spitzen. Das Flugzeug folgt dem Wert.</p>
-          <div class="related-links">
-            <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://ec-games.space/"><span data-measure data-en="Find Polar Plane on EC Games">Polar Plane auf EC Games öffnen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
-            <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/ECGaming"><span data-measure data-en="EC Gaming on GitHub">EC Gaming auf GitHub</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
           </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
             <li>

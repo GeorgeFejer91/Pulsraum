@@ -208,7 +208,7 @@ const signalRows = [...signalPanel.querySelectorAll('.signal-figure')];
 const articles = [...details.querySelectorAll(':scope > article')];
 function measureLayout() {
   measure();
-  // Measure every topic in the same grid column, without disturbing focus or signal playback.
+  // Measure each topic at its rendered column widths without disturbing focus or playback.
   const sample = details.cloneNode(true);
   sample.classList.add('topic-sizing');
   sample.hidden = false;
@@ -221,14 +221,23 @@ function measureLayout() {
   for (const panel of panels) panel.hidden = false;
   details.after(sample);
 
-  let height = 0;
+  const regions = [
+    ['--topic-height', panels],
+    ['--topic-copy-height', [...sample.querySelectorAll('.topic-copy')]],
+    ['--topic-team-height', [...sample.querySelectorAll('.topic-team')]],
+  ];
+  const heights = regions.map(() => 0);
   for (const activeRow of [null, ...rows]) {
     for (const row of rows) row.hidden = !!activeRow && row !== activeRow;
     measureText(activeRow ? signalText : text);
-    height = Math.max(height, ...panels.map(panel => panel.getBoundingClientRect().height));
+    regions.forEach(([, elements], index) => {
+      heights[index] = Math.max(heights[index], ...elements.map(element => element.getBoundingClientRect().height));
+    });
   }
   sample.remove();
-  details.style.setProperty('--topic-height', `${Math.ceil(height)}px`);
+  regions.forEach(([property], index) => {
+    details.style.setProperty(property, `${Math.ceil(heights[index])}px`);
+  });
 }
 
 for (const article of articles) article.tabIndex = 0;

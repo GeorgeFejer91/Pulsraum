@@ -51,6 +51,10 @@ sections at desktop and phone sizes in light and dark themes. Check each
 [architecture and ownership](./PROJECT.md#architecture-and-ownership). Check
 the circular cloud on desktop and phone. Open each node’s details, switch
 between signals, open both at the hub, and check dismissal and focus.
+On wide screens, check that topic text and media stay to the left of the wheel
+and that the profiles use the row below it. Compare the two region heights
+across all six selections at the same width, language, and text size. Check
+that the main title uses the same pulse logo as the menu.
 At 50% pixel scale, check that each waveform clears pixels from earlier frames.
 Verify the rotating nodes, upright icons, wheel controls with localized
 accessible names, absence of visible wheel labels, and reduced-motion states. Confirm

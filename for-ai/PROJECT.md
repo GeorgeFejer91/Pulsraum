@@ -47,9 +47,10 @@ Current website update:
 - [x] Show the responsible team members below each overview topic and the hub.
   The rendered suite checks the visible assignments, bilingual descriptions,
   and portrait-and-text layout, including enlarged text and text spacing.
-- [x] Give overview topics the available width and a shared measured height.
-  Check all topics for full text and zero internal scrolling with the wheel
-  at the leading edge on wide screens.
+- [x] Give all wheel topics the same measured space for copy and team profiles.
+  On wide screens the copy sits left of the wheel and the profiles use the
+  row below it. Check that all topics show their full text without internal
+  scrolling.
 - [x] Remove the team dropdown control from interactive cards. The rendered
   suite checks the five-second mouse hover delay and cancellation alongside
   the existing click, touch, and keyboard interactions.
@@ -84,13 +85,18 @@ and use the established miniature GitHub widget where available.
   ECG and creative biofeedback sit inside one dashed circle. The five nodes
   and central suite use icons with accessible names in German and English.
   Choosing a node turns the cloud toward its inline explanation while the
-  icons stay upright. The wheel sits at the leading edge on wide screens,
-  and the detail panel uses the remaining column. Pretext measures all six
-  topic layouts at the current width and type size. The panel reserves the
-  height of the tallest one so the topics can change without shifting the
-  wheel or the following section. Short or narrow screens use normal document
-  scrolling when the full topic extends below the viewport. On narrow screens
-  the closed panel collapses below the wheel.
+  icons stay upright. The wheel sits on the right on wide screens and turns
+  toward the detail panel on the left. The main title uses the menu's pulse
+  logo to the left of the word Pulsraum. On wide screens, primary content uses
+  the left column and profiles share a full-width row beneath the wheel.
+  Pretext measures the copy and profiles of all six topics at their rendered
+  widths and current type size. The tallest result for each region sets a
+  shared height for that region. Distribute unused space evenly around the
+  groups. Switching topics keeps the wheel and following section in place.
+  On narrow screens the copy and profiles stack below the wheel and share one
+  measured panel height while a topic is open. Short or narrow screens use
+  normal document scrolling when the content extends below the viewport.
+  Keep text readable at user-selected sizes and reserve more room when needed.
   The visible overview advances through the five spokes every 15 seconds
   and starts a fresh countdown after a manual selection. It preserves keyboard
   focus and scroll position, and honors reduced motion. On desktop, the title
