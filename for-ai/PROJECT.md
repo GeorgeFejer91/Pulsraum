@@ -111,6 +111,8 @@ nodes in the overview and separate boxes for foundations, milestones and people.
 - **Grundlagen** introduces the hardware, software, and published research that
   Pulsraum builds on. Each box links to its associated paper or software.
   The SleepAp paper uses the same citation box as the Team publications.
+  The Polar Stream GitHub link uses the original app logo in a clickable box
+  with the same reduced-motion-aware hover glow as the team profiles.
 - **Projektverlauf** presents the five milestones in an ordered list. Each card
   shows its number at the top left and its labeled progress checkbox at the
   top right. At the default text size, the checkbox is at least 44 CSS pixels
@@ -217,6 +219,9 @@ Public copy describes planned measurement software, not an already validated med
 The visual direction uses warm light surfaces, deep green type, compact document flow and four anchor-linked sections. The dark theme uses subdued green-black surfaces. The theme follows the system until a visitor chooses a mode, and the browser retains that choice when storage is available. Use blue for respiration and red for ECG in both themes, with text labels on the two signal traces. Native controls, visible keyboard focus, wrapping text and a usable no-JavaScript fallback are required. German is the default and the JavaScript-free version. The menu switches the whole page between German and English and remembers the selection when browser storage is available. Keep both versions aligned and avoid em dashes in project copy.
 
 The main navigation stays visible as a left sidebar on wide screens with a mouse or trackpad and as a bottom menu on phones and narrow screens. Native anchor links scroll smoothly when the visitor allows motion. The bottom menu leaves room to reach the footer and its links. This layout shipped in `f1a6ab7` and passed the live Brave, Chromium, and WebKit checks. [Pages deployment](https://github.com/GeorgeFejer91/Pulsraum/actions/runs/45833362433)
+
+Links to other pages and the standalone video open in a new tab or window.
+Same-page links navigate within the current tab.
 
 ## Current verified state
 

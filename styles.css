@@ -134,6 +134,26 @@ a:is(:hover, :focus-visible) .link-icon,
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.polar-stream-link {
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: .375rem .625rem;
+  border: 1px solid var(--box-rule);
+  background: var(--paper);
+}
+.polar-stream-link img {
+  flex: none;
+  border-radius: 50%;
+  background: #f6f5ef;
+}
+.polar-stream-label {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+  max-width: 100%;
+}
+.polar-stream-link:focus-visible { border-color: var(--focus); }
 
 .signal-resp { color: var(--respiration); }
 .signal-ecg { color: var(--ecg); }
@@ -424,12 +444,12 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 [data-text-measurement="ready"] .person { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
-  .team-row > .person:hover { border-color: var(--focus); }
+  :is(.team-row > .person, .polar-stream-link):hover { border-color: var(--focus); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .team-row > .person:hover { animation: profile-border-glow 2.4s ease-in-out infinite; }
+  :is(.team-row > .person, .polar-stream-link):hover { animation: card-border-glow 2.4s ease-in-out infinite; }
 }
-@keyframes profile-border-glow {
+@keyframes card-border-glow {
   0%, 100% {
     border-color: color-mix(in srgb, var(--focus) 35%, var(--box-rule));
     box-shadow: 0 0 0 0 transparent;

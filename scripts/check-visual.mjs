@@ -10,7 +10,7 @@ const screenshots = process.env.PULSRAUM_VISUAL_DIR ?? '.for-ai-local/visual';
 const contentTypes = { html: 'text/html', css: 'text/css', js: 'text/javascript', webp: 'image/webp', mp4: 'video/mp4', png: 'image/png', svg: 'image/svg+xml', blend: 'application/octet-stream' };
 const server = createServer(async (request, response) => {
   const pathname = request.url === '/' ? '/index.html' : request.url;
-  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
+  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|polar-stream-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
     response.writeHead(404).end();
     return;
   }
@@ -721,23 +721,26 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
     const summary = card.locator('summary');
     await card.scrollIntoViewIfNeeded();
     if (!phone) {
-      await card.hover();
-      const shadows = await card.evaluate(async profile => {
-        const pulse = profile.getAnimations().find(animation => animation.animationName === 'profile-border-glow');
-        if (!pulse || pulse.effect.getTiming().iterations !== Infinity) {
-          throw Error('The hovered card border must glow in a repeating cycle');
-        }
-        pulse.pause();
-        await pulse.ready;
-        return [0, .5].map(phase => {
-          pulse.currentTime = pulse.effect.getTiming().duration * phase;
-          return getComputedStyle(profile).boxShadow;
+      const polar = page.getByRole('link', { name: 'Polar Stream auf GitHub' });
+      for (const [box, label] of [[polar, 'polar-stream'], [card, 'team']]) {
+        await box.hover();
+        const shadows = await box.evaluate(async element => {
+          const pulse = element.getAnimations().find(animation => animation.animationName === 'card-border-glow');
+          if (!pulse || pulse.effect.getTiming().iterations !== Infinity) {
+            throw Error('The hovered card border must glow in a repeating cycle');
+          }
+          pulse.pause();
+          await pulse.ready;
+          return [0, .5].map(phase => {
+            pulse.currentTime = pulse.effect.getTiming().duration * phase;
+            return getComputedStyle(element).boxShadow;
+          });
         });
-      });
-      assert.notEqual(...shadows, 'Border glow must brighten within each cycle');
-      await card.screenshot({ path: `${screenshots}/${name}-team-glow.png` });
-      await page.mouse.move(0, 0);
-      assert.equal(await card.evaluate(profile => profile.getAnimations().length), 0, 'The pulse stops on pointer exit');
+        assert.notEqual(...shadows, 'Border glow must brighten within each cycle');
+        await box.screenshot({ path: `${screenshots}/${name}-${label}-glow.png` });
+        await page.mouse.move(0, 0);
+        assert.equal(await box.evaluate(element => element.getAnimations().length), 0, 'The pulse stops on pointer exit');
+      }
     }
 
     const before = await card.boundingBox();
@@ -949,6 +952,11 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.deepEqual(await page.locator('a[href]').evaluateAll(links =>
       links.filter(link => !link.querySelector('svg, img')).map(link => link.getAttribute('href'))), [],
     'Every hyperlink needs an icon or institutional wordmark');
+    assert.deepEqual(await page.locator('a[href]').evaluateAll(links => links.filter(link =>
+      link.getAttribute('href').startsWith('#') ? link.target :
+        link.target !== '_blank' || !link.relList.contains('noopener') ||
+        !document.getElementById(link.getAttribute('aria-describedby'))?.textContent.trim()
+    ).map(link => link.getAttribute('href'))), [], 'Page and media links open separately and describe this behavior');
     const publications = page.locator('.publication-card');
     assert.deepEqual(await publications.locator('a').evaluateAll(links => links.map(link => link.href)), [
       'https://doi.org/10.1109/JBHI.2014.2307913',
@@ -969,6 +977,9 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.equal(await buildingBlocks.getByRole('article').count(), 3);
     assert.equal(await buildingBlocks.getByRole('link', { name: 'DOI: 10.1109/JBHI.2014.2307913' }).getAttribute('href'),
       'https://doi.org/10.1109/JBHI.2014.2307913');
+    const polar = buildingBlocks.getByRole('link', { name: 'Polar Stream auf GitHub' });
+    assert.ok(await polar.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
+      'The Polar Stream logo must load inside the link');
     const milestones = page.getByRole('region', { name: 'Projektverlauf' });
     if (mode !== 'no-js') {
       await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });

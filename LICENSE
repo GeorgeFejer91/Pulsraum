@@ -21,6 +21,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Third-party files in assets/pretext retain their own accompanying license.
+The Polar Stream logo in assets/illustrations/polar-stream-logo.png comes
+from download/favicon.png in https://github.com/GeorgeFejer91/Polar-Stream.
+Its upstream MIT license accompanies the local image.
 
 The institutional logos in assets/team/mpib-de.svg, assets/team/mpib-en.svg
 and assets/team/universitaet-konstanz.svg are excluded from the MIT grant.
