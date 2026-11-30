@@ -37,9 +37,11 @@ Current website update:
 - [x] Combine the overview and foundations into Grundlagen. The heart, lung
   and gamepad topics show Polar Stream Mini’s quick start and signal reference,
   Lyn Phan’s smartphone breathing repository and the SleepAp publication, and
-  EC Gaming respectively. The breathing topic describes the planned comparison
-  with simultaneous spirometer measurements of airflow and breath volume.
-  Projektverlauf and Team follow as separate sections.
+  EC Gaming respectively. Projektverlauf and Team follow as separate sections.
+- [x] Combine open-source software and on-device biosignal data into one wheel
+  topic. A separate breathing-sensor benchmark topic illustrates the planned
+  comparison of smartphone and Polar H10 accelerometers with a Vernier
+  spirometer. The rendered suite exercises both topics and the old local-data bookmark.
 - [x] The first two of five milestones are complete according to the project
   owner. The remaining milestones describe planned validation, local analysis,
   and home sleep measurement research.
@@ -83,8 +85,11 @@ cards they directly support. Keep each link in the box with the relevant copy
 and use the established miniature GitHub widget where available.
 
 - **Grundlagen** connects five illustrated concepts to the planned open
-  software suite on both desktop and phone. Open source, breathing, local data,
-  ECG and creative biofeedback sit inside one dashed circle. The five nodes
+  software suite on both desktop and phone. Open-source data, breathing, the
+  breathing-sensor benchmark, ECG and creative biofeedback sit inside one
+  dashed circle. The open-source topic covers local recording, storage and
+  analysis. The benchmark topic uses a phone, chest strap and spirometer SVG
+  to show which measurements will be compared. The five nodes
   and central suite use icons with accessible names in German and English.
   Choosing a node turns the cloud toward its inline explanation while the
   icons stay upright. The wheel sits on the right on wide screens and turns
@@ -104,9 +109,9 @@ and use the established miniature GitHub widget where available.
   focus and scroll position, and honors reduced motion. On desktop, the title
   moves and scales into place as the explanation appears.
   Each topic ends with two-sentence profiles beside circular portraits.
-  Daniel appears for open-source development and local data. George and
-  Alexandros cover the science and signal processing, joined by Alex for
-  hardware ergonomics on the breathing and ECG topics and by Daniel for
+  Daniel appears for the open-source data topic. George and Alexandros
+  cover the science and signal processing, joined by Alex for hardware
+  ergonomics on the breathing, benchmark and ECG topics and by Daniel for
   creative biofeedback. The hub shows all four. The site reuses the Team
   portraits.
   Selecting the gamepad opens a miniature Polar Plane flight through rings.

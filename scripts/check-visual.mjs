@@ -10,7 +10,7 @@ const screenshots = process.env.PULSRAUM_VISUAL_DIR ?? '.for-ai-local/visual';
 const contentTypes = { html: 'text/html', css: 'text/css', js: 'text/javascript', webp: 'image/webp', mp4: 'video/mp4', png: 'image/png', svg: 'image/svg+xml', blend: 'application/octet-stream' };
 const server = createServer(async (request, response) => {
   const pathname = request.url === '/' ? '/index.html' : request.url;
-  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|polar-stream-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane|polar-stream-mini)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
+  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|polar-stream-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane|polar-stream-mini|breathing-benchmark)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
     response.writeHead(404).end();
     return;
   }
@@ -457,7 +457,7 @@ async function checkLayout(page) {
     }
     const map = document.querySelector('.idea-map');
     const nodes = [...map.querySelectorAll('.idea-node')];
-    const expectedIcons = ['open-source', 'lungs', 'local-data', 'heart', 'biofeedback'];
+    const expectedIcons = ['open-source', 'lungs', 'benchmarking', 'heart', 'biofeedback'];
     const spokes = [...map.querySelectorAll('.map-spoke')];
     if (nodes.length !== 5 || spokes.length !== 5) issues.push('Each of the five ideas needs its own spoke');
     const hub = map.querySelector('.map-hub');
@@ -615,8 +615,8 @@ async function checkWheelLabels(map, { english = false, role = 'button' } = {}) 
   assert.equal((await map.locator('.map-wheel').innerText()).trim(), '', 'The animation wheel must show no written labels');
   assert.equal(await map.locator('svg text:visible').count(), 0, 'Wheel icons must contain no visible lettering');
   const names = english
-    ? ['Pulsraum, open software suite', 'Open Source', 'Breathing', 'On-device data', 'ECG', 'Creative biofeedback']
-    : ['Pulsraum, offene Software-Suite', 'Open Source', 'Atmung', 'Lokale Daten', 'EKG', 'Kreatives Biofeedback'];
+    ? ['Pulsraum, open software suite', 'Open-source data', 'Breathing', 'Breathing sensor benchmark', 'ECG', 'Creative biofeedback']
+    : ['Pulsraum, offene Software-Suite', 'Open-Source-Daten', 'Atmung', 'Atemsensoren im Vergleich', 'EKG', 'Kreatives Biofeedback'];
   for (const name of names) {
     assert.equal(await map.getByRole(role, { name, exact: true }).count(), 1, `The wheel needs a control named ${name}`);
   }
@@ -653,6 +653,18 @@ async function checkFoundationLinks(details, topic) {
     assert.ok(await mini.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
       'The Polar Stream Mini logo must load inside the link');
   }
+}
+
+async function checkBenchmarkTopic(details, english = false) {
+  const topic = details.locator('#sensorvergleich');
+  assert.ok(await topic.getByRole('heading', {
+    name: english ? 'Breathing sensor benchmark' : 'Atemsensoren im Vergleich',
+  }).isVisible());
+  assert.match(await topic.locator('.topic-copy p').innerText(), english
+    ? /acceleration.*phone.*Polar H10.*Vernier spirometer.*airflow and breath volume/s
+    : /Beschleunigungssignale.*Smartphone.*Polar H10.*Vernier-Spirometer.*Atemfluss und Atemvolumen/s);
+  const icon = topic.locator('.topic-copy svg use');
+  assert.ok(await icon.evaluate(element => element.getBBox().width > 0), 'The benchmark infographic must render');
 }
 
 async function checkTopicFit(details) {
@@ -758,7 +770,7 @@ async function checkOverviewAutoplay(browser) {
     await hero.screenshot({ path: `${screenshots}/overview-autoplay.png` });
 
     const panelHeight = await details.evaluate(panel => panel.offsetHeight);
-    for (const id of ['lokale-daten', 'kreatives-biofeedback', 'herzsignal', 'atemsignal', 'anwendungen']) {
+    for (const id of ['sensorvergleich', 'kreatives-biofeedback', 'herzsignal', 'atemsignal', 'anwendungen']) {
       await page.clock.runFor(15000);
       assert.deepEqual(await overviewPosition(page), position, 'Autoplay must keep the wheel and following section in place');
       assert.equal(await details.evaluate(panel => panel.offsetHeight), panelHeight, 'All topics must share one panel height');
@@ -826,7 +838,7 @@ async function checkTopicTeam(details, topic, { english = false, measured = true
   const software = 'Daniel Artamendi';
   const teams = {
     anwendungen: [software],
-    'lokale-daten': [software],
+    sensorvergleich: [...scientists, hardware],
     atemsignal: [...scientists, hardware],
     herzsignal: [...scientists, hardware],
     'kreatives-biofeedback': [...scientists, software],
@@ -1214,6 +1226,13 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     if (mode !== 'no-js') {
       await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
       assert.ok(await details.isHidden());
+      if (width === 1440 && mode === 'default') {
+        await page.locator('.hero-heading').evaluate(() => { location.hash = 'lokale-daten'; });
+        await page.locator('#anwendungen:visible').waitFor();
+        await page.locator('.hero-heading').evaluate(() => { location.hash = 'projekt'; });
+        await details.waitFor({ state: 'hidden' });
+        await page.evaluate(() => window.scrollTo(0, 0));
+      }
       const position = await overviewPosition(page);
       let panelHeight;
       let topicSlotHeights;
@@ -1236,7 +1255,11 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         await checkTopicTeam(details, topic);
         await checkTopicFit(details);
         await checkFoundationLinks(details, topic);
-        if (topic in foundationLinks && (width === 1440 || mode === 'dark')) {
+        if (topic === 'anwendungen') {
+          assert.match(await target.locator('.topic-copy').innerText(), /quelloffen.*ohne Cloud/s);
+        }
+        if (topic === 'sensorvergleich') await checkBenchmarkTopic(details);
+        if ((topic in foundationLinks || topic === 'sensorvergleich') && (width === 1440 || mode === 'dark')) {
           await details.screenshot({ path: `${prefix}-${topic}.png` });
         }
         panelHeight ??= await details.evaluate(panel => panel.offsetHeight);
@@ -1267,6 +1290,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await page.locator('.hero-heading').evaluate(heading => { location.hash = 'bausteine'; });
       await page.locator('#projekt #bausteine:target').waitFor({ state: 'visible' });
       assert.ok(await details.isHidden());
+      await page.locator('.hero-heading').evaluate(() => { location.hash = 'lokale-daten'; });
+      await page.locator('#anwendungen:visible').waitFor();
+      await map.getByRole('link', { name: 'Atemsensoren im Vergleich' }).click();
+      await checkBenchmarkTopic(details);
       await map.locator('.idea-node.map-creative').click();
       await checkFoundationLinks(details, 'kreatives-biofeedback');
       assert.ok(await details.locator('.flight-preview').isVisible());
@@ -1637,6 +1664,18 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.equal(await affiliations.getByRole('link', { name: 'University of Konstanz' })
         .getAttribute('href'), 'https://www.uni-konstanz.de/en/');
       await checkWheelLabels(map, { english: true });
+      const source = map.getByRole('button', { name: 'Open-source data' });
+      if (phone) await source.tap();
+      else await source.press('Enter');
+      assert.match(await details.locator('#anwendungen .topic-copy').innerText(),
+        /open-source Pulsraum.*on your own devices.*without a cloud service/s);
+      await checkTopicFit(details);
+      const benchmark = map.getByRole('button', { name: 'Breathing sensor benchmark' });
+      if (phone) await benchmark.tap();
+      else await benchmark.press('Enter');
+      await checkBenchmarkTopic(details, true);
+      await checkTopicFit(details);
+      await details.screenshot({ path: `${prefix}-sensorvergleich-en.png` });
       const creative = map.getByRole('button', { name: 'Creative biofeedback' });
       assert.equal(await creative.getAttribute('aria-controls'), 'kreatives-biofeedback');
       if (phone) await creative.tap();

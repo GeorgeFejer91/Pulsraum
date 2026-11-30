@@ -216,11 +216,11 @@ a:is(:hover, :focus-visible) .link-icon,
 .map-wave { position: absolute; z-index: -1; pointer-events: none; }
 .idea-map:has(.map-wave.signal-resp:not([hidden])) .map-spoke.signal-resp,
 .idea-map:has(.map-wave.signal-ecg:not([hidden])) .map-spoke.signal-ecg { opacity: 0; }
-.map-data { color: var(--validation-flow); }
+.map-benchmark, .benchmark-icon { color: var(--validation-flow); }
 .map-creative { color: var(--validation-polar); }
 .map-source { --x: 50%; --y: 18%; --drift-period: 8s; }
 .idea-node.signal-resp { --x: 19.6%; --y: 40.1%; --drift-period: 9.5s; --drift-phase: -3s; }
-.idea-node.map-data { --x: 80.4%; --y: 40.1%; --drift-period: 8.5s; --drift-phase: -5s; }
+.idea-node.map-benchmark { --x: 80.4%; --y: 40.1%; --drift-period: 8.5s; --drift-phase: -5s; }
 .idea-node.signal-ecg { --x: 31.2%; --y: 75.9%; --drift-period: 7.5s; --drift-phase: -1s; }
 .idea-node.map-creative { --x: 68.8%; --y: 75.9%; --drift-period: 10s; --drift-phase: -7s; }
 .map-hub { --x: 50%; --y: 50%; --drift-period: 11s; --drift-phase: -4s; }
@@ -318,6 +318,7 @@ a:is(:hover, :focus-visible) .link-icon,
   text-align: center;
 }
 .overview-details p { color: var(--muted); }
+.benchmark-icon { display: block; width: min(100%, 5rem); height: auto; }
 .flight-preview {
   width: min(100%, 28rem, max(19rem, 65svh));
   min-width: 0;

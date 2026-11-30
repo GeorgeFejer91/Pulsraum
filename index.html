@@ -70,7 +70,7 @@
           <svg class="map-links" viewBox="0 0 1000 1000" aria-hidden="true">
             <path class="map-spoke" d="M500 180V500"/>
             <path class="map-spoke signal-resp" d="M196 401C320 375 384 486 500 500"/>
-            <path class="map-spoke map-data" d="M804 401C680 375 616 486 500 500"/>
+            <path class="map-spoke map-benchmark" d="M804 401C680 375 616 486 500 500"/>
             <path class="map-spoke signal-ecg" d="M312 759C355 707 333 539 500 500"/>
             <path class="map-spoke map-creative" d="M688 759C645 707 667 539 500 500"/>
           </svg>
@@ -79,14 +79,14 @@
           <a class="map-hub" href="#signale" aria-label="Pulsraum, offene Software-Suite" data-en-aria-label="Pulsraum, open software suite">
             <svg class="map-icon" viewBox="0 0 128 128" aria-hidden="true"><use href="assets/illustrations/overview-icons.svg#suite"/></svg>
           </a>
-          <a class="idea-node map-source" href="#anwendungen" aria-label="Open Source">
+          <a class="idea-node map-source" href="#anwendungen" aria-label="Open-Source-Daten" data-en-aria-label="Open-source data">
             <svg class="map-icon" viewBox="0 0 128 128" aria-hidden="true"><use href="assets/illustrations/overview-icons.svg#open-source"/></svg>
           </a>
           <a class="idea-node signal-resp" href="#atemsignal" aria-label="Atmung" data-en-aria-label="Breathing">
             <span class="map-icon organ-frame" aria-hidden="true"><svg class="organ-motion" viewBox="0 0 48 48"><use href="assets/illustrations/overview-icons.svg#lungs" width="48" height="48"/></svg></span>
           </a>
-          <a class="idea-node map-data" href="#lokale-daten" aria-label="Lokale Daten" data-en-aria-label="On-device data">
-            <svg class="map-icon" viewBox="0 0 128 128" aria-hidden="true"><use href="assets/illustrations/overview-icons.svg#local-data"/></svg>
+          <a class="idea-node map-benchmark" href="#sensorvergleich" aria-label="Atemsensoren im Vergleich" data-en-aria-label="Breathing sensor benchmark">
+            <svg class="map-icon" viewBox="0 0 128 128" aria-hidden="true"><use href="assets/illustrations/breathing-benchmark.svg#benchmarking"/></svg>
           </a>
           <a class="idea-node signal-ecg" href="#herzsignal" aria-label="EKG" data-en-aria-label="ECG">
             <span class="map-icon organ-frame" aria-hidden="true"><svg class="organ-motion" viewBox="0 0 48 48"><use href="assets/illustrations/overview-icons.svg#heart" width="48" height="48"/></svg></span>
@@ -104,9 +104,9 @@
         <a class="close-topic fallback-close" href="#projekt" aria-label="Zurück zur Karte"><svg class="link-icon" aria-hidden="true"><use href="#link-close"/></svg></a>
         <button class="close-topic" type="button" hidden aria-label="Details schließen" data-en-aria-label="Close details">×</button>
         <article id="anwendungen" aria-labelledby="anwendungen-title">
-          <div class="topic-copy">
-            <h2 id="anwendungen-title" class="box-title" data-measure data-en="Open-source software">Offene Software</h2>
-            <p data-measure data-en="We plan to bring ECG, breathing measurements and biofeedback together in one open-source browser suite. A smartphone and a Polar H10 chest strap will supply the signals.">In einer offenen Software-Suite für den Browser wollen wir EKG, Atemmessung und Biofeedback zusammenbringen. Ein Smartphone und der Polar-H10-Brustgurt sollen die Signale liefern.</p>
+          <div class="topic-copy" id="lokale-daten">
+            <h2 id="anwendungen-title" class="box-title" data-measure data-en="Open-source data">Open-Source-Daten</h2>
+            <p data-measure data-en="With the open-source Pulsraum browser suite, you’ll be able to record, store and analyze your ECG and breathing signals on your own devices and use them for biofeedback. Your data stays on your devices without a cloud service or vendor account.">Mit der quelloffenen Pulsraum-Suite für den Browser sollst du EKG- und Atemsignale auf deinen eigenen Geräten aufzeichnen, speichern, auswerten und für Biofeedback nutzen können. Deine Daten bleiben auf deinen Geräten, ganz ohne Cloud oder Anbieterkonto.</p>
             <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum"><svg class="link-icon" aria-hidden="true"><use href="#link-pulse"/></svg><span data-measure data-en="View project on GitHub">Projekt auf GitHub ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
           </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
@@ -114,22 +114,37 @@
               <img class="portrait" src="assets/team/daniel-artamendi.webp" alt="" width="576" height="766" decoding="async">
               <div>
                 <strong class="topic-person-name" data-measure>Daniel Artamendi</strong>
-                <p data-measure data-en="Daniel leads development of the open-source browser suite. He draws on his experience with free software to help new contributors get started.">Daniel leitet die Entwicklung der offenen Browser-Suite. Seine Erfahrung mit freier Software hilft ihm, neuen Mitwirkenden den Einstieg zu erleichtern.</p>
+                <p data-measure data-en="Daniel leads development of the open-source browser suite and its on-device data storage and processing. He brings experience with free software and data privacy.">Daniel leitet die Entwicklung der quelloffenen Browser-Suite mit lokaler Datenspeicherung und -verarbeitung. Er bringt Erfahrung mit freier Software und Datenschutz ein.</p>
               </div>
             </li>
           </ul>
         </article>
-        <article id="lokale-daten" aria-labelledby="lokale-daten-title">
+        <article id="sensorvergleich" aria-labelledby="sensorvergleich-title">
           <div class="topic-copy">
-            <h2 id="lokale-daten-title" class="box-title" data-measure data-en="Biosignals without the cloud">Biosignale ohne Cloud</h2>
-            <p data-measure data-en="Pulsraum is building an open-source alternative to Polar Flow for heart-rate recording, Kubios Cloud for breathing-rate analysis, and the HeartMath App for biofeedback. You’ll be able to record, store and analyze ECG and breathing data on your own devices without a vendor account.">Pulsraum entwickelt eine Open-Source-Alternative zu Polar Flow für die Pulsaufzeichnung, zu Kubios Cloud für die Analyse der Atemfrequenz und zur HeartMath-App für Biofeedback. Du sollst EKG- und Atemdaten auf deinen Geräten aufzeichnen, speichern und auswerten können, ganz ohne Anbieterkonto.</p>
+            <h2 id="sensorvergleich-title" class="box-title" data-measure data-en="Breathing sensor benchmark">Atemsensoren im Vergleich</h2>
+            <svg class="benchmark-icon" viewBox="0 0 128 128" aria-hidden="true"><use href="assets/illustrations/breathing-benchmark.svg#benchmarking"/></svg>
+            <p data-measure data-en="We plan to compare acceleration from a phone on the upper abdomen and a Polar H10 on the chest with simultaneous measurements from a Vernier spirometer. The spirometer provides reference values for airflow and breath volume.">Wir wollen die Beschleunigungssignale eines Smartphones am Oberbauch und des Polar H10 am Brustkorb mit zeitgleichen Messungen eines Vernier-Spirometers vergleichen. Das Spirometer liefert die Referenzwerte für Atemfluss und Atemvolumen.</p>
           </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
             <li>
-              <img class="portrait" src="assets/team/daniel-artamendi.webp" alt="" width="576" height="766" decoding="async">
+              <img class="portrait" src="assets/team/crop_selfie.png" alt="" width="398" height="398" decoding="async">
               <div>
-                <strong class="topic-person-name" data-measure>Daniel Artamendi</strong>
-                <p data-measure data-en="Daniel develops the software for processing and storing data on the device. His experience with free software and privacy helps Pulsraum keep users in control of their data.">Daniel entwickelt die Software für die Verarbeitung und Speicherung auf dem Gerät. Seine Erfahrung mit freier Software und Datenschutz hilft dabei, die Kontrolle über die Daten bei den Nutzenden zu belassen.</p>
+                <strong class="topic-person-name" data-measure>George Fejer</strong>
+                <p data-measure data-en="George works on processing the breathing signals. His research on breathing and body awareness informs how Pulsraum interprets the measurements.">George arbeitet an der Verarbeitung der Atemsignale. Seine Forschung zu Atmung und Körperwahrnehmung fließt in die Auswertung der Messungen ein.</p>
+              </div>
+            </li>
+            <li>
+              <img class="portrait" src="assets/team/alexandros-kastrinogiannis.webp" alt="" width="576" height="576" decoding="async">
+              <div>
+                <strong class="topic-person-name" data-measure>Dr. Alexandros Kastrinogiannis</strong>
+                <p data-measure data-en="Alexandros helps plan and validate the breathing measurements. He brings experience in psychophysiology and experimental measurement.">Alexandros hilft bei der Planung und Validierung der Atemmessungen. Er bringt Erfahrung in Psychophysiologie und experimenteller Messtechnik ein.</p>
+              </div>
+            </li>
+            <li>
+              <img class="portrait" src="assets/team/alex-cuthbertson.webp" alt="" width="463" height="571" decoding="async">
+              <div>
+                <strong class="topic-person-name" data-measure>Alex Cuthbertson</strong>
+                <p data-measure data-en="Alex works on how the phone and chest strap sit on the body. He brings experience with wearable device prototypes.">Alex arbeitet daran, wie Smartphone und Brustgurt am Körper sitzen. Er bringt Erfahrung mit tragbaren Geräteprototypen ein.</p>
               </div>
             </li>
           </ul>
@@ -151,7 +166,7 @@
               </div>
               <p class="signal-rate" data-measure data-en="Simulated · 15 breaths/min">Simuliert · 15 Atemzüge/min</p>
               <div class="signal-note">
-                <p data-measure data-en="Lyn Phan’s prototype detects breaths with the accelerometer of a phone placed on the abdomen. To validate the phone signal, we plan to compare it with simultaneous spirometer measurements of airflow and breath volume.">Lyn Phans Prototyp erkennt Atemzüge mit dem Beschleunigungssensor eines Smartphones am Bauch. Wir wollen das Signal mit zeitgleich per Spirometer gemessenem Atemfluss und Atemvolumen validieren.</p>
+                <p data-measure data-en="Lyn Phan’s prototype detects breaths with the accelerometer of a phone placed on the abdomen.">Lyn Phans Prototyp erkennt Atemzüge mit dem Beschleunigungssensor eines Smartphones am Bauch.</p>
                 <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/lynphan/Mobile-Phone-Breathing-Detection"><svg class="link-icon" aria-hidden="true"><use href="#link-code"/></svg><span data-measure data-en="Lyn Phan’s project on GitHub">Lyn Phans Projekt auf GitHub</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
                 <div class="publication-card">
                   <h3 id="sleepap-title" data-measure>SleepAp: An Automated Obstructive Sleep Apnoea Screening Application for Smartphones</h3>

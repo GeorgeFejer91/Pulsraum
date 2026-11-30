@@ -65,7 +65,7 @@ applyLanguage(initialLanguage);
 
 await document.fonts.ready;
 const cache = new WeakMap();
-const spokeAngles = { anwendungen: 0, 'lokale-daten': 72, 'kreatives-biofeedback': 144, herzsignal: -144, atemsignal: -72 };
+const spokeAngles = { anwendungen: 0, sensorvergleich: 72, 'kreatives-biofeedback': 144, herzsignal: -144, atemsignal: -72 };
 let selected;
 let turn = 0;
 const elements = [...document.querySelectorAll('[data-measure]')];
@@ -350,10 +350,8 @@ hero.addEventListener('keydown', event => {
 });
 function openLinkedTopic() {
   const target = document.getElementById(location.hash.slice(1));
-  showTopic(cloudNodes.find(node => {
-    const panel = document.getElementById(node.getAttribute('aria-controls'));
-    return panel === target || (panel.matches('.signal-figure') && panel.contains(target));
-  }));
+  const topic = target?.closest('.signal-figure, .overview-details > article');
+  showTopic(cloudNodes.find(node => node.getAttribute('aria-controls') === topic?.id));
 }
 hero.classList.add('interactive-map');
 measureLayout();
