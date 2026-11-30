@@ -543,7 +543,7 @@ a:is(:hover, :focus-visible) .link-icon,
   --portrait-size: clamp(2.75rem, 20cqi, 4rem);
   --name-size: 1.125rem;
   --description-size: .9375rem;
-  --wordmark-size: 1.875rem;
+  --wordmark-size: 2.5rem;
   grid-template-rows: repeat(4, auto) 1fr;
   align-content: start;
   gap: .625rem;
@@ -562,7 +562,7 @@ a:is(:hover, :focus-visible) .link-icon,
   --portrait-size: clamp(3.5rem, 25cqi, 6rem);
   --name-size: clamp(1.25rem, 5cqi, 1.625rem);
   --description-size: clamp(1rem, 4cqi, 1.125rem);
-  --wordmark-size: 2.375rem;
+  --wordmark-size: 3rem;
   border-color: var(--ink);
 }
 [data-profile-cards] .person {
