@@ -124,9 +124,10 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   In the Bluetooth ECG card the Polar H10 strap widens and its pod moves
   forward over two seconds, then returns over two seconds. The pod tint
   follows this breath and the lettering pulses with the ECG trace.
-  In the smartphone breathing diagram, the plotted breath samples drive the
-  abdomen, phone, mouth airflow and graph cursor together. The cursor draws
-  the blue rising trace as particles enter the mouth and the ochre falling
+  The smartphone breathing diagram uses the same dot-eyed cartoon as the
+  home PC scene, standing with both feet visible. The plotted breath samples
+  drive the mouth opening, airflow, abdomen, phone and graph cursor together.
+  The cursor draws the blue rising trace as particles enter the mouth and the ochre falling
   trace as they leave. The phone waves use the active segment's color.
   The validation card illustrates the planned recording session. Both phone
   screens identify the three traces by device name alone.

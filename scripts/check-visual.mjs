@@ -180,6 +180,8 @@ async function checkBreathingPhases(drawing) {
     const restEdge = lastEdge;
     const phoneWidth = phone.getBoundingClientRect().width;
     const restPhoneX = phone.getBoundingClientRect().x;
+    const mouth = rig.querySelector('.breath-mouth');
+    const restOpening = mouth.getBoundingClientRect().height;
     const colors = new Set();
     for (const line of segments) {
       const ink = getComputedStyle(line).stroke;
@@ -206,6 +208,10 @@ async function checkBreathingPhases(drawing) {
       }
       // Start the next direction comparison at the actual turning point.
       seek(line.points.getItem(line.points.length - 1).x);
+      const opening = mouth.getBoundingClientRect().height;
+      if (rising ? opening < restOpening * 1.4 : Math.abs(opening - restOpening) > .1) {
+        throw Error('The cartoon mouth must open with inhalation and return to rest after exhalation');
+      }
       lastEdge = edge();
     }
     if (colors.size !== 2 || Math.abs(lastEdge - restEdge) > .05 ||

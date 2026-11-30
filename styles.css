@@ -1070,15 +1070,20 @@ a:is(:hover, :focus-visible) .link-icon,
 .breathing-rig [data-phase="inhale"] { color: var(--inhale); }
 .breathing-rig [data-phase="exhale"] { color: var(--exhale); }
 .breathing-rig .abdomen-motion {
-  transform-origin: 78px 101px;
+  transform-origin: 78px 83px;
   transform: scaleX(calc(1 + var(--belly-travel) / 5));
   vector-effect: non-scaling-stroke;
 }
 .breath-belt {
-  transform-origin: 51px 101px;
+  transform-origin: 51px 83px;
   transform: scaleX(calc(1 + var(--belly-travel) / 32));
 }
 .phone-assembly { transform: translateX(calc(var(--belly-travel) * 1px)); }
+.breath-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(calc(.8 + var(--belly-travel) * .12));
+}
 .phone-waves { stroke: currentColor; }
 .breathing-rig.is-recording .breath-plot { clip-path: url(#breath-reveal); }
 #breath-reveal rect { width: calc(var(--breath-x) * 1px); }

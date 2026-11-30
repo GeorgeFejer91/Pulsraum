@@ -336,7 +336,7 @@
                 <h3 class="box-title" data-measure data-en="Track breathing movements with a smartphone">Atembewegungen mit dem Smartphone erfassen</h3>
                 <p data-measure data-en="The browser app reads the smartphone’s accelerometer to detect breathing movements.">Die Browseranwendung liest den Beschleunigungssensor des Smartphones aus, um Atembewegungen zu erfassen.</p>
               </div>
-              <svg class="milestone-figure" viewBox="0 0 320 144" role="img" aria-labelledby="breath-figure">
+              <svg class="milestone-figure" viewBox="0 0 320 160" role="img" aria-labelledby="breath-figure">
                 <title id="breath-figure" data-en="As the person inhales, blue air particles flow into the mouth, the abdomen lifts the phone, and the dot draws a rising blue line. As the person exhales, ochre particles flow out, the abdomen settles, and the dot draws the falling ochre line.">Beim Einatmen strömen blaue Luftteilchen in den Mund, der Bauch hebt das Smartphone und der Punkt zeichnet die ansteigende blaue Kurve. Beim Ausatmen strömen ockerfarbene Teilchen aus dem Mund, der Bauch senkt sich und der Punkt zeichnet die abfallende ockerfarbene Kurve.</title>
                 <g class="device breathing-rig">
                   <defs>
@@ -346,34 +346,48 @@
                       <stop offset=".62" stop-color="white"/>
                       <stop offset="1" stop-color="white" stop-opacity="0"/>
                     </linearGradient>
-                    <mask id="breath-air-mask" maskUnits="userSpaceOnUse" x="82" y="16" width="55" height="38">
-                      <rect x="82" y="16" width="55" height="38" fill="url(#breath-air-fade)" stroke="none"/>
+                    <mask id="breath-air-mask" maskUnits="userSpaceOnUse" x="80" y="16" width="57" height="38">
+                      <rect x="80" y="16" width="57" height="38" fill="url(#breath-air-fade)" stroke="none"/>
                     </mask>
                   </defs>
                   <!-- Round dashes follow three air paths that converge behind the lips. -->
                   <g class="mouth-air" mask="url(#breath-air-mask)">
-                    <path d="M80 35C96 35 107 28 131 20" stroke-width="3.4" stroke-dasharray=".1 17"/>
-                    <path d="M75 35C98 35 113 35 137 32" stroke-width="4" stroke-dasharray=".1 21"/>
-                    <path d="M84 35C97 35 111 42 131 47" stroke-width="2.8" stroke-dasharray=".1 15"/>
+                    <path d="M78 34C96 34 107 28 131 20" stroke-width="3.4" stroke-dasharray=".1 17"/>
+                    <path d="M75 34C98 34 113 35 137 32" stroke-width="4" stroke-dasharray=".1 21"/>
+                    <path d="M80 34C97 34 111 42 131 47" stroke-width="2.8" stroke-dasharray=".1 15"/>
                   </g>
+                  <g stroke="var(--muted)">
+                    <path d="M70 105q3.1 10.9 3.6 22.5l5.5 18.8"/>
+                    <path class="device-face" d="M78.5 145.4q2.5-.8 3.5.8 1 1.5 5.5 2.1 3.1.5 3.2 2.7-6.3 1.2-12.4.2-1-2.6.2-5.8Z"/>
+                  </g>
+                  <g stroke-width="2.1">
+                    <path d="M57.8 106.1q1.8 12.7.4 23.8l-3.4 19.2"/>
+                    <path class="device-face" d="M54.5 148.3q2.2-.8 3.4.9 1.3 1.6 5.6 2.1 3.6.4 3.8 2.8-6.4 1.2-13.6.3-.8-2.6.8-6.1Z"/>
+                  </g>
+                  <path d="M66.2 41.1q.4 5.7-3.4 10.8"/>
                   <!-- The front abdominal wall joins the fixed rib cage and hip at x=78. -->
-                  <path class="device-shell" d="M78 124L79 128Q65 132 48 128C50 118 52 110 51 102L47 70Q46 57 54 51L61 47Q67 51 73 47C76 50 79 54 81 59C84 65 85 71 83 76C82 80 79 82 78 85"/>
-                  <path class="abdomen-motion device-shell" d="M78 85C78 91 83 95 83 101C83 110 79 118 78 124"/>
-                  <path class="detail" d="M73 53q5 2 7 5m-8 18q6 2 11-2"/>
-                  <path class="breath-belt device-face" d="M51 97Q66 101 82 96L83 102Q67 106 51 103Z"/>
+                  <path class="device-shell" d="M78 106q-.3 3.2-3.6 4-11.6 2.9-23.3.1-2.8-.8-2.4-3.9
+                    c1.7-11.2 3-19.8 2.3-27.2-.9-12.8.1-23.5 7.3-28.3 7.7-4.3 16 5.3 19.7 16.3"/>
+                  <path class="abdomen-motion device-shell" d="M78 67C78 73 83 77 83 83C83 92 79 100 78 106"/>
+                  <path class="breath-belt device-face" d="M51 79Q66 83 82 78L83 84Q67 88 51 85Z"/>
                   <g class="phone-assembly">
-                    <g transform="rotate(-5 83 99)">
-                      <rect class="device-shell" x="79" y="86" width="14" height="28" rx="2.5"/>
-                      <rect class="device-face" x="81.5" y="89" width="9" height="19" rx="1"/>
-                      <path class="detail" d="M85 111h2"/>
+                    <g transform="rotate(-5 83 81)">
+                      <rect class="device-shell" x="79" y="68" width="14" height="28" rx="2.5"/>
+                      <rect class="device-face" x="81.5" y="71" width="9" height="19" rx="1"/>
+                      <path class="detail" d="M85 93h2"/>
                     </g>
-                    <path class="phone-waves" d="M99 95q4 4 1 9m4-13q7 7 2 17m3-21q10 10 4 25"/>
+                    <path class="phone-waves" d="M99 77q4 4 1 9m4-13q7 7 2 17m3-21q10 10 4 25"/>
                   </g>
-                  <path class="device-face" d="M46 73C44 80 44 88 45 95C46 103 41 116 40 121L38 127Q37 131 40 133Q44 135 46 129L48 122C52 112 56 103 56 95L58 75Z"/>
-                  <path class="device-shell" d="M61 48C53 48 47 52 45 60L42 75Q48 79 58 78L61 66"/>
-                  <path class="device-face" d="M60 32C54 28 53 19 57 12C61 5 71 4 78 7C84 9 86 15 85 22L90 28Q91 30 86 30L86 33L84 34L85 36Q85 40 81 41L75 41Q73 44 75 48Q70 53 59 48C64 45 64 37 60 32Z"/>
-                  <path class="detail" d="M66 24c-3-4-7-1-5 3q1 3 4 4m14-10q2-1 4 0m-2 14h3"/>
-                  <g transform="translate(134 93)">
+                  <path stroke-width="2.1" d="M55.4 62.3q-1 10.3-5.8 18.5l-4.8 21.1"/>
+                  <path class="device-face" d="M44.9 100.9q-2.1.4-2.6 2.9l-.7 4.5q-.1 2.4 2.1 1.5l3.2-4.3q1.3-3.6-2-4.6Z"/>
+                  <path class="device-face" d="M68.8 6.3c10.1 1 16.1 9.6 15.5 20.4-.4 9.6-7 17.3-16.2 17.1
+                    C58.2 43.5 51.6 33 52.1 22.3 52.7 12.6 59.2 5.3 68.8 6.3Z"/>
+                  <g class="ink-fill" stroke="none">
+                    <ellipse cx="73.5" cy="24.3" rx="1.2" ry="1.65"/>
+                    <ellipse cx="79.6" cy="24.8" rx="1.15" ry="1.55"/>
+                  </g>
+                  <ellipse class="breath-mouth device-face" cx="78.5" cy="34" rx="2.2" ry="1.45" stroke-width="1.1"/>
+                  <g transform="translate(134 98)">
                     <path class="guide" d="M0 0H167"/>
                     <!-- One NeuroKit2 breath from signals.svg, sampled every 160 ms.
                          The plotted points also drive the body, phone and cursor. -->
