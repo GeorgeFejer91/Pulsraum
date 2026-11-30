@@ -952,11 +952,13 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.equal(await leipzig.locator('img').getAttribute('src'), 'assets/team/mpi-cbs-de.svg');
     assert.equal(await kastrinogiannis.getByRole('link', { name: 'Google Scholar-Suche' })
       .locator('use').getAttribute('href'), '#link-scholar');
+    assert.equal(await kastrinogiannis.getByRole('link', { name: 'GitHub', exact: true })
+      .getAttribute('href'), 'https://github.com/alkastrinogiannis');
     assert.deepEqual(await profiles.evaluateAll(cards => cards.map(card =>
       [...card.querySelectorAll('.profile-links use')].map(icon => icon.getAttribute('href')))), [
       ['#link-website', '#link-scholar', '#link-github', '#link-linkedin', '#link-orcid', '#link-x'],
       ['#link-website', '#link-linkedin'],
-      ['#link-scholar', '#link-linkedin', '#link-orcid'],
+      ['#link-scholar', '#link-github', '#link-linkedin', '#link-orcid'],
       ['#link-website', '#link-linkedin', '#link-github'],
     ]);
     for (const link of await profiles.locator('.profile-links a').all()) {
@@ -979,6 +981,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       'https://doi.org/10.1111/psyp.70278',
       'https://doi.org/10.1177/25152459241297674',
       'https://nbn-resolving.org/urn:nbn:de:gbv:18-ediss-135173',
+      'https://doi.org/10.1111/psyp.14253',
     ]);
     assert.equal(await publications.locator('h4, h5').count(), await publications.count());
     assert.equal(await publications.locator('.publication-meta').count(), await publications.count());
@@ -1426,6 +1429,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.notEqual(await card.evaluate(box => getComputedStyle(box).backgroundColor), background,
         'Publication cards must respond to link hover');
       await link.focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await kastrinogiannis.getByRole('link', { name: 'GitHub', exact: true })
+        .evaluate(anchor => anchor === document.activeElement && anchor.matches(':focus-visible')), true,
+      'The GitHub link needs a visible keyboard focus state');
       await page.keyboard.press('Tab');
       assert.equal(await kastrinogiannis.getByRole('link', { name: 'LinkedIn' })
         .evaluate(anchor => anchor.matches(':focus-visible')), true, 'Profile links need a visible keyboard focus state');

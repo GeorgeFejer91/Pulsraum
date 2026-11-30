@@ -555,7 +555,7 @@ a:is(:hover, :focus-visible) .link-icon,
   justify-content: center;
 }
 @container (max-width: 18.75rem) {
-  .profile-links:has(a:nth-child(4)) {
+  .profile-links:has(a:nth-child(5)) {
     display: grid;
     grid-template-columns: repeat(3, 44px);
   }
