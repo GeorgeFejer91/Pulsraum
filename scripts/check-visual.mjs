@@ -821,6 +821,55 @@ async function checkTopicTeam(details, topic, { english = false, measured = true
     (!measured || row.measured) && row.translated === english), `${topic} must show readable, localized profiles beside portraits`);
 }
 
+async function checkTeamHover(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
+    const cards = page.locator('#team .person');
+    const first = cards.first();
+    const second = cards.nth(1);
+    const open = cards.locator('.person-details[open]');
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+
+    await first.hover();
+    await page.clock.fastForward(4999);
+    assert.equal(await open.count(), 0, 'A short mouse hover keeps the profile compact');
+    await page.mouse.move(0, 0);
+    await page.clock.fastForward(5000);
+    assert.equal(await open.count(), 0, 'Leaving a card cancels its hover delay');
+
+    await first.hover();
+    await page.clock.fastForward(4999);
+    assert.equal(await open.count(), 0, 'Returning to a card starts a fresh delay');
+    await page.clock.fastForward(1);
+    assert.equal(await first.locator('.person-details[open]').count(), 1,
+      'Five seconds over the card opens its profile');
+    await page.mouse.move(0, 0);
+    assert.equal(await open.count(), 1, 'Leaving an expanded profile keeps it open');
+
+    const detailLink = first.locator('.person-extra a').first();
+    await detailLink.focus();
+    await second.hover();
+    await page.clock.fastForward(5000);
+    assert.ok(await detailLink.evaluate(link => link === document.activeElement),
+      'A hover must leave a focused link in an open profile available');
+    await detailLink.blur();
+    await page.mouse.move(0, 0);
+
+    await second.hover();
+    await page.clock.fastForward(5000);
+    assert.equal(await open.count(), 1, 'A hover-opened profile closes its peer');
+    assert.equal(await second.locator('.person-details[open]').count(), 1);
+    await second.locator('.portrait').click();
+    await page.clock.fastForward(5000);
+    assert.equal(await open.count(), 0, 'Clicking the expanded card closes it without restarting the delay');
+    console.log(`${browser.browserType().name()} team hover: passed`);
+  } finally {
+    await page.close();
+  }
+}
 async function checkTeamMorph(browser, name, viewport, phone = false) {
   const page = await browser.newPage({ viewport, hasTouch: phone, isMobile: phone, reducedMotion: 'no-preference' });
   try {
@@ -909,7 +958,7 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches &&
       getComputedStyle(document.documentElement).scrollBehavior === 'auto');
-    if (phone) await summary.tap();
+    if (phone) await card.locator('.portrait').tap();
     else {
       await summary.press('Escape');
       assert.ok(await summary.evaluate(control => control === document.activeElement));
@@ -937,9 +986,17 @@ async function checkTeamExpansion(page, phone, mode, { width, height }) {
   }));
   const before = await size(profiles.first());
   const first = details.first().locator('summary');
+  const clickProfile = profile => mode === 'no-js'
+    ? profile.locator('summary').click()
+    : profile.locator('.portrait').click();
   if (mode === 'no-js') await first.click();
   else if (phone) await profiles.first().locator('.portrait').tap();
-  else await first.press('Enter');
+  else {
+    await first.press('Enter');
+    assert.ok(await profiles.first().evaluate(card =>
+      card.querySelector('summary').matches(':focus-visible') && getComputedStyle(card).outlineStyle === 'solid'),
+    'Keyboard focus must outline the entire profile card');
+  }
   assert.ok(await details.first().locator('.person-extra').isVisible(), 'Activation reveals the full profile');
   const after = await size(profiles.first());
   assert.ok(after.height > before.height && after.portrait > before.portrait,
@@ -950,20 +1007,19 @@ async function checkTeamExpansion(page, phone, mode, { width, height }) {
     assert.ok(after.width > before.width, 'The expanded profile must widen in a two-column row');
   }
   const second = details.nth(1).locator('summary');
-  await second.click();
+  await clickProfile(profiles.nth(1));
   assert.equal(await details.locator('.person-extra:visible').count(), 1, 'Opening a profile closes its peer');
   assert.ok(await details.nth(1).locator('.person-extra').isVisible());
   if (mode !== 'no-js') {
     await second.press('Escape');
     assert.ok(await second.evaluate(summary => summary === document.activeElement));
-  } else await second.click();
+  } else await clickProfile(profiles.nth(1));
   assert.equal(await details.locator('.person-extra:visible').count(), 0, 'The active profile can be closed');
 
   for (const [index, profile] of (await profiles.all()).entries()) {
     const order = await profile.evaluate(card => [...card.children].map(region => region.className));
     assert.deepEqual(order, ['person-heading', 'person-description', 'profile-links', 'affiliations', 'person-details']);
-    const summary = profile.locator('summary');
-    await summary.click();
+    await clickProfile(profile);
     const extra = profile.locator('.person-extra');
     const text = profile.locator('[data-measure]:visible');
     if (mode !== 'no-js') {
@@ -981,7 +1037,7 @@ async function checkTeamExpansion(page, phone, mode, { width, height }) {
       const browser = page.context().browser().browserType().name();
       await profile.screenshot({ path: `${screenshots}/${browser}-${width}x${height}-${mode}-team-open.png` });
     }
-    await summary.click();
+    await clickProfile(profile);
   }
 }
 
@@ -1502,7 +1558,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.equal(await profileDisclosure.getAttribute('aria-label'), 'Profile for Dr. Alexandros Kastrinogiannis');
       await profileDisclosure.press('Enter');
       assert.ok(await kastrinogiannis.getByText('Kastrinogiannis · Doctoral dissertation, University of Hamburg · 2025').isVisible());
-      await profileDisclosure.click();
+      await kastrinogiannis.locator('.portrait').click();
       const institute = affiliations.getByRole('link', { name: 'Max Planck Institute for Human Development' });
       assert.equal(await institute.locator('img').getAttribute('src'), 'assets/team/mpib-en.svg');
       await institute.locator('img').evaluate(image => image.decode());
@@ -1558,7 +1614,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       const rest = await icon.evaluate(svg => getComputedStyle(svg).color);
       await link.hover();
       assert.notEqual(await icon.evaluate(svg => getComputedStyle(svg).color), rest, 'Profile icons must respond to hover');
-      await kastrinogiannis.locator('summary').click();
+      await kastrinogiannis.locator('.portrait').click();
       const paper = kastrinogiannis.getByRole('link', { name: 'DOI: 10.1111/psyp.70278' });
       const card = paper.locator('..');
       const background = await card.evaluate(box => getComputedStyle(box).backgroundColor);
@@ -1586,6 +1642,7 @@ try {
   const browser = await chromium.launch();
   try {
     await checkZoomedMapSignals(browser);
+    await checkTeamHover(browser);
     await checkOverviewAutoplay(browser);
     await checkTeamMorph(browser, 'chromium', { width: 1440, height: 900 });
     await checkPage(browser, 'chromium', 320, 568);
@@ -1605,6 +1662,7 @@ try {
   }
   const safari = await webkit.launch();
   try {
+    await checkTeamHover(safari);
     await checkTeamMorph(safari, 'webkit', { width: 390, height: 844 }, true);
     await checkPage(safari, 'webkit', 390, 844);
     await checkPage(safari, 'webkit', 844, 390);

@@ -47,6 +47,9 @@ Current website update:
 - [x] Give overview topics the available width and a shared measured height.
   Check all topics for full text and zero internal scrolling with the wheel
   at the leading edge on wide screens.
+- [x] Remove the team dropdown control from interactive cards. The rendered
+  suite checks the five-second mouse hover delay and cancellation alongside
+  the existing click, touch, and keyboard interactions.
 
 Use the most recent successful [Pages workflow run](https://github.com/GeorgeFejer91/Pulsraum/actions/workflows/pages.yml) and the live visual review to verify publication.
 
@@ -186,8 +189,11 @@ and use the established miniature GitHub widget where available.
   text, and reveals its biography, publications or projects where available.
   Pretext measures the target text layout before the card and its visible
   content morph into place. A wide white halo pulses around the border under a
-  mouse pointer in both themes, and the Profile control highlights on hover. The card surface toggles the disclosure, and links
-  remain independent. Native disclosures stay usable without JavaScript. Above 680 CSS px the cards appear
+  mouse pointer in both themes. Click or tap the card to toggle its disclosure.
+  A continuous five-second mouse hover opens a compact card. Leaving the card
+  before then cancels the delay. Keyboard focus outlines the whole card, and
+  links remain independent. A text-only Profile control stays visible without
+  JavaScript. Above 680 CSS px the cards appear
   in two aligned pairs, and the selected card takes more of its row's width.
   On narrower screens the profiles stack and the selected card grows vertically.
   Keep the cards in reading order and allow one open profile at a time.

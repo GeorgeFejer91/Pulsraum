@@ -151,8 +151,10 @@ const canMorphProfiles = typeof document.startViewTransition === 'function' &&
   CSS.supports('selector(:active-view-transition-type(team-profile))') &&
   CSS.supports('view-transition-name: match-element') && CSS.supports('view-transition-class: profile-content');
 let profileMorph;
+let profileHoverTimer;
 
 function changeProfile(disclosure, close = false) {
+  clearTimeout(profileHoverTimer);
   const update = () => {
     disclosure.open = !close && !disclosure.open;
     if (close) disclosure.querySelector('summary').focus();
@@ -171,6 +173,22 @@ function changeProfile(disclosure, close = false) {
   });
 }
 
+for (const profile of team.querySelectorAll('.person')) {
+  const disclosure = profile.querySelector('.person-details');
+  profile.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || disclosure.open) return;
+    profileHoverTimer = setTimeout(() => {
+      // A peer opening would hide any focused link inside the expanded profile.
+      if (!disclosure.open && !document.hidden && !document.activeElement.closest('.person-extra')) {
+        changeProfile(disclosure);
+      }
+    }, 5000);
+  });
+  profile.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') clearTimeout(profileHoverTimer);
+  });
+}
+team.addEventListener('pointerdown', () => clearTimeout(profileHoverTimer));
 team.addEventListener('click', event => {
   const profile = event.target.closest('.person');
   const summary = event.target.closest('summary');
@@ -183,6 +201,7 @@ team.addEventListener('keydown', event => {
   const disclosure = event.target.closest('.person')?.querySelector('.person-details[open]');
   if (disclosure) changeProfile(disclosure, true);
 });
+team.dataset.profileCards = '';
 
 const signalPanel = details.querySelector('.signal-panel');
 const signalRows = [...signalPanel.querySelectorAll('.signal-figure')];

@@ -487,7 +487,15 @@ a:is(:hover, :focus-visible) .link-icon,
   --wordmark-size: 2.375rem;
   border-color: var(--ink);
 }
-[data-text-measurement="ready"] .person { cursor: pointer; }
+[data-profile-cards] .person {
+  position: relative;
+  grid-template-rows: repeat(4, auto);
+  cursor: pointer;
+}
+[data-profile-cards] .person:has(summary:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
 @media (hover: hover) and (pointer: fine) {
   :is(.team-row > .person, .polar-stream-link):hover {
     --hover-halo: 0 0 0 2px rgb(255 255 255 / .9),
@@ -497,10 +505,6 @@ a:is(:hover, :focus-visible) .link-icon,
     z-index: 1;
     border-color: #fff;
     box-shadow: var(--hover-halo);
-  }
-  .team-row > .person:hover summary {
-    border-color: currentColor;
-    background: var(--tint);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -521,7 +525,7 @@ a:is(:hover, :focus-visible) .link-icon,
     view-transition-class: profile-box;
   }
   :root:active-view-transition-type(team-profile) :is(.person-heading > *, .person-description,
-    .profile-links, .affiliations, .person-details > summary, .site-footer) {
+    .profile-links, .affiliations, .site-footer) {
     view-transition-name: match-element;
     view-transition-class: profile-content;
   }
@@ -659,9 +663,7 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 .person-details summary {
   display: inline-grid;
-  grid-template-columns: minmax(0, max-content) .5rem;
-  align-items: center;
-  gap: .625rem;
+  place-items: center;
   min-height: 44px;
   max-width: 100%;
   padding: .25rem .75rem;
@@ -670,17 +672,6 @@ a:is(:hover, :focus-visible) .link-icon,
   cursor: pointer;
 }
 .person-details summary::-webkit-details-marker { display: none; }
-.person-details summary::after {
-  content: "";
-  width: .5rem;
-  height: .5rem;
-  border: solid currentColor;
-  border-width: 0 1px 1px 0;
-  transform: translateY(-.125rem) rotate(45deg);
-}
-.person-details[open] summary::after {
-  transform: translateY(.125rem) rotate(225deg);
-}
 .person-details summary:is(:hover, :focus-visible) {
   background: var(--tint);
   border-color: currentColor;
@@ -689,6 +680,23 @@ a:is(:hover, :focus-visible) .link-icon,
   outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
+/* Keep the native keyboard disclosure when the card itself is the pointer target. */
+[data-profile-cards] .person-details:not([open]) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-profile-cards] .person-details summary {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+}
+[data-profile-cards] .person-details summary span { display: none; }
 .person-extra {
   display: grid;
   justify-items: center;
