@@ -830,7 +830,7 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
     const summary = card.locator('summary');
     await card.scrollIntoViewIfNeeded();
     if (!phone) {
-      const polar = page.getByRole('link', { name: 'Polar Stream auf GitHub' });
+      const polar = page.locator('.building-blocks').getByRole('link', { name: 'Polar Stream auf GitHub' });
       for (const [box, label, theme] of [[polar, 'polar-stream', 'light'], [card, 'team', 'light'], [card, 'team-dark', 'dark']]) {
         await page.emulateMedia({ colorScheme: theme });
         await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: 'attached' });
@@ -1163,8 +1163,12 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.ok(await details.locator('.flight-preview').isVisible());
       assert.equal(await details.getByRole('link', { name: 'Polar Plane auf EC Games öffnen' }).getAttribute('href'),
         'https://ec-games.space/');
+      assert.equal(await details.getByRole('link', { name: 'EC Gaming auf GitHub' }).getAttribute('href'),
+        'https://github.com/GeorgeFejer91/ECGaming');
       await map.locator('.idea-node.signal-ecg').click();
       assert.ok(await page.locator('#herzsignal').isVisible());
+      assert.equal(await page.locator('#herzsignal').getByRole('link', { name: 'Polar Stream auf GitHub' }).getAttribute('href'),
+        'https://github.com/GeorgeFejer91/Polar-Stream');
       assert.ok(await page.locator('#atemsignal').isHidden());
       await checkTopicTeam(details, 'herzsignal', { measured: false });
       await hub.click();
@@ -1219,6 +1223,17 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     } else await details.locator('button.close-topic').press('Enter');
     const stages = milestones.getByRole('listitem');
     assert.equal(await stages.count(), 5);
+    const phaseOnePolar = stages.nth(0).getByRole('link', { name: 'Polar Stream auf GitHub' });
+    assert.equal(await phaseOnePolar.count(), 1, 'Phase 01 must offer the Polar Stream repository');
+    assert.equal(await phaseOnePolar.getAttribute('href'), 'https://github.com/GeorgeFejer91/Polar-Stream');
+    assert.ok(await phaseOnePolar.locator('img').evaluate(async image => {
+      await image.decode();
+      return image.naturalWidth > 0;
+    }), 'Phase 01 must show the Polar Stream logo');
+    for (const index of [1, 4]) {
+      assert.equal(await stages.nth(index).getByRole('link', { name: 'SleepAp-Studie' }).getAttribute('href'),
+        'https://doi.org/10.1109/JBHI.2014.2307913');
+    }
     for (const [index, stage] of (await stages.all()).entries()) {
       const completed = index < 2;
       const status = stage.getByRole('checkbox', { name: completed ? 'Abgeschlossen' : 'Geplant', exact: true });
@@ -1507,6 +1522,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.ok(await details.getByText('Excitement', { exact: true }).isVisible());
       assert.equal(await details.getByRole('link', { name: 'Find Polar Plane on EC Games' }).getAttribute('href'),
         'https://ec-games.space/');
+      assert.equal(await details.getByRole('link', { name: 'EC Gaming on GitHub' }).getAttribute('href'),
+        'https://github.com/GeorgeFejer91/ECGaming');
+      assert.equal(await stages.nth(0).getByRole('link', { name: 'Polar Stream on GitHub' }).getAttribute('href'),
+        'https://github.com/GeorgeFejer91/Polar-Stream');
       if (mode === 'dark' && phone) await details.locator('.flight-preview').screenshot({ path: `${prefix}-flight.png` });
       await checkTopicTeam(details, 'kreatives-biofeedback', { english: true });
       await checkTopicFit(details);

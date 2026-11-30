@@ -312,6 +312,16 @@ a:is(:hover, :focus-visible) .link-icon,
 .flight-gauge { align-self: center; height: .45rem; background: var(--signal-grid); }
 .flight-gauge i { display: block; height: 100%; background: var(--ink); transform: scaleX(.45); transform-origin: left; }
 .overview-details :is(.box-title, .inline-link) { margin: 0; }
+.overview-details .signal-figure .inline-link { margin-block-start: var(--box-gap); }
+.signal-panel:not(:has(.signal-figure:is([hidden], :target))) .inline-link { display: none; }
+.related-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 var(--box-gap);
+  min-width: 0;
+}
 .hero:is(.is-reading, :not(.interactive-map):has(.overview-details :target)) .overview-details { border-block-color: var(--rule); }
 .topic-hint { color: var(--muted); font-size: .875rem; }
 .hero.is-reading .topic-hint { visibility: hidden; }

@@ -69,6 +69,9 @@ Add project-specific non-goals only after they prevent a plausible wrong turn.
 
 Keep supporting text, images, and links with their subject. Use connected
 nodes in the overview and separate boxes for foundations, milestones and people.
+Reuse existing project and repository links in the overview topics and timeline
+cards they directly support. Keep each link in the box with the relevant copy
+and use the established miniature GitHub widget where available.
 
 - **Auf einen Blick** connects five illustrated concepts to the planned open
   software suite on both desktop and phone. Open source, breathing, local data,
