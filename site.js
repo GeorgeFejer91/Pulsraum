@@ -69,11 +69,9 @@ const spokeAngles = { anwendungen: 0, 'lokale-daten': 72, 'kreatives-biofeedback
 let selected;
 let turn = 0;
 const elements = [...document.querySelectorAll('[data-measure]')];
-function measure() {
-  const navHeight = navigation.offsetHeight;
-  const showPicker = parseFloat(getComputedStyle(topicHint).fontSize) * 18 > map.clientWidth;
+function measureText(regions) {
   const measurements = new Map();
-  for (const element of elements) {
+  for (const element of regions) {
     const css = getComputedStyle(element);
     const padding = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight);
     const width = (parseFloat(css.width) || element.offsetWidth) - padding;
@@ -96,30 +94,34 @@ function measure() {
       lines: stats.lineCount, natural: entry.natural,
     });
   }
+  for (const [element, size] of measurements) {
+    element.style.minHeight = `${size.height}px`;
+    if (element.dataset.measuredLines !== String(size.lines)) element.dataset.measuredLines = size.lines;
+    if (element.dataset.measuredWidth !== String(size.natural)) element.dataset.measuredWidth = size.natural;
+  }
+}
+function measure() {
+  const navHeight = navigation.offsetHeight;
+  const showPicker = parseFloat(getComputedStyle(topicHint).fontSize) * 18 > map.clientWidth;
   // The CSS layout decides where the selected spoke faces, including after reflow.
   const id = selected?.getAttribute('aria-controls');
   const facing = Number(getComputedStyle(hero).getPropertyValue('--topic-facing'));
   const destination = id in spokeAngles ? facing - spokeAngles[id] : 0;
   const nextTurn = destination + 360 * Math.round((turn - destination) / 360);
 
-  // Commit after all layout reads. Animation frames never enter this pass.
   if (turn !== nextTurn) {
     turn = nextTurn;
     map.style.setProperty('--turn', turn + 'deg');
   }
   picker.hidden = !showPicker;
   root.style.setProperty('--navigation-block-size', `${navHeight}px`);
-  for (const [element, size] of measurements) {
-    element.style.minHeight = `${size.height}px`;
-    if (element.dataset.measuredLines !== String(size.lines)) element.dataset.measuredLines = size.lines;
-    if (element.dataset.measuredWidth !== String(size.natural)) element.dataset.measuredWidth = size.natural;
-  }
+  measureText(elements);
   root.dataset.textMeasurement = 'ready';
 }
 let frame;
 const observer = new ResizeObserver(() => {
   cancelAnimationFrame(frame);
-  frame = requestAnimationFrame(measure);
+  frame = requestAnimationFrame(measureLayout);
 });
 elements.forEach(element => observer.observe(element));
 observer.observe(map);
@@ -128,7 +130,7 @@ observer.observe(navigation);
 languageToggle.addEventListener('change', () => {
   const language = languageToggle.checked ? 'en' : 'de';
   applyLanguage(language);
-  measure();
+  measureLayout();
   try {
     localStorage.setItem(languageKey, language);
   } catch {
@@ -185,6 +187,31 @@ team.addEventListener('keydown', event => {
 const signalPanel = details.querySelector('.signal-panel');
 const signalRows = [...signalPanel.querySelectorAll('.signal-figure')];
 const articles = [...details.querySelectorAll(':scope > article')];
+function measureLayout() {
+  measure();
+  // Measure every topic in the same grid column, without disturbing focus or signal playback.
+  const sample = details.cloneNode(true);
+  sample.classList.add('topic-sizing');
+  sample.hidden = false;
+  sample.inert = true;
+  for (const element of sample.querySelectorAll('[id]')) element.removeAttribute('id');
+  const panels = [...sample.querySelectorAll(':scope > article')];
+  const rows = [...sample.querySelectorAll('.signal-figure')];
+  const text = [...sample.querySelectorAll('[data-measure]')];
+  const signalText = text.filter(element => element.closest('.signal-panel'));
+  for (const panel of panels) panel.hidden = false;
+  details.after(sample);
+
+  let height = 0;
+  for (const activeRow of [null, ...rows]) {
+    for (const row of rows) row.hidden = !!activeRow && row !== activeRow;
+    measureText(activeRow ? signalText : text);
+    height = Math.max(height, ...panels.map(panel => panel.getBoundingClientRect().height));
+  }
+  sample.remove();
+  details.style.setProperty('--topic-height', `${Math.ceil(height)}px`);
+}
+
 for (const article of articles) article.tabIndex = 0;
 const mapSignals = signalRows.map(row => {
   const channel = row.matches('.signal-resp') ? '.signal-resp' : '.signal-ecg';
@@ -272,7 +299,6 @@ function showTopic(button, { focus = false, scroll = focus } = {}) {
     }
   }
   if (button) {
-    activeArticle.scrollTop = 0;
     alignSignalClocks();
     const heading = target.querySelector('h2');
     if (focus) {
@@ -302,6 +328,7 @@ function openLinkedTopic() {
   }));
 }
 hero.classList.add('interactive-map');
+measureLayout();
 openLinkedTopic();
 window.addEventListener('hashchange', openLinkedTopic);
 document.addEventListener('visibilitychange', scheduleNextTopic);

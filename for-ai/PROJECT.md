@@ -44,6 +44,9 @@ Current website update:
 - [x] Show the responsible team members below each overview topic and the hub.
   The rendered suite checks the visible assignments, bilingual descriptions,
   and portrait-and-text layout, including enlarged text and text spacing.
+- [x] Give overview topics the available width and a shared measured height.
+  Check all topics for full text and zero internal scrolling with the wheel
+  at the leading edge on wide screens.
 
 Use the most recent successful [Pages workflow run](https://github.com/GeorgeFejer91/Pulsraum/actions/workflows/pages.yml) and the live visual review to verify publication.
 
@@ -72,9 +75,13 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   ECG and creative biofeedback sit inside one dashed circle. The five nodes
   and central suite use icons with accessible names in German and English.
   Choosing a node turns the cloud toward its inline explanation while the
-  icons stay upright. The wheel and following section keep their positions
-  through topic changes, including opening and closing the panel. The panel
-  reserves one responsive height and scrolls longer topics within that space.
+  icons stay upright. The wheel sits at the leading edge on wide screens,
+  and the detail panel uses the remaining column. Pretext measures all six
+  topic layouts at the current width and type size. The panel reserves the
+  height of the tallest one so the topics can change without shifting the
+  wheel or the following section. Short or narrow screens use normal document
+  scrolling when the full topic extends below the viewport. On narrow screens
+  the closed panel collapses below the wheel.
   The visible overview advances through the five spokes every 15 seconds
   and starts a fresh countdown after a manual selection. It preserves keyboard
   focus and scroll position, and honors reduced motion. On desktop, the title

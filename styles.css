@@ -67,6 +67,7 @@ a:is(:hover, :focus-visible) .link-icon,
 
 .hero {
   --topic-facing: 144;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: .75rem;
@@ -239,13 +240,13 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 .overview-details {
   position: relative;
+  grid-column: 1;
   min-width: 0;
   display: grid;
   justify-items: center;
-  gap: .75rem;
-  margin-inline: auto;
-  width: min(100%, 34rem);
-  scroll-margin-bottom: .75rem;
+  width: 100%;
+  padding: .75rem;
+  border-block: 1px solid transparent;
 }
 .overview-details[hidden], .overview-details [hidden], .interactive-map .fallback-close,
 .hero:not(.interactive-map) .overview-details:not(:has(:target)),
@@ -253,22 +254,27 @@ a:is(:hover, :focus-visible) .link-icon,
 .hero:not(.interactive-map) .signal-panel:has(:target) .signal-figure:not(:target):not(:has(:target)),
 .hero:not(.interactive-map) .signal-panel:has(:target) .suite-intro { display: none; }
 .interactive-map .overview-details {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  block-size: clamp(16rem, 58svh, 36rem);
+  grid-template-rows: minmax(var(--topic-height, 0px), auto);
 }
-/* Keep the layout footprint when the overview introduction is visible. */
-.interactive-map .overview-details[hidden] { visibility: hidden; }
-.interactive-map .overview-details > article:not([hidden]) {
-  align-content: start;
+.interactive-map .topic-sizing {
+  position: absolute;
+  inset: 0 0 auto;
+  grid-template-rows: auto;
+  opacity: 0;
+}
+.overview-details > article {
+  display: grid;
+  grid-area: 1 / 1;
+  align-self: start;
   min-inline-size: 0;
-  padding: .25rem;
-  overflow-y: auto;
-  scrollbar-gutter: stable both-edges;
+  width: 100%;
+  gap: var(--box-gap);
+  justify-items: center;
+  text-align: center;
 }
 .interactive-map .overview-details > article:focus-visible { outline: 2px solid var(--focus); }
 .fallback-close { display: grid; place-items: center; text-decoration: none; }
-.overview-details > article, .milestone-layout > div {
+.milestone-layout > div {
   display: grid;
   justify-items: center;
   align-content: center;
@@ -279,7 +285,7 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 .overview-details p { color: var(--muted); }
 .flight-preview {
-  width: 100%;
+  width: min(100%, 34rem, max(19rem, 65svh));
   min-width: 0;
   border: 1px solid var(--box-rule);
   background: var(--box-paper);
@@ -306,16 +312,18 @@ a:is(:hover, :focus-visible) .link-icon,
 .flight-gauge { align-self: center; height: .45rem; background: var(--signal-grid); }
 .flight-gauge i { display: block; height: 100%; background: var(--ink); transform: scaleX(.45); transform-origin: left; }
 .overview-details :is(.box-title, .inline-link) { margin: 0; }
-.hero:is(.is-reading, :not(.interactive-map):has(.overview-details :target)) .overview-details { padding: .75rem; border-block: 1px solid var(--rule); }
+.hero:is(.is-reading, :not(.interactive-map):has(.overview-details :target)) .overview-details { border-block-color: var(--rule); }
 .topic-hint { color: var(--muted); font-size: .875rem; }
 .hero.is-reading .topic-hint { visibility: hidden; }
 .signal-panel:has(.signal-figure[hidden]) .suite-intro { display: none; }
-.hero.is-reading .signal-panel:not(:has(.signal-figure[hidden])) .signal-note { display: none; }
-.signal-note { max-width: 40ch; margin: .75rem auto 0; }
+.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .signal-note { display: none; }
+.signal-note { margin-block-start: .75rem; }
 .topic-team {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: var(--box-gap);
-  width: min(100%, 29rem);
+  width: 100%;
   margin: 0;
   padding: var(--box-gap) 0 0;
   border-block-start: 1px solid var(--rule);
@@ -326,6 +334,8 @@ a:is(:hover, :focus-visible) .link-icon,
   overflow-wrap: anywhere;
 }
 .topic-team li {
+  flex: 1 1 min(100%, 20rem);
+  min-inline-size: 0;
   display: grid;
   grid-template-columns: min(3.25rem, 18%) minmax(0, 1fr);
   align-items: center;
@@ -335,18 +345,20 @@ a:is(:hover, :focus-visible) .link-icon,
 .topic-person-name { display: block; }
 .signal-panel:has(.signal-figure[hidden]) .suite-profile,
 .hero:not(.interactive-map) .signal-panel:has(.signal-figure:target) .suite-profile { display: none; }
-.hero.is-reading .overview-details article { width: 100%; }
-.hero.is-reading .overview-details .box-title {
+.overview-details .box-title {
   justify-self: center;
-  max-width: calc(100% - 4.5rem);
+  max-width: calc(100% - 5rem);
 }
 .overview-details h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .close-topic {
   position: absolute;
   inset: 2px 0 auto auto;
   z-index: 1;
-  width: 44px;
-  height: 44px;
+  display: grid;
+  place-items: center;
+  inline-size: max(44px, 1em);
+  block-size: max(44px, 1.125lh);
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -356,7 +368,7 @@ a:is(:hover, :focus-visible) .link-icon,
 .topic-picker:not([hidden]) { display: grid; gap: .3rem; justify-self: center; max-width: 100%; }
 .topic-picker select { font: inherit; color: var(--ink); background: var(--paper); padding: .4em; max-width: 100%; }
 .signal-panel, .signal-figure { width: 100%; min-width: 0; }
-.overview-details .signal-panel { gap: 1rem; }
+.overview-details .signal-panel { gap: var(--box-gap); }
 .signal-figure figcaption { display: grid; gap: .25rem; margin-bottom: .5rem; }
 @media (max-width: 27.5rem) {
   .idea-map { width: min(calc(100% + 24px), 26rem); margin-inline: 0; }
@@ -364,28 +376,32 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 @container content (min-width: 42rem) {
   .hero {
-    --topic-facing: -72;
+    --topic-facing: 72;
     --reading-title-size: clamp(2.5rem, 6cqi, 4rem);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    --wheel-height-limit: 63svh;
+    --wheel-size: clamp(14rem, min(32cqi, var(--wheel-height-limit)), 26rem);
+    grid-template-columns: var(--wheel-size) minmax(0, 1fr);
     grid-template-rows: auto auto;
     column-gap: var(--section-space);
     align-items: center;
   }
   .hero.interactive-map { grid-template-rows: minmax(calc(1.05 * var(--reading-title-size)), max-content) auto; }
-  .interactive-map .overview-details { block-size: clamp(16rem, calc(100svh - 9rem), 44rem); }
-  .hero-heading { grid-area: 1 / 1 / 3; }
+  .interactive-map .overview-details[hidden] { display: grid; visibility: hidden; }
+  .hero-heading { grid-area: 1 / 2 / 3; }
   .hero-heading h1 { font-size: clamp(3rem, 8cqi, 5.5rem); }
   .hero:is(.is-reading, :not(.interactive-map):has(.overview-details :target)) .hero-heading { grid-row: 1; align-self: end; }
   .hero.is-reading .hero-heading h1 { font-size: var(--reading-title-size); }
   .hero.is-reading :is(.lead, .topic-hint) { display: none; }
   .idea-map {
-    grid-area: 1 / 2 / 3;
-    width: min(100%, clamp(18rem, 72svh, 26rem));
+    grid-area: 1 / 1 / 3;
+    align-self: start;
+    width: 100%;
+    margin-block-start: max(0px, calc((min(100svh, 46rem) - var(--wheel-size)) / 2));
   }
-  .overview-details { grid-area: 2 / 1; align-self: start; }
+  .overview-details { grid-area: 2 / 2; align-self: start; }
   @media (max-height: 28rem) {
     .hero { padding-block: .5rem; }
-    .interactive-map .idea-map { align-self: start; }
+    .idea-map { margin-block-start: 0; }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -401,6 +417,7 @@ a:is(:hover, :focus-visible) .link-icon,
   background-size: 12px 12px;
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
+.overview-details .signal-drawing { height: clamp(4.5rem, 8svh, 6.5rem); }
 .signal-baseline, .signal-trace {
   fill: none;
   vector-effect: non-scaling-stroke;
@@ -927,9 +944,7 @@ a:is(:hover, :focus-visible) .link-icon,
   .site-header nav a { font-size: .875rem; }
   @media (max-height: 28rem) {
     @container content (min-width: 42rem) {
-      .idea-map {
-        max-inline-size: max(14rem, calc(100svh - var(--navigation-block-size, 0px) - 4rem));
-      }
+      .hero { --wheel-height-limit: calc(100svh - var(--navigation-block-size, 0px) - 4rem); }
     }
   }
 }
