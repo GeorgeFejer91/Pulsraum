@@ -34,10 +34,13 @@ Current website update:
   The sun and moon select light and dark. DE and EN select the page language.
   The rendered suite checks placement, selected states, labels, keyboard and
   touch operation, reflow, and persistence across reloads.
-- [x] Organize the site as Auf einen Blick, Grundlagen, Projektverlauf, and Team.
-  The first two of five milestones are complete according to the project owner.
-  The remaining milestones describe planned validation, local analysis, and
-  home sleep measurement research.
+- [x] Combine the overview and foundations into Grundlagen. The heart, lung
+  and gamepad topics show the Polar Stream repository, SleepAp publication and
+  EC Gaming repository respectively. Projektverlauf and Team follow as separate
+  sections.
+- [x] The first two of five milestones are complete according to the project
+  owner. The remaining milestones describe planned validation, local analysis,
+  and home sleep measurement research.
 - [x] Add compact, expandable team profiles. Each card shows a portrait,
   project role, profile links and affiliations. Opening a card enlarges its
   portrait and text, widens it in the desktop row, and reveals the full profile.
@@ -71,12 +74,12 @@ Add project-specific non-goals only after they prevent a plausible wrong turn.
 ## Website layout
 
 Keep supporting text, images, and links with their subject. Use connected
-nodes in the overview and separate boxes for foundations, milestones and people.
+nodes in Grundlagen and separate boxes for milestones and people.
 Reuse existing project and repository links in the overview topics and timeline
 cards they directly support. Keep each link in the box with the relevant copy
 and use the established miniature GitHub widget where available.
 
-- **Auf einen Blick** connects five illustrated concepts to the planned open
+- **Grundlagen** connects five illustrated concepts to the planned open
   software suite on both desktop and phone. Open source, breathing, local data,
   ECG and creative biofeedback sit inside one dashed circle. The five nodes
   and central suite use icons with accessible names in German and English.
@@ -103,7 +106,11 @@ and use the established miniature GitHub widget where available.
   gauge and the plane's altitude. It links to EC Games and shows a still
   flight when motion is reduced or JavaScript is unavailable.
   The heart and lungs animate inside their nodes. Each reveals its own trace.
-  The hub shows both stacked traces. The close control or Escape
+  The heart topic links to Polar Stream in a box with the original app logo.
+  The lung topic cites SleepAp in the same publication box used in Team.
+  The gamepad topic links to the EC Gaming repository beside the Polar Plane
+  link. The hub shows both stacked traces. The old `#bausteine` bookmark
+  leads to the merged introduction. The close control or Escape
   returns focus to the selected node. With enlarged text, a labeled picker
   complements the pictograms. Native fragment links reveal the same topics
   when JavaScript is disabled.
@@ -124,11 +131,6 @@ and use the established miniature GitHub widget where available.
   The ECG models a resting chest-strap signal at 130 Hz with variable beat
   spacing, breathing-related baseline drift and intermittent contact noise.
   Regenerate the checked-in paths with `python scripts/generate-signals.py`.
-- **Grundlagen** introduces the hardware, software, and published research that
-  Pulsraum builds on. Each box links to its associated paper or software.
-  The SleepAp paper uses the same citation box as the Team publications.
-  The Polar Stream GitHub link uses the original app logo in a clickable box
-  with the same reduced-motion-aware hover glow as the team profiles.
 - **Projektverlauf** presents the five milestones in an ordered list. Each card
   shows “Phase 01” through “Phase 05” at the top left in both languages. A
   labeled progress checkbox sits at the top right and is at least 44 CSS
@@ -213,8 +215,7 @@ centers link labels within their cells. Center the switch pair horizontally
 below the links at all viewport sizes.
 Let boxes grow with their contents and preserve reading order on narrow screens.
 When the main column has room, place the overview map beside the introduction
-or selected detail, lay out the three foundation cards in one row, and pair
-milestone text with its illustration. On short landscape screens, use the
+or selected detail and pair milestone text with its illustration. On short landscape screens, use the
 measured bottom menu height to size the map and let open details grow in the
 page flow.
 
@@ -238,7 +239,7 @@ The site uses static HTML and CSS with locally served JavaScript. The build scri
 
 Public copy describes planned measurement software, not an already validated medical device. Polar H10 is part of the core concept. Physiological processing in the planned applications stays on the receiving device. The page covers personal health, medical-reference comparison/validation, and creative/immersive biofeedback. Publish only the selected public project text; private grants, financial declarations, account data, unknown credentials and invented partner commitments do not belong here.
 
-The visual direction uses warm light surfaces, deep green type, compact document flow and four anchor-linked sections. The dark theme uses subdued green-black surfaces. The theme follows the system until a visitor chooses a mode, and the browser retains that choice when storage is available. Use blue for respiration and red for ECG in both themes, with text labels on the two signal traces. Native controls, visible keyboard focus, wrapping text and a usable no-JavaScript fallback are required. German is the default and the JavaScript-free version. The menu switches the whole page between German and English and remembers the selection when browser storage is available. Keep both versions aligned and avoid em dashes in project copy.
+The visual direction uses warm light surfaces, deep green type, compact document flow and three anchor-linked sections. The dark theme uses subdued green-black surfaces. The theme follows the system until a visitor chooses a mode, and the browser retains that choice when storage is available. Use blue for respiration and red for ECG in both themes, with text labels on the two signal traces. Native controls, visible keyboard focus, wrapping text and a usable no-JavaScript fallback are required. German is the default and the JavaScript-free version. The menu switches the whole page between German and English and remembers the selection when browser storage is available. Keep both versions aligned and avoid em dashes in project copy.
 
 The main navigation stays visible as a left sidebar on wide screens with a mouse or trackpad and as a bottom menu on phones and narrow screens. Native anchor links scroll smoothly when the visitor allows motion. The bottom menu leaves room to reach the footer and its links. This layout shipped in `f1a6ab7` and passed the live Brave, Chromium, and WebKit checks. [Pages deployment](https://github.com/GeorgeFejer91/Pulsraum/actions/runs/45833362433)
 

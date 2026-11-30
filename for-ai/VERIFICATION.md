@@ -45,7 +45,7 @@ source and assets. Run `npm ci --ignore-scripts`, `npm run build`,
 `npm run check`, and `npm run check:visual`. Install the locked browsers if
 needed with `npx playwright install chromium webkit`.
 
-Open the actual screenshots in `.for-ai-local/visual/` and review all four
+Open the actual screenshots in `.for-ai-local/visual/` and review all three
 sections at desktop and phone sizes in light and dark themes. Check each
 [website layout rule](./PROJECT.md#website-layout) and the UI contract under
 [architecture and ownership](./PROJECT.md#architecture-and-ownership). Check
@@ -69,9 +69,9 @@ header's leading brand anchor. Check the bottom menu's narrow grid and wider
 row. Verify that the two switches sit below the links and are centered as a
 pair within the menu.
 
-Compare rendered outer insets and peer gaps in foundation cards, including the
-shorter card in a stretched row. Check compact team pairs and the single-column
-fallback. Open the profiles by touch and keyboard in both languages. Verify that
+Open the heart, lung and gamepad topics and verify that each exposes its
+foundation text and link. Check the merged menu link and the old `#bausteine`
+bookmark. Check compact team pairs and the single-column fallback. Open the profiles by touch and keyboard in both languages. Verify that
 the card, portrait and type grow, that Pretext measures the expanded text, and
 that links, affiliations and additional profile details are accessible without
 clipping. Verify that the wide white glow pulses in both themes and stops when

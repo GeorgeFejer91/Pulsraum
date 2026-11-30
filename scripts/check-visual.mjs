@@ -575,14 +575,13 @@ async function checkLayout(page) {
 async function checkNavigation(page, phone) {
   const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' });
   const initial = await navigation.boundingBox();
-  for (const anchor of ['#bausteine', '#projektverlauf']) {
-    const link = navigation.locator(`a[href="${anchor}"]`);
-    if (phone && anchor === '#projektverlauf') await link.tap();
-    else await link.press('Enter');
-    assert.equal(new URL(page.url()).hash, anchor);
-    const heading = await page.locator(`${anchor} h2`).boundingBox();
-    assert.ok(heading.y >= 0 && heading.y < page.viewportSize().height, 'Navigation must reveal the destination heading');
-  }
+  const timeline = navigation.getByRole('link', { name: 'Projektverlauf' });
+  if (phone) await timeline.tap();
+  else await timeline.press('Enter');
+  assert.equal(new URL(page.url()).hash, '#projektverlauf');
+  const timelineHeading = await page.locator('#milestones-title').boundingBox();
+  assert.ok(timelineHeading.y >= 0 && timelineHeading.y < page.viewportSize().height,
+    'Navigation must reveal the destination heading');
   const teamLink = navigation.getByRole('link', { name: 'Team' });
   await teamLink.focus();
   await teamLink.press('Enter');
@@ -604,7 +603,7 @@ async function checkNavigation(page, phone) {
     assert.ok(footerLink.y + footerLink.height <= pinned.y + 1, 'The phone menu must leave the footer links reachable');
   }
 
-  const projectLink = navigation.getByRole('link', { name: 'Auf einen Blick', exact: true });
+  const projectLink = navigation.getByRole('link', { name: 'Grundlagen', exact: true });
   await projectLink.focus();
   await projectLink.press('Enter');
   assert.equal(new URL(page.url()).hash, '#projekt');
@@ -626,10 +625,22 @@ async function checkWheelLabels(map, { english = false, role = 'button' } = {}) 
 async function overviewPosition(page) {
   return page.evaluate(() => {
     const wheel = document.querySelector('.idea-map').getBoundingClientRect();
-    const foundations = document.querySelector('.hero + section').getBoundingClientRect();
+    const timeline = document.querySelector('#projektverlauf').getBoundingClientRect();
     return [wheel.x + wheel.width / 2, wheel.y + wheel.height / 2 + scrollY,
-      foundations.top + scrollY].map(Math.round);
+      timeline.top + scrollY].map(Math.round);
   });
+}
+
+const foundationLinks = {
+  herzsignal: 'https://github.com/GeorgeFejer91/Polar-Stream',
+  atemsignal: 'https://doi.org/10.1109/JBHI.2014.2307913',
+  'kreatives-biofeedback': 'https://github.com/GeorgeFejer91/ECGaming',
+};
+
+async function checkFoundationLinks(details, topic) {
+  const visible = await details.locator('a:visible').evaluateAll(links => links.map(link => link.href));
+  assert.deepEqual(visible.filter(href => Object.values(foundationLinks).includes(href)),
+    topic in foundationLinks ? [foundationLinks[topic]] : [], 'Show foundation links only in their matching topics');
 }
 
 async function checkTopicFit(details) {
@@ -879,7 +890,10 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
     const summary = card.locator('summary');
     await card.scrollIntoViewIfNeeded();
     if (!phone) {
-      const polar = page.locator('.building-blocks').getByRole('link', { name: 'Polar Stream auf GitHub' });
+      await page.locator('.idea-map button.signal-ecg').press('Enter');
+      const polar = page.locator('#herzsignal').getByRole('link', { name: 'Polar Stream auf GitHub', exact: true });
+      assert.ok(await polar.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
+        'The Polar Stream logo must load inside the link');
       for (const [box, label, theme] of [[polar, 'polar-stream', 'light'], [card, 'team', 'light'], [card, 'team-dark', 'dark']]) {
         await page.emulateMedia({ colorScheme: theme });
         await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: 'attached' });
@@ -910,6 +924,7 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
       }
       await page.emulateMedia({ colorScheme: 'light' });
       await page.locator('html[data-theme="light"]').waitFor({ state: 'attached' });
+      await page.locator('.overview-details button.close-topic').press('Enter');
     }
 
     const before = await card.boundingBox();
@@ -1064,7 +1079,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     const response = await page.goto(url, { waitUntil: 'networkidle' });
     assert.ok(response?.ok(), 'Website must load successfully');
     const sections = page.locator('main > section > div:first-child :is(h1, h2)');
-    assert.deepEqual(await sections.allTextContents(), ['Pulsraum', 'Grundlagen', 'Projektverlauf', 'Team']);
+    assert.deepEqual(await sections.allTextContents(), ['Pulsraum', 'Projektverlauf', 'Team']);
     if (mode === 'default' && [844, 900].includes(width)) {
       const heading = await page.locator('.hero-heading').boundingBox();
       const map = await page.locator('.idea-map').boundingBox();
@@ -1077,15 +1092,12 @@ async function checkPage(browser, name, width, height, mode = 'default') {
           Math.max(...nodes.map(node => node.getBoundingClientRect().bottom)));
         assert.ok(lastNode <= menu.y, 'All overview topics should clear the bottom menu in landscape');
       }
-      const foundations = await page.locator('.building-blocks .knowledge-box').evaluateAll(cards =>
-        cards.map(card => card.getBoundingClientRect().top));
-      assert.equal(new Set(foundations).size, 1, 'The three foundation cards should fill a single row');
       const copy = await page.locator('.milestone-layout > div').first().boundingBox();
       const art = await page.locator('.milestone-figure').first().boundingBox();
       assert.ok(copy.x + copy.width <= art.x, 'Milestone illustrations should sit beside the text at this width');
     }
     const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' });
-    assert.deepEqual(await navigation.getByRole('link').allTextContents(), ['Auf einen Blick', 'Grundlagen', 'Projektverlauf', 'Team']);
+    assert.deepEqual(await navigation.getByRole('link').allTextContents(), ['Grundlagen', 'Projektverlauf', 'Team']);
     assert.equal(await page.getByRole('contentinfo').getByRole('link', { name: 'Auf GitHub mitmachen' }).getAttribute('href'),
       'https://github.com/GeorgeFejer91/Pulsraum/issues');
     const profiles = page.locator('#team .person');
@@ -1157,20 +1169,12 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       'https://nbn-resolving.org/urn:nbn:de:gbv:18-ediss-135173',
       'https://doi.org/10.1111/psyp.14253',
     ]);
-    assert.equal(await publications.locator('h4, h5').count(), await publications.count());
+    assert.equal(await publications.locator('h3, h4, h5').count(), await publications.count());
     assert.equal(await publications.locator('.publication-meta').count(), await publications.count());
     for (const image of await page.locator('#team img').all()) {
       await image.scrollIntoViewIfNeeded();
       assert.ok(await image.evaluate(element => element.complete && element.naturalWidth > 0), 'Published images must load');
     }
-    const buildingBlocks = page.getByRole('region', { name: 'Grundlagen' });
-    assert.equal(await buildingBlocks.count(), 1, 'The project must include a named research section');
-    assert.equal(await buildingBlocks.getByRole('article').count(), 3);
-    assert.equal(await buildingBlocks.getByRole('link', { name: 'DOI: 10.1109/JBHI.2014.2307913' }).getAttribute('href'),
-      'https://doi.org/10.1109/JBHI.2014.2307913');
-    const polar = buildingBlocks.getByRole('link', { name: 'Polar Stream auf GitHub' });
-    assert.ok(await polar.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
-      'The Polar Stream logo must load inside the link');
     const milestones = page.getByRole('region', { name: /^(Projektverlauf|Project timeline)$/ });
     if (mode !== 'no-js') {
       await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
@@ -1181,6 +1185,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     const map = page.locator('.idea-map');
     const details = page.locator('.overview-details');
     const hub = map.locator('.map-hub');
+    const prefix = `${screenshots}/${name}-${width}x${height}-${mode}`;
     await checkWheelLabels(map, { role: mode === 'no-js' ? 'link' : 'button' });
     if (mode !== 'no-js') {
       await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
@@ -1199,6 +1204,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         assert.ok(await target.locator('h2').evaluate(el => el === document.activeElement));
         await checkTopicTeam(details, topic);
         await checkTopicFit(details);
+        await checkFoundationLinks(details, topic);
+        if (topic in foundationLinks && (width === 1440 || mode === 'dark')) {
+          await details.screenshot({ path: `${prefix}-${topic}.png` });
+        }
         panelHeight ??= await details.evaluate(panel => panel.offsetHeight);
         openPosition ??= await overviewPosition(page);
         assert.deepEqual(await overviewPosition(page), openPosition, 'Changing topics must keep the wheel and following section in place');
@@ -1214,21 +1223,25 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.deepEqual(await overviewPosition(page), openPosition, 'The hub must occupy the same layout as other topics');
       assert.equal(await details.evaluate(panel => panel.offsetHeight), panelHeight);
     } else {
+      await page.locator('.hero-heading').evaluate(heading => { location.hash = 'bausteine'; });
+      await page.locator('#projekt #bausteine:target').waitFor({ state: 'visible' });
       assert.ok(await details.isHidden());
       await map.locator('.idea-node.map-creative').click();
+      await checkFoundationLinks(details, 'kreatives-biofeedback');
       assert.ok(await details.locator('.flight-preview').isVisible());
       assert.equal(await details.getByRole('link', { name: 'Polar Plane auf EC Games öffnen' }).getAttribute('href'),
         'https://ec-games.space/');
-      assert.equal(await details.getByRole('link', { name: 'EC Gaming auf GitHub' }).getAttribute('href'),
-        'https://github.com/GeorgeFejer91/ECGaming');
+      await map.locator('.idea-node.signal-resp').click();
+      await checkFoundationLinks(details, 'atemsignal');
+      await checkTopicFit(details);
       await map.locator('.idea-node.signal-ecg').click();
       assert.ok(await page.locator('#herzsignal').isVisible());
-      assert.equal(await page.locator('#herzsignal').getByRole('link', { name: 'Polar Stream auf GitHub' }).getAttribute('href'),
-        'https://github.com/GeorgeFejer91/Polar-Stream');
       assert.ok(await page.locator('#atemsignal').isHidden());
       await checkTopicTeam(details, 'herzsignal', { measured: false });
+      await checkFoundationLinks(details, 'herzsignal');
       await hub.click();
     }
+    await checkFoundationLinks(details, 'signale');
     await checkTopicTeam(details, 'signale', { measured: mode !== 'no-js' });
     if (mode === 'no-js') await checkTopicFit(details);
     if (width === 1440) {
@@ -1351,6 +1364,11 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         'The phase label must fit beside the status checkbox');
     }
     await checkNavigation(page, phone);
+    if (mode !== 'no-js') {
+      await map.locator('button.signal-ecg').press('Enter');
+      await navigation.getByRole('link', { name: 'Grundlagen' }).press('Enter');
+      assert.ok(await details.isHidden(), 'The Foundations menu must return to the overview at the same hash');
+    }
     if (mode === 'default' && (width === 1440 || (name === 'webkit' && width === 390))) {
       const scrollBehavior = () => page.locator('html').evaluate(root => getComputedStyle(root).scrollBehavior);
       assert.equal(await scrollBehavior(), 'auto');
@@ -1491,14 +1509,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       return new DOMPoint(rect.width.baseVal.value, 0).matrixTransform(group.getScreenCTM()).x;
     });
     assert.ok(avatarEdge < phoneShell.x, 'The unified breathing model must appear to the left of the phone');
-    assert.deepEqual(await buildingBlocks.locator('[data-measure]').evaluateAll(elements => elements
-      .filter(element => element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1)
-      .map(element => element.textContent.trim())), [], 'Research text must fit inside its boxes');
     if (mode !== 'no-js') {
       const stageText = milestones.locator('[data-measure]:visible');
       assert.equal(await stageText.locator('xpath=self::*[@data-measured-lines]').count(), await stageText.count());
     }
-    const prefix = `${screenshots}/${name}-${width}x${height}-${mode}`;
     await page.evaluate(() => {
       document.activeElement?.blur();
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1533,8 +1547,9 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await pauseOptions.count(), 0, 'The English site must omit animation pause options');
       assert.match(await page.title(), /Open biosensing/i);
-      assert.deepEqual(await sections.allTextContents(), ['Pulsraum', 'Foundations', 'Project timeline', 'Team']);
+      assert.deepEqual(await sections.allTextContents(), ['Pulsraum', 'Project timeline', 'Team']);
       const englishMenu = page.getByRole('navigation', { name: 'Main navigation' });
+      assert.deepEqual(await englishMenu.getByRole('link').allTextContents(), ['Foundations', 'Project timeline', 'Team']);
       const german = englishMenu.getByRole('switch', { name: 'Website in English', checked: true });
       assert.ok(await german.isVisible(), 'The switch must show English as selected');
       assert.ok(await englishMenu.getByRole('switch', { name: 'Dark mode', checked: mode === 'dark' }).isVisible());

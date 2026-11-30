@@ -92,10 +92,6 @@ a:is(:hover, :focus-visible) .link-icon,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--box-gap);
 }
-.building-blocks .box-grid { grid-template-columns: minmax(0, 1fr); }
-@container content (min-width: 44rem) {
-  .building-blocks .box-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 .knowledge-box {
   --card-space: var(--box-gap);
   min-width: 0;
@@ -122,7 +118,6 @@ a:is(:hover, :focus-visible) .link-icon,
   text-align: center;
 }
 .knowledge-box .box-title, .knowledge-box .inline-link { margin: 0; }
-.box-grid > .knowledge-box > p { max-width: 48ch; }
 .inline-link {
   display: inline-flex;
   align-items: center;
@@ -285,7 +280,7 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 .overview-details p { color: var(--muted); }
 .flight-preview {
-  width: min(100%, 34rem, max(19rem, 65svh));
+  width: min(100%, 28rem, max(19rem, 65svh));
   min-width: 0;
   border: 1px solid var(--box-rule);
   background: var(--box-paper);
@@ -312,8 +307,6 @@ a:is(:hover, :focus-visible) .link-icon,
 .flight-gauge { align-self: center; height: .45rem; background: var(--signal-grid); }
 .flight-gauge i { display: block; height: 100%; background: var(--ink); transform: scaleX(.45); transform-origin: left; }
 .overview-details :is(.box-title, .inline-link) { margin: 0; }
-.overview-details .signal-figure .inline-link { margin-block-start: var(--box-gap); }
-.signal-panel:not(:has(.signal-figure:is([hidden], :target))) .inline-link { display: none; }
 .related-links {
   display: flex;
   flex-wrap: wrap;
@@ -321,13 +314,21 @@ a:is(:hover, :focus-visible) .link-icon,
   align-items: center;
   gap: 0 var(--box-gap);
   min-width: 0;
+  max-inline-size: 100%;
 }
 .hero:is(.is-reading, :not(.interactive-map):has(.overview-details :target)) .overview-details { border-block-color: var(--rule); }
 .topic-hint { color: var(--muted); font-size: .875rem; }
 .hero.is-reading .topic-hint { visibility: hidden; }
 .signal-panel:has(.signal-figure[hidden]) .suite-intro { display: none; }
-.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .signal-note { display: none; }
-.signal-note { margin-block-start: .75rem; }
+.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .signal-note,
+.hero:not(.interactive-map) .signal-panel:target .signal-note { display: none; }
+.signal-note {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  margin-block-start: .75rem;
+}
+.signal-note .publication-card { max-inline-size: min(100%, 34rem); }
 .topic-team {
   display: flex;
   flex-wrap: wrap;
@@ -737,7 +738,7 @@ a:is(:hover, :focus-visible) .link-icon,
   text-align: start;
 }
 .publication-card .inline-link, .person-projects .inline-link { justify-self: start; }
-.publication-card :is(h4, h5) {
+.publication-card :is(h3, h4, h5) {
   margin: 0;
   font-size: .9375rem;
   line-height: 1.4;
@@ -948,7 +949,7 @@ a:is(:hover, :focus-visible) .link-icon,
     inset-block-end: 0;
     z-index: 2;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, auto));
+    grid-template-columns: repeat(3, minmax(0, auto));
     justify-content: space-between;
     column-gap: 4px;
     max-block-size: 50vh;
@@ -969,16 +970,10 @@ a:is(:hover, :focus-visible) .link-icon,
 
 @media (width < 23rem) {
   .site-header nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     text-align: center;
   }
   .site-header nav a { justify-content: center; }
-}
-
-.section-intro {
-  max-width: 68ch;
-  margin-top: .375rem;
-  color: var(--muted);
 }
 
 .milestones {

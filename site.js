@@ -350,6 +350,9 @@ hero.classList.add('interactive-map');
 measureLayout();
 openLinkedTopic();
 window.addEventListener('hashchange', openLinkedTopic);
+navigation.querySelector('[href="#projekt"]').addEventListener('click', () => {
+  if (location.hash === '#projekt' && selected) showTopic(null);
+});
 document.addEventListener('visibilitychange', scheduleNextTopic);
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) {
