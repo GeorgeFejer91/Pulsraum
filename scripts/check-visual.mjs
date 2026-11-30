@@ -26,44 +26,46 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const url = process.env.PULSRAUM_VISUAL_URL ?? `http://127.0.0.1:${server.address().port}/`;
 
-async function checkBluetoothBelt(drawing) {
+async function checkEcgBelt(drawing) {
+  const belt = drawing.locator('.device > g').first();
   const poses = [];
-  for (const ms of [0, 1000, 2000, 3000, 4000]) {
-    await drawing.evaluate(async (svg, ms) => {
+  // The lettering is unlit at both times. The entire strap should look identical.
+  for (const ms of [0, 1900]) {
+    await drawing.evaluate(async (svg, time) => {
       for (const animation of svg.getAnimations({ subtree: true })) {
         animation.pause();
         await animation.ready;
-        animation.currentTime = ms;
+        animation.currentTime = time;
       }
     }, ms);
-    const frame = await drawing.screenshot();
-    poses.push(await drawing.evaluate(async (_, png) => {
-      const image = new Image();
-      image.src = 'data:image/png;base64,' + png;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = 320;
-      canvas.height = 144;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(image, 0, 0, 320, 144);
-      // Only the belt is dark in this region of the light-theme panel.
-      const { data } = ctx.getImageData(2, 35, 119, 64);
-      let left = 119, right = -1, podBottom = -1;
-      for (let i = 0; i < data.length; i += 4) {
-        if (Math.max(data[i], data[i + 1], data[i + 2]) >= 75) continue;
-        const x = (i / 4) % 119;
-        left = Math.min(left, x);
-        right = Math.max(right, x);
-        if (x >= 39 && x < 59) podBottom = Math.floor(i / 4 / 119);
+    poses.push(await belt.screenshot());
       }
-      return { width: right - left, podBottom };
-    }, frame.toString('base64')));
+  assert.ok(poses[0].equals(poses[1]), 'Breathing motion must be absent from the ECG strap');
+}
+
+async function checkRespirationBelt(belt) {
+  const { frames, skew } = await belt.evaluate(async svg => {
+    const clock = svg.getAnimations()[0];
+    const trace = svg.closest('.signal-readout').querySelector('.signal-trace').getAnimations()[0];
+    const skew = clock.startTime - trace.startTime;
+    clock.pause();
+    await clock.ready;
+    const frames = [0, .04, .083, .12, .17].map(fraction => {
+      clock.currentTime = fraction * clock.effect.getTiming().duration;
+      const transform = getComputedStyle(svg.querySelector('.h10-belt-frames')).transform;
+      return { tile: -new DOMMatrix(transform).f / 140, lungs: svg.querySelector('.belt-lungs').getBoundingClientRect().width };
+    });
+    clock.play();
+    return { frames, skew };
+  });
+  assert.ok(Math.abs(skew) <= 1, 'The respiration belt must follow the displayed trace');
+  const [start, rising, full, falling, rest] = frames;
+  assert.equal(full.tile, 48);
+  assert.equal(Math.abs(rest.tile), 0);
+  for (const part of ['tile', 'lungs']) {
+    assert.ok(start[part] < rising[part] && rising[part] < full[part]);
+    assert.ok(full[part] > falling[part] && falling[part] > rest[part]);
   }
-  const [rest, rising, full, falling, end] = poses;
-  assert.ok(rest.width > 85 && rising.width > rest.width + 4 && full.width > rising.width + 4);
-  assert.ok(falling.width < full.width - 4 && falling.width > end.width + 4);
-  assert.ok(full.podBottom >= rest.podBottom + 3 && Math.abs(end.podBottom - rest.podBottom) <= 1);
-  assert.ok(Math.abs(end.width - rest.width) <= 1, 'The strap must return to its resting width');
 }
 
 async function checkLocalRecording(drawing) {
@@ -713,6 +715,13 @@ async function checkFoundationLinks(details, topic) {
   assert.deepEqual(visible.filter(href => topicLinks.includes(href)),
     [primaryFoundationLinks[topic], foundationLinks[topic]].filter(Boolean),
     'Show the links in order in their matching topic');
+  if (topic === 'atemsignal') {
+    const belt = details.locator('#atemsignal .h10-respiration');
+    assert.ok(await belt.isVisible());
+    assert.ok(await belt.locator('.belt-lungs').evaluate(icon => icon.getBBox().width > 0));
+    assert.equal(await belt.evaluate(svg => svg.getAnimations().length), 0,
+      'Reduced motion and the JavaScript-free page show the resting belt and lungs');
+  }
   if (topic === 'herzsignal') {
     const ecg = details.locator('#herzsignal');
     const mini = ecg.getByRole('link', { name: 'Polar Stream Mini', exact: true });
@@ -1435,7 +1444,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     const signals = signalPanel.locator('.signal-figure');
     assert.equal(await signals.count(), 2);
     assert.deepEqual(await signals.locator('h2').allTextContents(), ['Atemsignal', 'EKG']);
-    assert.deepEqual(await signals.locator('figcaption p').allTextContents(), ['Atembewegung per Smartphone', 'Herzsignal vom Polar H10']);
+    assert.deepEqual(await signals.locator('figcaption p').allTextContents(), ['Atembewegung an Brustkorb und Bauch', 'Herzsignal vom Polar H10']);
     assert.deepEqual(await signals.locator('.signal-rate').allTextContents(), ['Simuliert · 15 Atemzüge/min', 'Simuliert · 72 Schläge/min']);
     assert.equal(await signalPanel.locator('input, button').count(), 0);
     const [breathingPlot, ecgPlot] = await Promise.all((await signals.locator('.signal-drawing').all()).map(plot => plot.boundingBox()));
@@ -1597,6 +1606,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         if (Math.cos(Math.atan2(matrix.b, matrix.a) + iconRotation) < .999)
           throw Error('The icons must remain upright as the cloud turns');
       });
+      await map.locator('button.signal-resp').press('Enter');
+      await checkRespirationBelt(page.locator('#atemsignal .h10-respiration'));
       await details.locator('button.close-topic').press('Enter');
       await hub.press('Enter');
       await map.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -1678,7 +1689,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
             return currentIteration >= 2 && progress > 0;
           });
         }, await drawing.elementHandle());
-        if (await drawing.evaluate(svg => svg.matches('.h10-transfer'))) await checkBluetoothBelt(drawing);
+        if (await drawing.evaluate(svg => svg.matches('.h10-transfer'))) await checkEcgBelt(drawing);
         if (await drawing.locator('.breathing-rig').count()) await checkBreathingPhases(drawing);
         if (await drawing.evaluate(svg => svg.matches('.validation-phone'))) await checkValidationBreath(drawing);
         if (await drawing.evaluate(svg => svg.matches('.local-analysis'))) await checkLocalRecording(drawing);

@@ -232,6 +232,7 @@ const mapSignals = signalRows.map(row => {
   const channel = row.matches('.signal-resp') ? '.signal-resp' : '.signal-ecg';
   return {
     trace: row.querySelector('.signal-trace'),
+    belt: row.querySelector('.h10-respiration'),
     organ: map.querySelector(`${channel} .organ-motion`),
     curve: map.querySelector(`.map-spoke${channel}`),
     wave: map.querySelector(`.map-wave${channel}`),
@@ -257,12 +258,13 @@ function scheduleNextTopic() {
 }
 
 function alignSignalClocks() {
-  for (const { organ, trace } of mapSignals) {
+  for (const { organ, trace, belt } of mapSignals) {
     const source = organ.getAnimations()[0];
-    const plot = trace.getAnimations()[0];
-    if (!source || !plot) continue;
-    if (source.startTime != null && source.playState === 'running') plot.startTime = source.startTime;
-    else if (source.currentTime != null) plot.currentTime = source.currentTime;
+    if (!source) continue;
+    for (const follower of [...trace.getAnimations(), ...(belt?.getAnimations() ?? [])]) {
+      if (source.startTime != null && source.playState === 'running') follower.startTime = source.startTime;
+      else if (source.currentTime != null) follower.currentTime = source.currentTime;
+    }
   }
 }
 
