@@ -1036,6 +1036,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     if (mode === 'no-js') await page.emulateMedia({ reducedMotion: 'no-preference' });
     const wave = map.locator('.map-wave.signal-ecg');
     const breathWave = map.locator('.map-wave.signal-resp');
+    const breathSpoke = map.locator('.map-spoke.signal-resp');
     assert.equal(await breathWave.count(), 1, 'The lung node must have its own breathing waveform');
     const pauseOptions = page.locator('label').filter({
       hasText: /Bewegung der Karte pausieren|Animationen pausieren|Pause map motion|Pause animations/i,
@@ -1045,6 +1046,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.equal(await map.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
     assert.ok(await wave.isHidden());
     assert.ok(await breathWave.isHidden());
+    assert.ok(await breathSpoke.evaluate(el => Number(getComputedStyle(el).opacity) > 0),
+      'The static breathing connector must be visible when the waveform is hidden');
     for (const figure of await signals.all()) {
       const channel = await figure.evaluate(el => el.classList.contains('signal-resp') ? 'signal-resp' : 'signal-ecg');
       const organ = map.locator('.' + channel + ' .organ-motion');
@@ -1133,6 +1136,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await map.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await wave.waitFor({ state: 'visible' });
       await breathWave.waitFor({ state: 'visible' });
+      assert.equal(await breathSpoke.evaluate(el => getComputedStyle(el).opacity), '0',
+        'The breathing waveform must replace the static connector during playback');
       const ecgNode = map.locator('button.signal-ecg');
       const icon = await ecgNode.locator('.map-icon').boundingBox();
       await page.mouse.click(icon.x + icon.width / 2, icon.y + icon.height / 2);
