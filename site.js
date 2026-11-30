@@ -348,13 +348,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   if (link.hash !== location.hash) history.pushState(null, '', link.hash);
   const node = cloudNodes.find(button => button.getAttribute('aria-controls') === link.hash.slice(1));
-  if (node) showTopic(node, { focus: true });
-  else {
-    showTopic(null);
-    const phase = document.getElementById(link.hash.slice(1));
-    phase.focus({ preventScroll: true });
-    phase.scrollIntoView({ block: 'start' });
-  }
+  showTopic(node, { focus: true });
 });
 hero.classList.add('interactive-map');
 measureLayout();

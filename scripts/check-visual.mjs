@@ -72,20 +72,27 @@ async function checkLocalRecording(drawing) {
     animations.forEach(animation => animation.pause());
     await Promise.all(animations.map(animation => animation.ready));
     const style = selector => getComputedStyle(svg.querySelector(selector));
-    return [.04, .23, .46, .65, 1.01].map(fraction => {
+    return [.04, .23, .46, .58, .65, .98, 1.01].map(fraction => {
       for (const animation of animations) animation.currentTime = fraction * animation.effect.getTiming().duration;
       return {
         packet: new DOMMatrix(style('.sync-packet').transform).e,
         trace: parseFloat(style('.sync-received').strokeDashoffset),
         rates: Number(style('.metric-values').opacity),
         gap: Number(style('.recording-gap').opacity),
+        neutral: Number(style('.neutral-mouth').opacity),
+        smile: Number(style('.smile').opacity),
       };
     });
   });
-  const [start, received, rates, gap, restart] = frames;
+  const [start, received, rates, gap, reaction, fading, restart] = frames;
   assert.ok(start.packet < received.packet && start.trace === 100 && start.rates === 0);
   assert.ok(rates.trace === 0 && rates.rates === 1 && rates.gap === 0);
   assert.ok(gap.rates === 1 && gap.gap === 1 && restart.gap === 0);
+  for (const waiting of [start, received, rates, gap, fading, restart]) {
+    assert.ok(waiting.neutral === 1 && waiting.smile === 0, 'Keep a neutral expression before the reaction and on reset');
+  }
+  assert.ok(reaction.rates === 1 && reaction.gap === 1 && reaction.smile === 1 && reaction.neutral === 0,
+    'The reader smiles after the example results are visible');
 }
 
 async function checkOvernightRecording(drawing) {
@@ -679,16 +686,19 @@ async function checkSharedTopics(page) {
       assert.equal(await copy.count(), 1, 'The phase must contain one matching resource box');
       assert.equal((await copy.textContent()).trim(), (await link.textContent()).trim());
     }
-    const phaseId = await milestone.getAttribute('id');
     const toTopic = milestone.locator('.model-link');
-    const toPhase = foundation.locator('.model-link');
+    assert.equal(await foundation.locator('a[href^="#phase-"]').count(), 0);
+    assert.equal(await drawing.evaluate(svg => svg.closest('a') === null), true);
     assert.equal(await toTopic.getAttribute('href'), '#' + topic);
-    assert.equal(await toPhase.getAttribute('href'), '#' + phaseId);
     await toTopic.press('Enter');
     assert.ok(await foundation.locator('h2').evaluate(el => el === document.activeElement));
     assert.ok(await drawing.isVisible());
-    await toPhase.press('Enter');
-    assert.ok(await milestone.evaluate(el => el === document.activeElement));
+    if (topic === 'anwendungen') {
+      assert.equal(await foundation.locator('a[href*="github.com"]').count(), 0);
+      assert.equal(await milestone.locator('a[href="https://github.com/GeorgeFejer91/Pulsraum"]').count(), 0);
+      assert.ok(await drawing.evaluate(svg => ['.metric-values', '.smile'].every(selector =>
+        getComputedStyle(svg.querySelector(selector)).opacity === '1')), 'The reduced-motion scene shows the results and smile');
+    }
   }
   const repeatedIds = await page.locator('[id]').evaluateAll(elements => {
     const ids = elements.map(element => element.id);
@@ -1357,7 +1367,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         await checkTopicFit(details);
         await checkFoundationLinks(details, topic);
         if (topic === 'anwendungen') {
-          assert.match(await target.locator('.topic-copy').innerText(), /quelloffen.*ohne Cloud/s);
+          assert.match(await target.locator('.topic-copy').innerText(), /entwickeln.*quelloffene.*ohne Cloud.*nach Abschluss der Entwicklung/s);
         }
         if (topic === 'sensorvergleich') await checkBenchmarkTopic(details);
         if (width === 1440 || mode === 'dark') {
@@ -1395,8 +1405,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await page.locator('#anwendungen:visible').waitFor();
       await map.getByRole('link', { name: 'Atemsensoren im Vergleich' }).click();
       await checkBenchmarkTopic(details);
-      await details.locator('#sensorvergleich .model-link').click();
-      assert.ok(await page.locator('#phase-03:target').isVisible());
+      assert.equal(await details.locator('a[href^="#phase-"]').count(), 0);
       await page.locator('#phase-03 .model-link').click();
       assert.ok(await details.locator('#sensorvergleich:target .validation-phone').isVisible());
       await map.locator('.idea-node.map-creative').click();
@@ -1782,19 +1791,16 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       if (phone) await source.tap();
       else await source.press('Enter');
       assert.match(await details.locator('#anwendungen .topic-copy').innerText(),
-        /open-source Pulsraum.*on your own devices.*without a cloud service/s);
+        /developing.*open-source Pulsraum.*on your own devices.*without a cloud service.*when development is complete/s);
       await checkTopicFit(details);
       const benchmark = map.getByRole('button', { name: 'Breathing sensor benchmark' });
       if (phone) await benchmark.tap();
       else await benchmark.press('Enter');
       await checkBenchmarkTopic(details, true);
-      const comparison = details.locator('#sensorvergleich .model-link');
-      if (phone) await comparison.tap();
-      else await comparison.press('Enter');
       const returnLink = page.locator('#phase-03 .model-link');
       if (phone) await returnLink.tap();
       else await returnLink.press('Enter');
-      assert.ok(await details.getByRole('link', { name: 'View Phase 03', exact: true }).isVisible());
+      assert.ok(await details.locator('#sensorvergleich .validation-phone').isVisible());
       await checkTopicFit(details);
       await details.screenshot({ path: `${prefix}-sensorvergleich-en.png` });
       const creative = map.getByRole('button', { name: 'Creative biofeedback' });

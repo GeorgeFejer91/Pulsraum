@@ -360,8 +360,8 @@ a:is(:hover, :focus-visible) .link-icon,
 .hero.is-reading .topic-hint { visibility: hidden; }
 .signal-panel:has(.signal-figure[hidden]) .suite-intro { display: none; }
 .interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .signal-note,
-.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .model-link,
-.hero:not(.interactive-map) .signal-panel:target :is(.signal-note, .model-link) { display: none; }
+.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .milestone-figure,
+.hero:not(.interactive-map) .signal-panel:target :is(.signal-note, .milestone-figure) { display: none; }
 .signal-note {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -377,8 +377,8 @@ a:is(:hover, :focus-visible) .link-icon,
   gap: var(--box-gap);
   width: 100%;
 }
-.signal-media .model-link { flex: 0 1 15rem; }
-.topic-copy > .model-link { max-width: 25rem; }
+.signal-media .milestone-figure { flex: 0 1 15rem; }
+.topic-copy > .milestone-figure { max-width: 25rem; }
 .signal-readout, .signal-reference p { flex: 1 1 min(100%, 14rem); min-width: 0; }
 .signal-reference .inline-link { max-width: 100%; }
 .signal-note .publication-card { max-inline-size: min(100%, 34rem); }
@@ -1206,6 +1206,8 @@ a:is(:hover, :focus-visible) .link-icon,
 .milestone-figure text { fill: var(--ink); stroke: none; }
 .milestone-figure .plot-label { font-size: 15px; }
 .local-analysis { max-width: 28rem; }
+.reader-mouth .neutral-mouth { opacity: calc(1 - var(--smiling, 1)); }
+.reader-mouth .smile { opacity: var(--smiling, 1); }
 .local-analysis .metric-label { font-size: 14px; }
 .local-analysis .metric-values { font-size: 18px; font-weight: 600; }
 .validation-phone {
@@ -1323,6 +1325,7 @@ a:is(:hover, :focus-visible) .link-icon,
   }
   .milestone-figure.in-view .metric-values { animation: show-metrics var(--analysis-period) ease-out infinite; }
   .milestone-figure.in-view .recording-gap { animation: show-gap var(--analysis-period) ease-out infinite; }
+  .local-analysis.in-view .reader-mouth { animation: read-results var(--analysis-period) step-end infinite; }
   .validation-phone.in-view { animation: validation-breath 4.5s linear infinite; }
   .h10-transfer.in-view { animation: expand-h10 2s steps(48) infinite alternate; }
   .milestone-figure.in-view .pod-breath { opacity: var(--h10-travel); }
@@ -1382,6 +1385,10 @@ a:is(:hover, :focus-visible) .link-icon,
 @keyframes show-gap {
   0%, 50%, 100% { opacity: 0; }
   56%, 96% { opacity: 1; }
+}
+@keyframes read-results {
+  0%, 96%, 100% { --smiling: 0; }
+  60% { --smiling: 1; }
 }
 @keyframes validation-breath { from { --validation-frame: 0; } to { --validation-frame: 54; } }
 @keyframes expand-h10 { from { --h10-pose: 0; } to { --h10-pose: 48; } }

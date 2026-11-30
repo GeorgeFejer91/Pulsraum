@@ -59,7 +59,8 @@ Current website update:
   suite checks the five-second mouse hover delay and cancellation alongside
   the existing click, touch, and keyboard interactions.
 - [x] Share the illustrations and resource boxes between matching topics and
-  phases. Each illustrated link opens its counterpart in the other section.
+  phases. Overview illustrations stand alone. Phase illustrations link back
+  to their overview topic.
 
 Use the most recent successful [Pages workflow run](https://github.com/GeorgeFejer91/Pulsraum/actions/workflows/pages.yml) and the live visual review to verify publication.
 
@@ -95,7 +96,8 @@ use their existing bordered anchors.
   software suite on both desktop and phone. Open-source data, breathing, the
   breathing-sensor benchmark, ECG and creative biofeedback sit inside one
   dashed circle. The open-source topic covers local recording, storage and
-  analysis. The benchmark topic uses a phone, chest strap and spirometer SVG
+  analysis. Its bilingual copy identifies the suite as in development. Its
+  public code repository will follow when development is complete. The benchmark topic uses a phone, chest strap and spirometer SVG
   to show which measurements will be compared. The five nodes
   and central suite use icons with accessible names in German and English.
   Choosing a node turns the cloud toward its inline explanation while the
@@ -175,8 +177,7 @@ use their existing bordered anchors.
   text when the columns stack. Each scene uses one inline SVG. Entering the viewport
   starts a continuous loop when the visitor allows motion.
   The ECG, breathing, sensor benchmark and open-source data topics reuse the
-  illustrations from phases 01, 02, 03 and 04 respectively. Each illustration
-  links to its counterpart. The shared resource boxes include the SleepAp
+  illustrations from phases 01, 02, 03 and 04 respectively. The shared resource boxes include the SleepAp
   citation in the breathing topic and phases 02 and 05, and the EC Gaming
   repository in creative biofeedback and phase 04.
   Reduced motion and JavaScript-free views show the complete still diagram.
@@ -220,6 +221,8 @@ use their existing bordered anchors.
   an oval head and two dot eyes facing the monitor. One foot reaches forward
   and the other tucks back, so both legs are visible. After the traces
   arrive, the monitor shows the rates and marks a gap in the recording.
+  The person stays neutral until the results appear, then smiles and returns
+  to a neutral expression for the next recording.
   The final phase depicts the proposed overnight setup for a comparison
   protocol and phone holder. Access to a clinical reference monitor and
   overnight validation are future steps.

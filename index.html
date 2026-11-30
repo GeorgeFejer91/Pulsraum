@@ -106,88 +106,85 @@
         <article id="anwendungen" aria-labelledby="anwendungen-title">
           <div class="topic-copy" id="lokale-daten">
             <h2 id="anwendungen-title" class="box-title" data-measure data-en="Open-source data">Open-Source-Daten</h2>
-            <a class="model-link" href="#phase-04" aria-labelledby="phase-04-from-anwendungen">
-              <!-- reuse analysis-model open-data -->
-              <svg class="milestone-figure local-analysis" viewBox="0 0 360 204" role="img" aria-labelledby="open-data-analysis-figure">
-                <title id="open-data-analysis-figure" data-en="A phone sends one recording directly to a home PC. The screen shows example rates of 72 heartbeats and 14 breaths per minute and marks a gap in the recording.">Ein Smartphone sendet eine Aufnahme direkt an den Heim-PC. Der Bildschirm zeigt als Beispiel 72 Herzschläge und 14 Atemzüge pro Minute und markiert eine Lücke in der Aufnahme.</title>
-                <g class="device">
-                  <defs>
-                    <path id="open-data-sync-ecg" pathLength="100" d="M0 0h5q2-4 5 0h3l2 3 3-15 3 21 3-9h3q3-6 6 0h5"/>
-                    <path id="open-data-sync-breath" pathLength="100" d="M0 0c4 0 5-7 10-7s6 14 11 14S27-7 32-7s5 7 8 7"/>
-                  </defs>
-                  <path class="detail" d="M57 88h47m-5-5 5 5-5 5"/>
-                  <g class="sync-packet">
-                    <rect class="device-face" x="67" y="78" width="22" height="20" rx="3"/>
-                    <use class="trace signal-ecg" href="#open-data-sync-ecg" transform="translate(71 85) scale(.36)"/>
-                    <use class="trace signal-resp" href="#open-data-sync-breath" transform="translate(71 93) scale(.36)"/>
-                  </g>
-                  <rect class="device-shell" x="10" y="48" width="44" height="86" rx="7"/>
-                  <rect class="device-face" x="14" y="58" width="36" height="65" rx="2"/>
-                  <path class="detail" d="M28 53h8m-9 75h10"/>
-                  <use class="trace signal-ecg" href="#open-data-sync-ecg" transform="translate(17 78) scale(.77)"/>
-                  <use class="trace signal-resp" href="#open-data-sync-breath" transform="translate(17 104) scale(.77)"/>
-                  <text x="55" y="36" text-anchor="middle" class="plot-label" data-en="No cloud">Ohne Cloud</text>
-                  <text x="6" y="155" class="plot-label">Smartphone</text>
-
-                  <path class="device-shell" d="M177 132h15l2 11h-19z"/>
-                  <rect class="device-shell" x="109" y="5" width="157" height="129" rx="5"/>
-                  <rect class="device-face" x="114" y="10" width="147" height="119" rx="2"/>
-                  <text x="121" y="26" class="metric-label" data-en="Example values">Beispielwerte</text>
-                  <path class="guide" d="M121 32h133m-133 35h133m-133 35h133"/>
-                  <use class="trace signal-ecg sync-received" href="#open-data-sync-ecg" transform="translate(122 50) scale(.84)"/>
-                  <use class="trace signal-resp sync-received" href="#open-data-sync-breath" transform="translate(122 85) scale(.84)"/>
-                  <path class="detail" d="m163 45 5 5-5 5m0 25 5 5-5 5"/>
-                  <g class="metric-label">
-                    <text x="175" y="46" data-en="Heart rate">Puls</text>
-                    <text x="175" y="81" data-en="Breaths">Atemzüge</text>
-                  </g>
-                  <g class="metric-values">
-                    <text x="175" y="63">72/min</text>
-                    <text x="175" y="98">14/min</text>
-                  </g>
-                  <g class="recording-gap">
-                    <text x="121" y="121" class="metric-label" data-en="Gap">Messlücke</text>
-                    <path class="trace signal-resp" d="M214 118q5-8 10 0t8 2m10-4q5-5 10 2"/>
-                    <path class="detail" stroke-dasharray="2 3" d="M233 109v15m8-15v15"/>
-                  </g>
-                  <path class="detail" d="M164 143h42"/>
-                  <path class="device-face" d="M211 141h47l4 6h-55z"/>
-                  <path class="device-shell" d="M105 148h181v5H105z"/>
-                  <path class="detail" d="M113 153v33"/>
-                  <text x="183" y="177" text-anchor="middle" class="plot-label" data-en="Home PC">Heim-PC</text>
-
-                  <!-- The two knees bend at different depths, with one foot tucked back. -->
-                  <g stroke="var(--muted)">
-                    <path d="M316 155c-7 3-17 7-26 9q-3 .8-2 4l5.5 17.5"/>
-                    <path class="device-face" d="M293.5 184.2c-1.6.4-3.9 2.1-6.7 2.6-3.8.7-7.3.4-7.5 3.4q6.3 1.1 16-.3 1.3-3.3-1.8-5.7Z"/>
-                  </g>
-                  <path class="device-shell" d="M322 156q10-12 11-34 0-5 5-5t5 6l-4 31q-1 11-13 12h-23q-4 0-3.5-3.8.4-2.8 3.8-3.4Z"/>
-                  <path class="detail" d="M318 166v23m-13 4 13-4 13 4"/>
-                  <g stroke-width="2.1">
-                    <path d="M309 152.5q-16-.1-33 3.6-2 .6-3 3.4L262 188.2"/>
-                    <path class="device-face" d="M262 187c-2.6 2.7-4.7 3.5-8.4 3.7-3.4.2-6 1.6-6.1 3.7q7.9.9 16.4-.4 1.7-3.9-1.9-7Z"/>
-                  </g>
-                  <path d="M302.8 85.4q-.4 6.6 2.7 11.9"/>
-                  <path class="device-shell" d="M304.5 95.3c4.8-1.7 9.1 3 10.5 9.8 2.5 12.6 4.1 28.2 10.9 46.8
-                    q1.1 3.4-2.1 4.6-10 3.2-23.5-.4-3.2-.9-3-4.1c.9-13.9 1.3-25.1.6-37.6-.5-9.8.9-17.3 6.6-19.1Z"/>
-                  <path stroke-width="2.1" d="M303.2 109.7q-2.3 10.1-9.3 22.3-1.1 1.8-3.7 2.2l-29.7 5.4"/>
-                  <path class="device-face" d="M260.5 139.6q-3.5-2.5-6.1-1.5l-6.7 2.5q-2.2 1-.5 2.2l10.9-.4q3.6-.1 2.4-2.8Z"/>
-                  <path class="device-face" d="M299.6 49.5c-10.2.9-16.5 10.1-16 21.6.4 10.2 7.7 18.3 17.1 18
-                    10.5-.3 17.6-11.9 16.9-23.2-.7-10.2-7.8-17.2-18-16.4Z"/>
-                  <g class="ink-fill" stroke="none">
-                    <ellipse cx="287.5" cy="68.6" rx="1.15" ry="1.55"/>
-                    <ellipse cx="294" cy="68" rx="1.2" ry="1.65"/>
-                  </g>
-                  <path d="M287.8 78.4q5.2 2.7 9.2-3.4"/>
+            <!-- reuse analysis-model open-data -->
+            <svg class="milestone-figure local-analysis" viewBox="0 0 360 204" role="img" aria-labelledby="open-data-analysis-figure">
+              <title id="open-data-analysis-figure" data-en="A phone sends one recording directly to a home PC. The screen shows example rates of 72 heartbeats and 14 breaths per minute and marks a gap in the recording. The person smiles after seeing the results.">Ein Smartphone sendet eine Aufnahme direkt an den Heim-PC. Der Bildschirm zeigt als Beispiel 72 Herzschläge und 14 Atemzüge pro Minute und markiert eine Lücke in der Aufnahme. Die Person lächelt, nachdem sie die Werte gesehen hat.</title>
+              <g class="device">
+                <defs>
+                  <path id="open-data-sync-ecg" pathLength="100" d="M0 0h5q2-4 5 0h3l2 3 3-15 3 21 3-9h3q3-6 6 0h5"/>
+                  <path id="open-data-sync-breath" pathLength="100" d="M0 0c4 0 5-7 10-7s6 14 11 14S27-7 32-7s5 7 8 7"/>
+                </defs>
+                <path class="detail" d="M57 88h47m-5-5 5 5-5 5"/>
+                <g class="sync-packet">
+                  <rect class="device-face" x="67" y="78" width="22" height="20" rx="3"/>
+                  <use class="trace signal-ecg" href="#open-data-sync-ecg" transform="translate(71 85) scale(.36)"/>
+                  <use class="trace signal-resp" href="#open-data-sync-breath" transform="translate(71 93) scale(.36)"/>
                 </g>
-              </svg>
-              <!-- /reuse -->
-              <span class="model-caption"><span data-measure id="phase-04-from-anwendungen" data-en="View Phase 04">Phase 04 ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-section"/></svg></span>
-            </a>
-            <p data-measure data-en="With the open-source Pulsraum browser suite, you’ll be able to record, store and analyze your ECG and breathing signals on your own devices and use them for biofeedback. Your data stays on your devices without a cloud service or vendor account.">Mit der quelloffenen Pulsraum-Suite für den Browser sollst du EKG- und Atemsignale auf deinen eigenen Geräten aufzeichnen, speichern, auswerten und für Biofeedback nutzen können. Deine Daten bleiben auf deinen Geräten, ganz ohne Cloud oder Anbieterkonto.</p>
-            <!-- shared pulsraum-link -->
-            <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum"><svg class="link-icon" aria-hidden="true"><use href="#link-pulse"/></svg><span data-measure data-en="View project on GitHub">Projekt auf GitHub ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
-            <!-- /shared -->
+                <rect class="device-shell" x="10" y="48" width="44" height="86" rx="7"/>
+                <rect class="device-face" x="14" y="58" width="36" height="65" rx="2"/>
+                <path class="detail" d="M28 53h8m-9 75h10"/>
+                <use class="trace signal-ecg" href="#open-data-sync-ecg" transform="translate(17 78) scale(.77)"/>
+                <use class="trace signal-resp" href="#open-data-sync-breath" transform="translate(17 104) scale(.77)"/>
+                <text x="55" y="36" text-anchor="middle" class="plot-label" data-en="No cloud">Ohne Cloud</text>
+                <text x="6" y="155" class="plot-label">Smartphone</text>
+
+                <path class="device-shell" d="M177 132h15l2 11h-19z"/>
+                <rect class="device-shell" x="109" y="5" width="157" height="129" rx="5"/>
+                <rect class="device-face" x="114" y="10" width="147" height="119" rx="2"/>
+                <text x="121" y="26" class="metric-label" data-en="Example values">Beispielwerte</text>
+                <path class="guide" d="M121 32h133m-133 35h133m-133 35h133"/>
+                <use class="trace signal-ecg sync-received" href="#open-data-sync-ecg" transform="translate(122 50) scale(.84)"/>
+                <use class="trace signal-resp sync-received" href="#open-data-sync-breath" transform="translate(122 85) scale(.84)"/>
+                <path class="detail" d="m163 45 5 5-5 5m0 25 5 5-5 5"/>
+                <g class="metric-label">
+                  <text x="175" y="46" data-en="Heart rate">Puls</text>
+                  <text x="175" y="81" data-en="Breaths">Atemzüge</text>
+                </g>
+                <g class="metric-values">
+                  <text x="175" y="63">72/min</text>
+                  <text x="175" y="98">14/min</text>
+                </g>
+                <g class="recording-gap">
+                  <text x="121" y="121" class="metric-label" data-en="Gap">Messlücke</text>
+                  <path class="trace signal-resp" d="M214 118q5-8 10 0t8 2m10-4q5-5 10 2"/>
+                  <path class="detail" stroke-dasharray="2 3" d="M233 109v15m8-15v15"/>
+                </g>
+                <path class="detail" d="M164 143h42"/>
+                <path class="device-face" d="M211 141h47l4 6h-55z"/>
+                <path class="device-shell" d="M105 148h181v5H105z"/>
+                <path class="detail" d="M113 153v33"/>
+                <text x="183" y="177" text-anchor="middle" class="plot-label" data-en="Home PC">Heim-PC</text>
+
+                <!-- The two knees bend at different depths, with one foot tucked back. -->
+                <g stroke="var(--muted)">
+                  <path d="M316 155c-7 3-17 7-26 9q-3 .8-2 4l5.5 17.5"/>
+                  <path class="device-face" d="M293.5 184.2c-1.6.4-3.9 2.1-6.7 2.6-3.8.7-7.3.4-7.5 3.4q6.3 1.1 16-.3 1.3-3.3-1.8-5.7Z"/>
+                </g>
+                <path class="device-shell" d="M322 156q10-12 11-34 0-5 5-5t5 6l-4 31q-1 11-13 12h-23q-4 0-3.5-3.8.4-2.8 3.8-3.4Z"/>
+                <path class="detail" d="M318 166v23m-13 4 13-4 13 4"/>
+                <g stroke-width="2.1">
+                  <path d="M309 152.5q-16-.1-33 3.6-2 .6-3 3.4L262 188.2"/>
+                  <path class="device-face" d="M262 187c-2.6 2.7-4.7 3.5-8.4 3.7-3.4.2-6 1.6-6.1 3.7q7.9.9 16.4-.4 1.7-3.9-1.9-7Z"/>
+                </g>
+                <path d="M302.8 85.4q-.4 6.6 2.7 11.9"/>
+                <path class="device-shell" d="M304.5 95.3c4.8-1.7 9.1 3 10.5 9.8 2.5 12.6 4.1 28.2 10.9 46.8
+                  q1.1 3.4-2.1 4.6-10 3.2-23.5-.4-3.2-.9-3-4.1c.9-13.9 1.3-25.1.6-37.6-.5-9.8.9-17.3 6.6-19.1Z"/>
+                <path stroke-width="2.1" d="M303.2 109.7q-2.3 10.1-9.3 22.3-1.1 1.8-3.7 2.2l-29.7 5.4"/>
+                <path class="device-face" d="M260.5 139.6q-3.5-2.5-6.1-1.5l-6.7 2.5q-2.2 1-.5 2.2l10.9-.4q3.6-.1 2.4-2.8Z"/>
+                <path class="device-face" d="M299.6 49.5c-10.2.9-16.5 10.1-16 21.6.4 10.2 7.7 18.3 17.1 18
+                  10.5-.3 17.6-11.9 16.9-23.2-.7-10.2-7.8-17.2-18-16.4Z"/>
+                <g class="ink-fill" stroke="none">
+                  <ellipse cx="287.5" cy="68.6" rx="1.15" ry="1.55"/>
+                  <ellipse cx="294" cy="68" rx="1.2" ry="1.65"/>
+                </g>
+                <g class="reader-mouth">
+                  <path class="neutral-mouth" d="M287.8 78h9.2"/>
+                  <path class="smile" d="M287.8 78.4q5.2 2.7 9.2-3.4"/>
+                </g>
+              </g>
+            </svg>
+            <!-- /reuse -->
+            <p data-measure data-en="We’re developing the open-source Pulsraum browser suite so you can record, store and analyze ECG and breathing signals on your own devices and use them for biofeedback without a cloud service or vendor account. We’ll publish the source code on GitHub when development is complete.">Wir entwickeln die quelloffene Pulsraum-Suite für den Browser. Damit sollst du EKG- und Atemsignale auf deinen eigenen Geräten aufzeichnen, speichern, auswerten und für Biofeedback nutzen können, ganz ohne Cloud oder Anbieterkonto. Den Quellcode veröffentlichen wir nach Abschluss der Entwicklung auf GitHub.</p>
           </div>
           <ul class="topic-team" role="list" aria-label="Verantwortliche Teammitglieder" data-en-aria-label="Responsible team members">
             <li>
@@ -202,60 +199,57 @@
         <article id="sensorvergleich" aria-labelledby="sensorvergleich-title">
           <div class="topic-copy">
             <h2 id="sensorvergleich-title" class="box-title" data-measure data-en="Breathing sensor benchmark">Atemsensoren im Vergleich</h2>
-            <a class="model-link" href="#phase-03" aria-labelledby="phase-03-from-sensorvergleich">
-              <!-- reuse comparison-model benchmark -->
-              <svg class="milestone-figure validation-phone" viewBox="0 0 420 264" role="img" aria-labelledby="benchmark-validation-figure" aria-describedby="benchmark-validation-description">
-                <title id="benchmark-validation-figure" data-en="One breath on the body and on the phone">Ein Atemzug am Körper und auf dem Smartphone</title>
-                <desc id="benchmark-validation-description" data-en="With eyes gently closed, a person breathes through a Vernier spirometer, wears a Polar H10 below the chest and holds a phone against the upper abdomen. The breastbone moves forward and up, with a small rise at the shoulders. Blue particles enter through the mouthpiece and gradually fade as they travel down the throat into the chest. A blue arrow points away from the belly. As the chest settles, the arrow turns amber and points back toward the belly while air flows out through the spirometer. An enlarged view of the same phone shows simulated breathing movement, chest acceleration and airflow. New samples arrive on the right.">Mit geschlossenen Augen atmet eine Person durch ein Vernier-Spirometer. Der Polar H10 sitzt unterhalb der Brust. Die andere Hand hält das Smartphone an den Oberbauch. Beim Einatmen bewegt sich das Brustbein nach vorn und oben. Die Schultern heben sich leicht. Blaue Teilchen strömen durch das Mundstück und werden auf ihrem Weg durch den Rachen in den Brustkorb zunehmend durchsichtiger. Ein blauer Pfeil zeigt vom Bauch weg. Beim Ausatmen sinkt der Brustkorb, der Pfeil zeigt ockerfarben zum Bauch und die Luft strömt durch das Spirometer zurück. Rechts zeigt das vergrößerte Display desselben Smartphones simulierte Atembewegung, Brustbeschleunigung und Atemfluss. Neue Werte erscheinen am rechten Rand.</desc>
-                <defs>
-                  <clipPath id="benchmark-validation-avatar-frame"><rect width="186" height="248"/></clipPath>
-                  <clipPath id="benchmark-validation-screen-traces"><rect x="232" y="70" width="160" height="156"/></clipPath>
-                  <path id="benchmark-validation-wave-0" d="M232.0,101.0 235.0,100.9 237.9,100.5 240.9,99.8 243.9,98.9 246.8,97.8 249.8,96.5 252.7,95.0 255.7,93.4 258.7,91.7 261.6,89.9 264.6,88.1 267.6,86.3 270.5,84.6 273.5,83.0 276.4,81.5 279.4,80.2 282.4,79.1 285.3,78.2 288.3,77.5 291.3,77.1 294.2,77.0 297.2,77.1 300.1,77.4 303.1,77.9 306.1,78.5 309.0,79.3 312.0,80.2 315.0,81.2 317.9,82.3 320.9,83.5 323.9,84.8 326.8,86.1 329.8,87.4 332.7,88.7 335.7,90.0 338.7,91.2 341.6,92.4 344.6,93.5 347.6,94.6 350.5,95.6 353.5,96.5 356.4,97.3 359.4,98.1 362.4,98.7 365.3,99.3 368.3,99.7 371.3,100.1 374.2,100.4 377.2,100.6 380.1,100.8 383.1,100.9 386.1,101.0 389.0,101.0 392.0,101.0"/>
-                  <path id="benchmark-validation-wave-1" d="M232.0,142.7 235.0,137.0 237.9,137.4 240.9,138.1 243.9,139.0 246.8,140.1 249.8,141.4 252.7,142.9 255.7,144.6 258.7,146.3 261.6,148.1 264.6,149.9 267.6,151.7 270.5,153.4 273.5,155.1 276.4,156.6 279.4,157.9 282.4,159.0 285.3,159.9 288.3,160.6 291.3,161.0 294.2,159.5 297.2,157.6 300.1,157.1 303.1,156.5 306.1,155.8 309.0,155.0 312.0,154.2 315.0,153.3 317.9,152.4 320.9,151.5 323.9,150.6 326.8,149.7 329.8,148.9 332.7,148.2 335.7,147.5 338.7,146.8 341.6,146.3 344.6,145.9 347.6,145.5 350.5,145.2 353.5,145.0 356.4,144.9 359.4,144.9 362.4,144.9 365.3,145.0 368.3,145.2 371.3,145.4 374.2,145.7 377.2,146.1 380.1,146.5 383.1,146.9 386.1,147.4 389.0,148.0 392.0,142.7"/>
-                  <path id="benchmark-validation-wave-2" d="M232.0,209.2 235.0,210.8 237.9,212.5 240.9,214.2 243.9,215.8 246.8,217.2 249.8,218.4 252.7,219.4 255.7,220.2 258.7,220.7 261.6,221.0 264.6,221.0 267.6,220.7 270.5,220.2 273.5,219.4 276.4,218.4 279.4,217.2 282.4,215.8 285.3,214.2 288.3,212.5 291.3,210.8 294.2,209.1 297.2,207.7 300.1,206.5 303.1,205.3 306.1,204.3 309.0,203.3 312.0,202.5 315.0,201.8 317.9,201.2 320.9,200.8 323.9,200.5 326.8,200.3 329.8,200.3 332.7,200.3 335.7,200.5 338.7,200.8 341.6,201.2 344.6,201.6 347.6,202.1 350.5,202.6 353.5,203.2 356.4,203.8 359.4,204.4 362.4,205.0 365.3,205.6 368.3,206.2 371.3,206.7 374.2,207.2 377.2,207.7 380.1,208.1 383.1,208.4 386.1,208.7 389.0,208.9 392.0,209.2"/>
-                </defs>
-                <g class="validation-avatar" transform="translate(1 -2)">
-                  <g clip-path="url(#benchmark-validation-avatar-frame)">
-                    <image class="avatar-frames" href="assets/illustrations/breathing-validation.webp" width="1674" height="1488"/>
-                  </g>
+            <!-- reuse comparison-model benchmark -->
+            <svg class="milestone-figure validation-phone" viewBox="0 0 420 264" role="img" aria-labelledby="benchmark-validation-figure" aria-describedby="benchmark-validation-description">
+              <title id="benchmark-validation-figure" data-en="One breath on the body and on the phone">Ein Atemzug am Körper und auf dem Smartphone</title>
+              <desc id="benchmark-validation-description" data-en="With eyes gently closed, a person breathes through a Vernier spirometer, wears a Polar H10 below the chest and holds a phone against the upper abdomen. The breastbone moves forward and up, with a small rise at the shoulders. Blue particles enter through the mouthpiece and gradually fade as they travel down the throat into the chest. A blue arrow points away from the belly. As the chest settles, the arrow turns amber and points back toward the belly while air flows out through the spirometer. An enlarged view of the same phone shows simulated breathing movement, chest acceleration and airflow. New samples arrive on the right.">Mit geschlossenen Augen atmet eine Person durch ein Vernier-Spirometer. Der Polar H10 sitzt unterhalb der Brust. Die andere Hand hält das Smartphone an den Oberbauch. Beim Einatmen bewegt sich das Brustbein nach vorn und oben. Die Schultern heben sich leicht. Blaue Teilchen strömen durch das Mundstück und werden auf ihrem Weg durch den Rachen in den Brustkorb zunehmend durchsichtiger. Ein blauer Pfeil zeigt vom Bauch weg. Beim Ausatmen sinkt der Brustkorb, der Pfeil zeigt ockerfarben zum Bauch und die Luft strömt durch das Spirometer zurück. Rechts zeigt das vergrößerte Display desselben Smartphones simulierte Atembewegung, Brustbeschleunigung und Atemfluss. Neue Werte erscheinen am rechten Rand.</desc>
+              <defs>
+                <clipPath id="benchmark-validation-avatar-frame"><rect width="186" height="248"/></clipPath>
+                <clipPath id="benchmark-validation-screen-traces"><rect x="232" y="70" width="160" height="156"/></clipPath>
+                <path id="benchmark-validation-wave-0" d="M232.0,101.0 235.0,100.9 237.9,100.5 240.9,99.8 243.9,98.9 246.8,97.8 249.8,96.5 252.7,95.0 255.7,93.4 258.7,91.7 261.6,89.9 264.6,88.1 267.6,86.3 270.5,84.6 273.5,83.0 276.4,81.5 279.4,80.2 282.4,79.1 285.3,78.2 288.3,77.5 291.3,77.1 294.2,77.0 297.2,77.1 300.1,77.4 303.1,77.9 306.1,78.5 309.0,79.3 312.0,80.2 315.0,81.2 317.9,82.3 320.9,83.5 323.9,84.8 326.8,86.1 329.8,87.4 332.7,88.7 335.7,90.0 338.7,91.2 341.6,92.4 344.6,93.5 347.6,94.6 350.5,95.6 353.5,96.5 356.4,97.3 359.4,98.1 362.4,98.7 365.3,99.3 368.3,99.7 371.3,100.1 374.2,100.4 377.2,100.6 380.1,100.8 383.1,100.9 386.1,101.0 389.0,101.0 392.0,101.0"/>
+                <path id="benchmark-validation-wave-1" d="M232.0,142.7 235.0,137.0 237.9,137.4 240.9,138.1 243.9,139.0 246.8,140.1 249.8,141.4 252.7,142.9 255.7,144.6 258.7,146.3 261.6,148.1 264.6,149.9 267.6,151.7 270.5,153.4 273.5,155.1 276.4,156.6 279.4,157.9 282.4,159.0 285.3,159.9 288.3,160.6 291.3,161.0 294.2,159.5 297.2,157.6 300.1,157.1 303.1,156.5 306.1,155.8 309.0,155.0 312.0,154.2 315.0,153.3 317.9,152.4 320.9,151.5 323.9,150.6 326.8,149.7 329.8,148.9 332.7,148.2 335.7,147.5 338.7,146.8 341.6,146.3 344.6,145.9 347.6,145.5 350.5,145.2 353.5,145.0 356.4,144.9 359.4,144.9 362.4,144.9 365.3,145.0 368.3,145.2 371.3,145.4 374.2,145.7 377.2,146.1 380.1,146.5 383.1,146.9 386.1,147.4 389.0,148.0 392.0,142.7"/>
+                <path id="benchmark-validation-wave-2" d="M232.0,209.2 235.0,210.8 237.9,212.5 240.9,214.2 243.9,215.8 246.8,217.2 249.8,218.4 252.7,219.4 255.7,220.2 258.7,220.7 261.6,221.0 264.6,221.0 267.6,220.7 270.5,220.2 273.5,219.4 276.4,218.4 279.4,217.2 282.4,215.8 285.3,214.2 288.3,212.5 291.3,210.8 294.2,209.1 297.2,207.7 300.1,206.5 303.1,205.3 306.1,204.3 309.0,203.3 312.0,202.5 315.0,201.8 317.9,201.2 320.9,200.8 323.9,200.5 326.8,200.3 329.8,200.3 332.7,200.3 335.7,200.5 338.7,200.8 341.6,201.2 344.6,201.6 347.6,202.1 350.5,202.6 353.5,203.2 356.4,203.8 359.4,204.4 362.4,205.0 365.3,205.6 368.3,206.2 371.3,206.7 374.2,207.2 377.2,207.7 380.1,208.1 383.1,208.4 386.1,208.7 389.0,208.9 392.0,209.2"/>
+              </defs>
+              <g class="validation-avatar" transform="translate(1 -2)">
+                <g clip-path="url(#benchmark-validation-avatar-frame)">
+                  <image class="avatar-frames" href="assets/illustrations/breathing-validation.webp" width="1674" height="1488"/>
                 </g>
-                <g class="device">
-                  <rect class="device-shell" x="213" y="14" width="197" height="241" rx="20"/>
-                  <rect class="device-face" x="218" y="19" width="187" height="231" rx="16"/>
-                  <path class="detail" d="M292 241h39"/>
-                  <g transform="translate(0 -12)">
-                    <path class="guide" d="M232 89h160m-160 60h160m-160 60h160"/>
-                    <g class="signal-resp">
-                      <text class="plot-label" x="232" y="69">Smartphone</text>
-                      <g clip-path="url(#benchmark-validation-screen-traces)">
-                        <g class="trace validation-sweep">
-                          <use href="#benchmark-validation-wave-0"/><use href="#benchmark-validation-wave-0" x="160"/>
-                        </g>
+              </g>
+              <g class="device">
+                <rect class="device-shell" x="213" y="14" width="197" height="241" rx="20"/>
+                <rect class="device-face" x="218" y="19" width="187" height="231" rx="16"/>
+                <path class="detail" d="M292 241h39"/>
+                <g transform="translate(0 -12)">
+                  <path class="guide" d="M232 89h160m-160 60h160m-160 60h160"/>
+                  <g class="signal-resp">
+                    <text class="plot-label" x="232" y="69">Smartphone</text>
+                    <g clip-path="url(#benchmark-validation-screen-traces)">
+                      <g class="trace validation-sweep">
+                        <use href="#benchmark-validation-wave-0"/><use href="#benchmark-validation-wave-0" x="160"/>
                       </g>
                     </g>
-                    <g class="polar-stream">
-                      <text class="plot-label" x="232" y="129">Polar H10</text>
-                      <g clip-path="url(#benchmark-validation-screen-traces)">
-                        <g class="trace validation-sweep" stroke-dasharray="5 3">
-                          <use href="#benchmark-validation-wave-1"/><use href="#benchmark-validation-wave-1" x="160"/>
-                        </g>
-                      </g>
-                    </g>
-                    <g class="flow-stream">
-                      <text class="plot-label" x="232" y="189">Spirometer</text>
-                      <g clip-path="url(#benchmark-validation-screen-traces)">
-                        <g class="trace validation-sweep" stroke-dasharray="1 3.5">
-                          <use href="#benchmark-validation-wave-2"/><use href="#benchmark-validation-wave-2" x="160"/>
-                        </g>
-                      </g>
-                    </g>
-                    <path class="validation-now" d="M392 75v146"/>
                   </g>
+                  <g class="polar-stream">
+                    <text class="plot-label" x="232" y="129">Polar H10</text>
+                    <g clip-path="url(#benchmark-validation-screen-traces)">
+                      <g class="trace validation-sweep" stroke-dasharray="5 3">
+                        <use href="#benchmark-validation-wave-1"/><use href="#benchmark-validation-wave-1" x="160"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g class="flow-stream">
+                    <text class="plot-label" x="232" y="189">Spirometer</text>
+                    <g clip-path="url(#benchmark-validation-screen-traces)">
+                      <g class="trace validation-sweep" stroke-dasharray="1 3.5">
+                        <use href="#benchmark-validation-wave-2"/><use href="#benchmark-validation-wave-2" x="160"/>
+                      </g>
+                    </g>
+                  </g>
+                  <path class="validation-now" d="M392 75v146"/>
                 </g>
-              </svg>
-              <!-- /reuse -->
-              <span class="model-caption"><span data-measure id="phase-03-from-sensorvergleich" data-en="View Phase 03">Phase 03 ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-section"/></svg></span>
-            </a>
+              </g>
+            </svg>
+            <!-- /reuse -->
             <p data-measure data-en="We plan to compare acceleration from a phone on the upper abdomen and a Polar H10 on the chest with simultaneous measurements from a Vernier spirometer. The spirometer provides reference values for airflow and breath volume.">Wir wollen die Beschleunigungssignale eines Smartphones am Oberbauch und des Polar H10 am Brustkorb mit zeitgleichen Messungen eines Vernier-Spirometers vergleichen. Das Spirometer liefert die Referenzwerte für Atemfluss und Atemvolumen.</p>
             <!-- shared vernier-link -->
             <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://www.vernier.com/product/go-direct-spirometer/"><img class="link-mark" src="assets/illustrations/vernier-go-direct-spirometer.svg" alt="" width="24" height="24"><span data-measure data-en="Vernier Go Direct Spirometer">Go Direct Spirometer von Vernier</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
@@ -294,78 +288,75 @@
                 <p data-measure data-en="Tracking breathing with a smartphone">Atembewegung per Smartphone</p>
               </figcaption>
               <div class="signal-media">
-                <a class="model-link" href="#phase-02" aria-labelledby="phase-02-from-atemsignal">
-                  <!-- reuse breath-model breathing -->
-                  <svg class="milestone-figure" viewBox="0 0 320 160" role="img" aria-labelledby="breathing-breath-figure">
-                    <title id="breathing-breath-figure" data-en="As the person inhales, blue air particles flow into the mouth, the abdomen lifts the phone, and the dot draws a rising blue line. As the person exhales, ochre particles flow out, the abdomen settles, and the dot draws the falling ochre line.">Beim Einatmen strömen blaue Luftteilchen in den Mund, der Bauch hebt das Smartphone und der Punkt zeichnet die ansteigende blaue Kurve. Beim Ausatmen strömen ockerfarbene Teilchen aus dem Mund, der Bauch senkt sich und der Punkt zeichnet die abfallende ockerfarbene Kurve.</title>
-                    <g class="device breathing-rig" style="--plot-clip: url(#breathing-breath-reveal)">
-                      <defs>
-                        <clipPath class="breath-reveal" id="breathing-breath-reveal"><rect x="0" y="-50" height="56"/></clipPath>
-                        <linearGradient id="breathing-breath-air-fade">
-                          <stop offset="0" stop-color="white"/>
-                          <stop offset=".62" stop-color="white"/>
-                          <stop offset="1" stop-color="white" stop-opacity="0"/>
-                        </linearGradient>
-                        <mask id="breathing-breath-air-mask" maskUnits="userSpaceOnUse" x="80" y="16" width="57" height="38">
-                          <rect x="80" y="16" width="57" height="38" fill="url(#breathing-breath-air-fade)" stroke="none"/>
-                        </mask>
-                      </defs>
-                      <!-- Round dashes follow three air paths that converge behind the lips. -->
-                      <g class="mouth-air" mask="url(#breathing-breath-air-mask)">
-                        <path d="M78 34C96 34 107 28 131 20" stroke-width="3.4" stroke-dasharray=".1 17"/>
-                        <path d="M75 34C98 34 113 35 137 32" stroke-width="4" stroke-dasharray=".1 21"/>
-                        <path d="M80 34C97 34 111 42 131 47" stroke-width="2.8" stroke-dasharray=".1 15"/>
+                <!-- reuse breath-model breathing -->
+                <svg class="milestone-figure" viewBox="0 0 320 160" role="img" aria-labelledby="breathing-breath-figure">
+                  <title id="breathing-breath-figure" data-en="As the person inhales, blue air particles flow into the mouth, the abdomen lifts the phone, and the dot draws a rising blue line. As the person exhales, ochre particles flow out, the abdomen settles, and the dot draws the falling ochre line.">Beim Einatmen strömen blaue Luftteilchen in den Mund, der Bauch hebt das Smartphone und der Punkt zeichnet die ansteigende blaue Kurve. Beim Ausatmen strömen ockerfarbene Teilchen aus dem Mund, der Bauch senkt sich und der Punkt zeichnet die abfallende ockerfarbene Kurve.</title>
+                  <g class="device breathing-rig" style="--plot-clip: url(#breathing-breath-reveal)">
+                    <defs>
+                      <clipPath class="breath-reveal" id="breathing-breath-reveal"><rect x="0" y="-50" height="56"/></clipPath>
+                      <linearGradient id="breathing-breath-air-fade">
+                        <stop offset="0" stop-color="white"/>
+                        <stop offset=".62" stop-color="white"/>
+                        <stop offset="1" stop-color="white" stop-opacity="0"/>
+                      </linearGradient>
+                      <mask id="breathing-breath-air-mask" maskUnits="userSpaceOnUse" x="80" y="16" width="57" height="38">
+                        <rect x="80" y="16" width="57" height="38" fill="url(#breathing-breath-air-fade)" stroke="none"/>
+                      </mask>
+                    </defs>
+                    <!-- Round dashes follow three air paths that converge behind the lips. -->
+                    <g class="mouth-air" mask="url(#breathing-breath-air-mask)">
+                      <path d="M78 34C96 34 107 28 131 20" stroke-width="3.4" stroke-dasharray=".1 17"/>
+                      <path d="M75 34C98 34 113 35 137 32" stroke-width="4" stroke-dasharray=".1 21"/>
+                      <path d="M80 34C97 34 111 42 131 47" stroke-width="2.8" stroke-dasharray=".1 15"/>
+                    </g>
+                    <g stroke="var(--muted)">
+                      <path d="M70 105q3.1 10.9 3.6 22.5l5.5 18.8"/>
+                      <path class="device-face" d="M78.5 145.4q2.5-.8 3.5.8 1 1.5 5.5 2.1 3.1.5 3.2 2.7-6.3 1.2-12.4.2-1-2.6.2-5.8Z"/>
+                    </g>
+                    <g stroke-width="2.1">
+                      <path d="M57.8 106.1q1.8 12.7.4 23.8l-3.4 19.2"/>
+                      <path class="device-face" d="M54.5 148.3q2.2-.8 3.4.9 1.3 1.6 5.6 2.1 3.6.4 3.8 2.8-6.4 1.2-13.6.3-.8-2.6.8-6.1Z"/>
+                    </g>
+                    <path d="M66.2 41.1q.4 5.7-3.4 10.8"/>
+                    <!-- The front abdominal wall joins the fixed rib cage and hip at x=78. -->
+                    <path class="device-shell" d="M78 106q-.3 3.2-3.6 4-11.6 2.9-23.3.1-2.8-.8-2.4-3.9
+                      c1.7-11.2 3-19.8 2.3-27.2-.9-12.8.1-23.5 7.3-28.3 7.7-4.3 16 5.3 19.7 16.3"/>
+                    <path class="abdomen-motion device-shell" d="M78 67C78 73 83 77 83 83C83 92 79 100 78 106"/>
+                    <path class="breath-belt device-face" d="M51 79Q66 83 82 78L83 84Q67 88 51 85Z"/>
+                    <g class="phone-assembly">
+                      <g transform="rotate(-5 83 81)">
+                        <rect class="device-shell" x="79" y="68" width="14" height="28" rx="2.5"/>
+                        <rect class="device-face" x="81.5" y="71" width="9" height="19" rx="1"/>
+                        <path class="detail" d="M85 93h2"/>
                       </g>
-                      <g stroke="var(--muted)">
-                        <path d="M70 105q3.1 10.9 3.6 22.5l5.5 18.8"/>
-                        <path class="device-face" d="M78.5 145.4q2.5-.8 3.5.8 1 1.5 5.5 2.1 3.1.5 3.2 2.7-6.3 1.2-12.4.2-1-2.6.2-5.8Z"/>
+                      <path class="phone-waves" d="M99 77q4 4 1 9m4-13q7 7 2 17m3-21q10 10 4 25"/>
+                    </g>
+                    <path stroke-width="2.1" d="M55.4 62.3q-1 10.3-5.8 18.5l-4.8 21.1"/>
+                    <path class="device-face" d="M44.9 100.9q-2.1.4-2.6 2.9l-.7 4.5q-.1 2.4 2.1 1.5l3.2-4.3q1.3-3.6-2-4.6Z"/>
+                    <path class="device-face" d="M68.8 6.3c10.1 1 16.1 9.6 15.5 20.4-.4 9.6-7 17.3-16.2 17.1
+                      C58.2 43.5 51.6 33 52.1 22.3 52.7 12.6 59.2 5.3 68.8 6.3Z"/>
+                    <g class="ink-fill" stroke="none">
+                      <ellipse cx="73.5" cy="24.3" rx="1.2" ry="1.65"/>
+                      <ellipse cx="79.6" cy="24.8" rx="1.15" ry="1.55"/>
+                    </g>
+                    <ellipse class="breath-mouth device-face" cx="78.5" cy="34" rx="2.2" ry="1.45" stroke-width="1.1"/>
+                    <g transform="translate(134 98)">
+                      <path class="guide" d="M0 0H167"/>
+                      <!-- One NeuroKit2 breath from signals.svg, sampled every 160 ms.
+                           The plotted points also drive the body, phone and cursor. -->
+                      <g class="breath-plot" data-sample-ms="160">
+                        <polyline class="trace" data-phase="inhale" points="0,0 6.4,-1.03 12.8,-3.71 19.2,-7.81 25.6,-12.92 32,-18.44 38.4,-24.25 44.8,-30.06 51.2,-35.56 57.6,-40 64,-42.89 70.4,-44"/>
+                        <polyline class="trace" data-phase="exhale" points="70.4,-44 76.8,-43.25 83.2,-40.70 89.6,-36.58 96,-31.39 102.4,-26.71 108.8,-23.72 115.2,-22.68 121.6,-22.37 128,-21.03 134.4,-17.68 140.8,-12.67 147.2,-7.42 153.6,-3.30 160,-.75 166.4,0"/>
                       </g>
-                      <g stroke-width="2.1">
-                        <path d="M57.8 106.1q1.8 12.7.4 23.8l-3.4 19.2"/>
-                        <path class="device-face" d="M54.5 148.3q2.2-.8 3.4.9 1.3 1.6 5.6 2.1 3.6.4 3.8 2.8-6.4 1.2-13.6.3-.8-2.6.8-6.1Z"/>
-                      </g>
-                      <path d="M66.2 41.1q.4 5.7-3.4 10.8"/>
-                      <!-- The front abdominal wall joins the fixed rib cage and hip at x=78. -->
-                      <path class="device-shell" d="M78 106q-.3 3.2-3.6 4-11.6 2.9-23.3.1-2.8-.8-2.4-3.9
-                        c1.7-11.2 3-19.8 2.3-27.2-.9-12.8.1-23.5 7.3-28.3 7.7-4.3 16 5.3 19.7 16.3"/>
-                      <path class="abdomen-motion device-shell" d="M78 67C78 73 83 77 83 83C83 92 79 100 78 106"/>
-                      <path class="breath-belt device-face" d="M51 79Q66 83 82 78L83 84Q67 88 51 85Z"/>
-                      <g class="phone-assembly">
-                        <g transform="rotate(-5 83 81)">
-                          <rect class="device-shell" x="79" y="68" width="14" height="28" rx="2.5"/>
-                          <rect class="device-face" x="81.5" y="71" width="9" height="19" rx="1"/>
-                          <path class="detail" d="M85 93h2"/>
-                        </g>
-                        <path class="phone-waves" d="M99 77q4 4 1 9m4-13q7 7 2 17m3-21q10 10 4 25"/>
-                      </g>
-                      <path stroke-width="2.1" d="M55.4 62.3q-1 10.3-5.8 18.5l-4.8 21.1"/>
-                      <path class="device-face" d="M44.9 100.9q-2.1.4-2.6 2.9l-.7 4.5q-.1 2.4 2.1 1.5l3.2-4.3q1.3-3.6-2-4.6Z"/>
-                      <path class="device-face" d="M68.8 6.3c10.1 1 16.1 9.6 15.5 20.4-.4 9.6-7 17.3-16.2 17.1
-                        C58.2 43.5 51.6 33 52.1 22.3 52.7 12.6 59.2 5.3 68.8 6.3Z"/>
-                      <g class="ink-fill" stroke="none">
-                        <ellipse cx="73.5" cy="24.3" rx="1.2" ry="1.65"/>
-                        <ellipse cx="79.6" cy="24.8" rx="1.15" ry="1.55"/>
-                      </g>
-                      <ellipse class="breath-mouth device-face" cx="78.5" cy="34" rx="2.2" ry="1.45" stroke-width="1.1"/>
-                      <g transform="translate(134 98)">
-                        <path class="guide" d="M0 0H167"/>
-                        <!-- One NeuroKit2 breath from signals.svg, sampled every 160 ms.
-                             The plotted points also drive the body, phone and cursor. -->
-                        <g class="breath-plot" data-sample-ms="160">
-                          <polyline class="trace" data-phase="inhale" points="0,0 6.4,-1.03 12.8,-3.71 19.2,-7.81 25.6,-12.92 32,-18.44 38.4,-24.25 44.8,-30.06 51.2,-35.56 57.6,-40 64,-42.89 70.4,-44"/>
-                          <polyline class="trace" data-phase="exhale" points="70.4,-44 76.8,-43.25 83.2,-40.70 89.6,-36.58 96,-31.39 102.4,-26.71 108.8,-23.72 115.2,-22.68 121.6,-22.37 128,-21.03 134.4,-17.68 140.8,-12.67 147.2,-7.42 153.6,-3.30 160,-.75 166.4,0"/>
-                        </g>
-                        <circle class="breath-cursor" r="3.6"/>
-                        <g class="breath-key" text-anchor="middle">
-                          <text data-phase="inhale" x="35" y="21" data-en="Inhale">Einatmen</text>
-                          <text data-phase="exhale" x="119" y="21" data-en="Exhale">Ausatmen</text>
-                        </g>
+                      <circle class="breath-cursor" r="3.6"/>
+                      <g class="breath-key" text-anchor="middle">
+                        <text data-phase="inhale" x="35" y="21" data-en="Inhale">Einatmen</text>
+                        <text data-phase="exhale" x="119" y="21" data-en="Exhale">Ausatmen</text>
                       </g>
                     </g>
-                  </svg>
-                  <!-- /reuse -->
-                  <span class="model-caption"><span data-measure id="phase-02-from-atemsignal" data-en="View Phase 02">Phase 02 ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-section"/></svg></span>
-                </a>
+                  </g>
+                </svg>
+                <!-- /reuse -->
                 <div class="signal-readout">
                   <div class="signal-drawing" aria-hidden="true">
                     <svg class="signal-trace" viewBox="0 0 1760 104" preserveAspectRatio="none">
@@ -400,46 +391,43 @@
                 <p data-measure data-en="Heart signal from the Polar H10">Herzsignal vom Polar H10</p>
               </figcaption>
               <div class="signal-media">
-                <a class="model-link" href="#phase-01" aria-labelledby="phase-01-from-herzsignal">
-                  <!-- reuse h10-model ecg -->
-                  <svg class="milestone-figure h10-transfer" viewBox="0 0 320 144" role="img" aria-labelledby="ecg-h10-figure">
-                    <title id="ecg-h10-figure" data-en="The Polar H10 sends an ECG and heart rate to the browser over Bluetooth. The browser draws the ECG and shows an example heart rate of 72 beats per minute.">Der Polar H10 sendet EKG und Herzfrequenz per Bluetooth an den Browser. Dieser zeichnet das EKG und zeigt als Beispiel 72 Herzschläge pro Minute.</title>
-                    <defs>
-                      <clipPath id="ecg-h10-belt-frame"><rect width="344" height="140"/></clipPath>
-                      <g id="ecg-h10-belt" clip-path="url(#ecg-h10-belt-frame)">
-                        <image class="h10-belt-frames" href="assets/illustrations/polar-h10-breathing.webp" width="344" height="6860"/>
-                      </g>
-                      <clipPath id="ecg-h10-pod-contour">
-                        <path d="M109 123C110 91 133 59 168 60c32 0 119 9 143 12 35 5 60 31 64 68 4 40-19 72-55 76-19 3-144-11-164-15-32-7-50-42-47-78Z"/>
-                      </clipPath>
-                      <mask id="ecg-h10-pod-whites" maskUnits="userSpaceOnUse" x="0" y="0" width="344" height="140">
-                        <use href="#ecg-h10-belt"/>
-                      </mask>
-                    </defs>
-                    <g class="device">
-                      <g transform="translate(0 45) scale(.355)">
-                        <use href="#ecg-h10-belt"/>
-                        <g mask="url(#ecg-h10-pod-whites)">
-                          <g transform="translate(32 11) scale(.5)">
-                            <g class="h10-light" clip-path="url(#ecg-h10-pod-contour)">
-                              <rect class="pod-breath signal-resp" x="107" y="58" width="272" height="162"/>
-                              <rect class="pod-beat signal-ecg" x="143" y="104" width="188" height="83"/>
-                            </g>
+                <!-- reuse h10-model ecg -->
+                <svg class="milestone-figure h10-transfer" viewBox="0 0 320 144" role="img" aria-labelledby="ecg-h10-figure">
+                  <title id="ecg-h10-figure" data-en="The Polar H10 sends an ECG and heart rate to the browser over Bluetooth. The browser draws the ECG and shows an example heart rate of 72 beats per minute.">Der Polar H10 sendet EKG und Herzfrequenz per Bluetooth an den Browser. Dieser zeichnet das EKG und zeigt als Beispiel 72 Herzschläge pro Minute.</title>
+                  <defs>
+                    <clipPath id="ecg-h10-belt-frame"><rect width="344" height="140"/></clipPath>
+                    <g id="ecg-h10-belt" clip-path="url(#ecg-h10-belt-frame)">
+                      <image class="h10-belt-frames" href="assets/illustrations/polar-h10-breathing.webp" width="344" height="6860"/>
+                    </g>
+                    <clipPath id="ecg-h10-pod-contour">
+                      <path d="M109 123C110 91 133 59 168 60c32 0 119 9 143 12 35 5 60 31 64 68 4 40-19 72-55 76-19 3-144-11-164-15-32-7-50-42-47-78Z"/>
+                    </clipPath>
+                    <mask id="ecg-h10-pod-whites" maskUnits="userSpaceOnUse" x="0" y="0" width="344" height="140">
+                      <use href="#ecg-h10-belt"/>
+                    </mask>
+                  </defs>
+                  <g class="device">
+                    <g transform="translate(0 45) scale(.355)">
+                      <use href="#ecg-h10-belt"/>
+                      <g mask="url(#ecg-h10-pod-whites)">
+                        <g transform="translate(32 11) scale(.5)">
+                          <g class="h10-light" clip-path="url(#ecg-h10-pod-contour)">
+                            <rect class="pod-breath signal-resp" x="107" y="58" width="272" height="162"/>
+                            <rect class="pod-beat signal-ecg" x="143" y="104" width="188" height="83"/>
                           </g>
                         </g>
                       </g>
-                      <path class="detail" stroke-dasharray="2 5" d="M121 72h17m21 0h19"/>
-                      <path id="ecg-bluetooth-symbol" d="m142 65 13 13-8 6V59l8 7-13 13"/>
-                      <rect class="device-face" x="182" y="32" width="121" height="80" rx="5"/>
-                      <path class="detail" d="M183 47h119m-111-7h2m5 0h2m5 0h2"/>
-                      <path class="guide" d="M190 81h105"/>
-                      <text x="294" y="61" text-anchor="end" class="plot-label">72/min</text>
-                      <path class="trace signal-ecg trace-draw" pathLength="100" d="M191 81h12q4-6 9 0h4l4 5 5-23 5 32 5-14h6q7-10 15 0h6l4 4 4-18 4 25 4-11h15"/>
                     </g>
-                  </svg>
-                  <!-- /reuse -->
-                  <span class="model-caption"><span data-measure id="phase-01-from-herzsignal" data-en="View Phase 01">Phase 01 ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-section"/></svg></span>
-                </a>
+                    <path class="detail" stroke-dasharray="2 5" d="M121 72h17m21 0h19"/>
+                    <path id="ecg-bluetooth-symbol" d="m142 65 13 13-8 6V59l8 7-13 13"/>
+                    <rect class="device-face" x="182" y="32" width="121" height="80" rx="5"/>
+                    <path class="detail" d="M183 47h119m-111-7h2m5 0h2m5 0h2"/>
+                    <path class="guide" d="M190 81h105"/>
+                    <text x="294" y="61" text-anchor="end" class="plot-label">72/min</text>
+                    <path class="trace signal-ecg trace-draw" pathLength="100" d="M191 81h12q4-6 9 0h4l4 5 5-23 5 32 5-14h6q7-10 15 0h6l4 4 4-18 4 25 4-11h15"/>
+                  </g>
+                </svg>
+                <!-- /reuse -->
                 <div class="signal-readout">
                   <div class="signal-drawing" aria-hidden="true">
                     <svg class="signal-trace" viewBox="0 0 1760 104" preserveAspectRatio="none">
@@ -899,9 +887,6 @@
                     <dd>
                       <p data-measure data-en="The app combines the signals from phases 01 and 02. EC Gaming shows how a game can respond to each heartbeat.">Die App führt die Signale aus Phase 01 und 02 zusammen. EC Gaming zeigt, wie ein Spiel auf Herzschläge reagieren kann.</p>
                       <div class="related-links">
-                        <!-- reuse pulsraum-link phase-4 -->
-                        <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Pulsraum"><svg class="link-icon" aria-hidden="true"><use href="#link-pulse"/></svg><span data-measure data-en="View project on GitHub">Projekt auf GitHub ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
-                        <!-- /reuse -->
                         <!-- reuse games-link phase-4 -->
                         <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/ECGaming"><img class="link-mark" src="assets/illustrations/ec-gaming-logo.svg" alt="" width="24" height="24"><span data-measure data-en="EC Gaming on GitHub">EC Gaming auf GitHub</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a>
                         <!-- /reuse -->
@@ -913,7 +898,7 @@
               <a class="model-link" href="#anwendungen" aria-labelledby="anwendungen-from-phase-04">
                 <!-- shared analysis-model -->
                 <svg class="milestone-figure local-analysis" viewBox="0 0 360 204" role="img" aria-labelledby="analysis-figure">
-                  <title id="analysis-figure" data-en="A phone sends one recording directly to a home PC. The screen shows example rates of 72 heartbeats and 14 breaths per minute and marks a gap in the recording.">Ein Smartphone sendet eine Aufnahme direkt an den Heim-PC. Der Bildschirm zeigt als Beispiel 72 Herzschläge und 14 Atemzüge pro Minute und markiert eine Lücke in der Aufnahme.</title>
+                  <title id="analysis-figure" data-en="A phone sends one recording directly to a home PC. The screen shows example rates of 72 heartbeats and 14 breaths per minute and marks a gap in the recording. The person smiles after seeing the results.">Ein Smartphone sendet eine Aufnahme direkt an den Heim-PC. Der Bildschirm zeigt als Beispiel 72 Herzschläge und 14 Atemzüge pro Minute und markiert eine Lücke in der Aufnahme. Die Person lächelt, nachdem sie die Werte gesehen hat.</title>
                   <g class="device">
                     <defs>
                       <path id="sync-ecg" pathLength="100" d="M0 0h5q2-4 5 0h3l2 3 3-15 3 21 3-9h3q3-6 6 0h5"/>
@@ -982,7 +967,10 @@
                       <ellipse cx="287.5" cy="68.6" rx="1.15" ry="1.55"/>
                       <ellipse cx="294" cy="68" rx="1.2" ry="1.65"/>
                     </g>
-                    <path d="M287.8 78.4q5.2 2.7 9.2-3.4"/>
+                    <g class="reader-mouth">
+                      <path class="neutral-mouth" d="M287.8 78h9.2"/>
+                      <path class="smile" d="M287.8 78.4q5.2 2.7 9.2-3.4"/>
+                    </g>
                   </g>
                 </svg>
                 <!-- /shared -->
