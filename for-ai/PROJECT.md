@@ -36,7 +36,9 @@ Current website update:
   touch operation, reflow, and persistence across reloads.
 - [x] Combine the overview and foundations into Grundlagen. The heart, lung
   and gamepad topics show the Polar Stream browser prototype and repository,
-  Phone Breather and the SleepAp publication, and EC Gaming respectively.
+  Lyn Phan’s smartphone breathing repository and the SleepAp publication, and
+  EC Gaming respectively. The breathing topic describes the planned comparison
+  with simultaneous spirometer measurements of airflow and breath volume.
   Projektverlauf and Team follow as separate sections.
 - [x] The first two of five milestones are complete according to the project
   owner. The remaining milestones describe planned validation, local analysis,
@@ -112,10 +114,11 @@ and use the established miniature GitHub widget where available.
   gauge and the plane's altitude. It links to EC Games and shows a still
   flight when motion is reduced or JavaScript is unavailable.
   The heart and lungs animate inside their nodes. Each reveals its own trace.
-  The heart and lung topics link to the working Polar Stream and Phone Breather
-  prototypes before the repository and the SleepAp citation. The Polar Stream
-  links use the original app logo. SleepAp uses the same citation box as the
-  Team publications.
+  The heart topic links to the Polar Stream prototype and repository, using the
+  original app logo. The lung topic links to Lyn Phan’s smartphone
+  accelerometer project before the SleepAp citation, which uses the same
+  citation box as the Team publications. Respyra 2.0 links to the method
+  through Polar Mini’s waveform documentation.
   The gamepad topic links to the EC Gaming repository beside the Polar Plane
   link. The hub shows both stacked traces. The old `#bausteine` bookmark
   leads to the merged introduction. The close control or Escape

@@ -636,17 +636,17 @@ const foundationLinks = {
   atemsignal: 'https://doi.org/10.1109/JBHI.2014.2307913',
   'kreatives-biofeedback': 'https://github.com/GeorgeFejer91/ECGaming',
 };
-const prototypeLinks = {
+const primaryFoundationLinks = {
   herzsignal: 'https://georgefejer91.github.io/Polar-Stream/',
-  atemsignal: 'https://ec-games.space/games/phone-breather/',
+  atemsignal: 'https://github.com/lynphan/Mobile-Phone-Breathing-Detection',
 };
 
 async function checkFoundationLinks(details, topic) {
   const visible = await details.locator('a:visible').evaluateAll(links => links.map(link => link.href));
-  const topicLinks = [...Object.values(prototypeLinks), ...Object.values(foundationLinks)];
+  const topicLinks = [...Object.values(primaryFoundationLinks), ...Object.values(foundationLinks)];
   assert.deepEqual(visible.filter(href => topicLinks.includes(href)),
-    [prototypeLinks[topic], foundationLinks[topic]].filter(Boolean),
-    'Show the working demo before the code or study in its matching topic');
+    [primaryFoundationLinks[topic], foundationLinks[topic]].filter(Boolean),
+    'Show the links in order in their matching topic');
 }
 
 async function checkTopicFit(details) {
