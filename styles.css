@@ -20,6 +20,9 @@
   --page-gutter: clamp(1rem, 3vw, 2.5rem);
   --section-space: clamp(1rem, min(3vw, 5svh), 2rem);
   --box-gap: clamp(.625rem, 1.25vw, 1rem);
+  --morph-ms: 620;
+  --morph-duration: calc(var(--morph-ms) * 1ms);
+  --morph-easing: linear;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -386,13 +389,8 @@ a:is(:hover, :focus-visible) .link-icon,
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero .map-wheel { transition: transform .62s ease-in-out; }
-  .hero :is(.idea-node, .map-hub) { transition: rotate .62s ease-in-out; }
-  .hero.is-reading .overview-details article:not([hidden]) { animation: reveal-topic .32s ease-out both; }
-}
-@keyframes reveal-topic {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  .hero .map-wheel { transition: transform var(--morph-duration) var(--morph-easing); }
+  .hero :is(.idea-node, .map-hub) { transition: rotate var(--morph-duration) var(--morph-easing); }
 }
 .signal-drawing {
   display: block;
@@ -464,20 +462,29 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 [data-text-measurement="ready"] .person { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
-  :is(.team-row > .person, .polar-stream-link):hover { border-color: var(--focus); }
+  :is(.team-row > .person, .polar-stream-link):hover {
+    --hover-halo: 0 0 0 2px rgb(255 255 255 / .9),
+      0 0 16px 4px rgb(255 255 255 / .72),
+      0 3px 20px 4px rgb(25 30 27 / .22);
+    position: relative;
+    z-index: 1;
+    border-color: #fff;
+    box-shadow: var(--hover-halo);
+  }
+  .team-row > .person:hover summary {
+    border-color: currentColor;
+    background: var(--tint);
+  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.team-row > .person, .polar-stream-link):hover { animation: card-border-glow 2.4s ease-in-out infinite; }
+  :is(.team-row > .person, .polar-stream-link):hover { animation: card-border-glow 1.8s ease-in-out infinite; }
 }
 @keyframes card-border-glow {
-  0%, 100% {
-    border-color: color-mix(in srgb, var(--focus) 35%, var(--box-rule));
-    box-shadow: 0 0 0 0 transparent;
-  }
+  0%, 100% { box-shadow: var(--hover-halo); }
   50% {
-    border-color: var(--focus);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 32%, transparent),
-      0 0 14px color-mix(in srgb, var(--focus) 35%, transparent);
+    box-shadow: 0 0 0 4px #fff,
+      0 0 32px 12px rgb(255 255 255 / .98),
+      0 5px 33px 14px rgb(25 30 27 / .28);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -496,23 +503,25 @@ a:is(:hover, :focus-visible) .link-icon,
     view-transition-name: profile-navigation;
     view-transition-class: profile-content;
   }
-  :root:active-view-transition-type(team-profile)::view-transition-group(*) {
-    animation-duration: .62s;
-    animation-timing-function: ease-in-out;
+  :root:active-view-transition-type(team-profile)::view-transition-group(*),
+  :root:active-view-transition-type(team-profile)::view-transition-old(*),
+  :root:active-view-transition-type(team-profile)::view-transition-new(*) {
+    animation-duration: var(--morph-duration);
+    animation-timing-function: var(--morph-easing);
   }
   :root:active-view-transition-type(team-profile)::view-transition-group(profile-navigation) { z-index: 1; }
-  ::view-transition-old(.profile-box), ::view-transition-new(.profile-box) {
-    height: 100%;
-    object-fit: fill;
+  /* Keep one continuous surface and one image per matched item. */
+  ::view-transition-old(.profile-box), ::view-transition-old(.profile-content) {
+    visibility: hidden;
+    animation: none;
   }
-  /* One image per shared element keeps moving text and icons sharp. */
-  ::view-transition-old(.profile-content) { visibility: hidden; animation: none; }
-  ::view-transition-new(.profile-content) {
+  ::view-transition-new(.profile-box), ::view-transition-new(.profile-content) {
     height: 100%;
     object-fit: contain;
     mix-blend-mode: normal;
     animation: none;
   }
+  ::view-transition-new(.profile-box) { object-fit: fill; }
 }
 .person-heading {
   display: grid;
@@ -838,7 +847,7 @@ a:is(:hover, :focus-visible) .link-icon,
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .menu-switch-track::before { transition: transform .18s ease; }
+  .menu-switch-track::before { transition: transform var(--morph-duration) var(--morph-easing); }
 }
 @media (forced-colors: active) {
   .menu-switch-track {

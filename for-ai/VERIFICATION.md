@@ -73,10 +73,10 @@ shorter card in a stretched row. Check compact team pairs and the single-column
 fallback. Open the profiles by touch and keyboard in both languages. Verify that
 the card, portrait and type grow, that Pretext measures the expanded text, and
 that links, affiliations and additional profile details are accessible without
-clipping. Review the hover glow at two points in its cycle and verify it
-stops when the pointer leaves. Inspect a midpoint of each changed animated UI
-transition to confirm that matching elements are moving or resizing between
-their measured endpoints. Check that one team card opens at a time and that
+clipping. Verify that the wide white glow pulses in both themes and stops when
+the pointer leaves. Check a quarter and a midpoint of changed Morph transitions
+against their measured endpoints and verify the shared duration and linear
+progress. Check that one team card opens at a time and that
 the disclosures work with reduced motion and without JavaScript. Check both
 axes of each timeline cell, and measure the affiliation artwork against the
 card edges in single-row

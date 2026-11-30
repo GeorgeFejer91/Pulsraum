@@ -598,6 +598,16 @@ async function checkOverviewAutoplay(browser) {
     await checkWheelLabels(hero.locator('.idea-map'));
     const title = hero.locator('h1');
     const details = hero.locator('.overview-details');
+    const sharedTiming = await page.evaluate(() => {
+      const styles = [
+        getComputedStyle(document.querySelector('.map-wheel')),
+        getComputedStyle(document.querySelector('.idea-node')),
+        ...[...document.querySelectorAll('.menu-switch-track')].map(track => getComputedStyle(track, '::before')),
+      ];
+      return styles.map(style => [style.transitionDuration, style.transitionTimingFunction]);
+    });
+    assert.ok(sharedTiming.length >= 4 && sharedTiming.every(([duration, easing]) =>
+      duration === '0.62s' && easing === 'linear'), 'The wheel, icons, and both switch knobs need the same linear timing');
     const selection = () => hero.locator('button[aria-expanded="true"]').getAttribute('aria-controls', { timeout: 1000 });
     const intro = await title.boundingBox();
     const position = await overviewPosition(page);
@@ -609,6 +619,9 @@ async function checkOverviewAutoplay(browser) {
     assert.equal(await selection(), 'anwendungen');
     assert.equal(await page.evaluate(() => document.activeElement.tagName), 'BODY', 'Autoplay must preserve focus');
     assert.equal(await page.evaluate(() => window.scrollY), introScroll, 'Autoplay must preserve scroll position');
+    const revealTiming = await details.locator('article:visible').evaluate(article => article.getAnimations()[0]?.effect.getTiming());
+    assert.equal(revealTiming?.duration, 620);
+    assert.equal(revealTiming.easing, 'linear');
     const turnWithTopic = await hero.locator('.map-wheel').evaluate(wheel => getComputedStyle(wheel).getPropertyValue('--turn'));
     assert.notEqual(turnWithTopic, '0deg', 'Autoplay must turn the wheel');
     await title.evaluate(async heading => {
@@ -616,7 +629,20 @@ async function checkOverviewAutoplay(browser) {
       if (!morph) throw Error('The same title must animate into the reading position');
       morph.pause();
       await morph.ready;
-      morph.currentTime = morph.effect.getTiming().duration / 2;
+      morph.currentTime = morph.effect.getTiming().duration / 4;
+    });
+    const quarter = await title.boundingBox();
+    await title.evaluate(async heading => {
+      const [morph] = heading.getAnimations();
+      const article = document.querySelector('.overview-details article:not([hidden])');
+      const [reveal] = article.getAnimations();
+      reveal.pause();
+      await reveal.ready;
+      morph.currentTime = reveal.currentTime = morph.effect.getTiming().duration / 2;
+      if (heading.getBoundingClientRect().bottom > article.getBoundingClientRect().top &&
+          Number(getComputedStyle(article).opacity) > .01) {
+        throw Error('The incoming topic must give the moving title room to clear it');
+      }
     });
     assert.deepEqual(await overviewPosition(page), position, 'The wheel and next section must stay in place during the title morph');
     const mid = await title.boundingBox();
@@ -625,7 +651,11 @@ async function checkOverviewAutoplay(browser) {
     const compact = await title.boundingBox();
     assert.ok(intro.width > mid.width && mid.width > compact.width &&
       intro.y > mid.y && mid.y > compact.y, 'The title must move and shrink through an intermediate frame');
-    await details.evaluate(panel => Promise.all(panel.getAnimations().map(animation => animation.finished)));
+    for (const key of ['width', 'y']) {
+      const expected = intro[key] + (compact[key] - intro[key]) / 4;
+      assert.ok(Math.abs(quarter[key] - expected) < 1, 'Overview title must make one quarter of its movement in one quarter of the morph');
+    }
+    await details.evaluate(panel => panel.getAnimations({ subtree: true }).forEach(animation => animation.finish()));
     await hero.screenshot({ path: `${screenshots}/overview-autoplay.png` });
 
     const panelHeight = await details.evaluate(panel => panel.offsetHeight);
@@ -736,25 +766,36 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
     await card.scrollIntoViewIfNeeded();
     if (!phone) {
       const polar = page.getByRole('link', { name: 'Polar Stream auf GitHub' });
-      for (const [box, label] of [[polar, 'polar-stream'], [card, 'team']]) {
+      for (const [box, label, theme] of [[polar, 'polar-stream', 'light'], [card, 'team', 'light'], [card, 'team-dark', 'dark']]) {
+        await page.emulateMedia({ colorScheme: theme });
+        await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: 'attached' });
         await box.hover();
-        const shadows = await box.evaluate(async element => {
+        const glow = await box.evaluate(async element => {
           const pulse = element.getAnimations().find(animation => animation.animationName === 'card-border-glow');
           if (!pulse || pulse.effect.getTiming().iterations !== Infinity) {
             throw Error('The hovered card border must glow in a repeating cycle');
           }
           pulse.pause();
           await pulse.ready;
-          return [0, .5].map(phase => {
+          const frames = [0, .5].map(phase => {
             pulse.currentTime = pulse.effect.getTiming().duration * phase;
             return getComputedStyle(element).boxShadow;
           });
+          const style = getComputedStyle(element);
+          return { frames, border: style.borderTopColor, cursor: style.cursor };
         });
-        assert.notEqual(...shadows, 'Border glow must brighten within each cycle');
-        await box.screenshot({ path: `${screenshots}/${name}-${label}-glow.png` });
+        assert.notEqual(...glow.frames, 'Border glow must brighten within each cycle');
+        assert.equal(glow.border, 'rgb(255, 255, 255)');
+        assert.equal(glow.cursor, 'pointer');
+        assert.match(glow.frames[1], /rgba?\(255, 255, 255/);
+        assert.ok(Math.max(...[...glow.frames[1].matchAll(/(\d+)px/g)].map(match => Number(match[1]))) >= 30,
+          'The bright white halo should extend well beyond the border');
+        await page.screenshot({ path: `${screenshots}/${name}-${label}-glow.png` });
         await page.mouse.move(0, 0);
         assert.equal(await box.evaluate(element => element.getAnimations().length), 0, 'The pulse stops on pointer exit');
       }
+      await page.emulateMedia({ colorScheme: 'light' });
+      await page.locator('html[data-theme="light"]').waitFor({ state: 'attached' });
     }
 
     const before = await card.boundingBox();
@@ -776,14 +817,24 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
       for (const animation of animations) animation.pause();
       await Promise.all(animations.map(animation => animation.ready));
       const duration = morph.effect.getTiming().duration;
-      for (const animation of animations) animation.currentTime = duration / 2;
+      if (duration !== 620 || animations.some(animation => animation.effect.getTiming().duration !== duration)) {
+        throw Error('All parts of the profile morph need the shared duration');
+      }
       const pseudo = morph.effect.pseudoElement.replace('match-element',
         morph.animationName.slice('-ua-view-transition-group-anim-'.length));
-      const painted = getComputedStyle(document.documentElement, pseudo);
-      return { width: parseFloat(painted.width), height: parseFloat(painted.height) };
+      return [.25, .75, .5].map(progress => {
+        for (const animation of animations) animation.currentTime = duration * progress;
+        const painted = getComputedStyle(document.documentElement, pseudo);
+        return { progress, width: parseFloat(painted.width), height: parseFloat(painted.height) };
+      });
     }, { before, after });
-    assert.ok(before.height < frames.height && frames.height < after.height, 'The border must grow through an intermediate height');
-    if (!phone) assert.ok(before.width < frames.width && frames.width < after.width, 'The border must also widen through an intermediate width');
+    assert.ok(after.height > before.height && (phone || after.width > before.width));
+    for (const frame of frames) {
+      for (const key of ['width', 'height']) {
+        const expected = before[key] + (after[key] - before[key]) * frame.progress;
+        assert.ok(Math.abs(frame[key] - expected) < 1, `The card's ${key} must change at a constant rate`);
+      }
+    }
     await page.screenshot({ path: `${screenshots}/${name}-team-morph.png` });
     await page.evaluate(() => document.getAnimations().filter(animation =>
       animation.effect.pseudoElement?.startsWith('::view-transition-')).forEach(animation => animation.finish()));

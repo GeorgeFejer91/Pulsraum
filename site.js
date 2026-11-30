@@ -139,6 +139,11 @@ languageToggle.closest('label').hidden = false;
 measure();
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motionStyle = getComputedStyle(root);
+const morphTiming = {
+  duration: Number(motionStyle.getPropertyValue('--morph-ms')),
+  easing: motionStyle.getPropertyValue('--morph-easing').trim(),
+};
 const team = document.querySelector('#team');
 const canMorphProfiles = typeof document.startViewTransition === 'function' &&
   CSS.supports('selector(:active-view-transition-type(team-profile))') &&
@@ -223,13 +228,19 @@ function showTopic(button, { focus = false, scroll = focus } = {}) {
   const previous = selected;
   const start = previous !== button && !reducedMotion.matches &&
     title.getBoundingClientRect();
-  if (start) titleMorph?.cancel();
+  if (start) {
+    titleMorph?.cancel();
+    detailReveal?.cancel();
+  }
   selected = button;
   const id = button?.getAttribute('aria-controls');
   select.value = id ?? '';
   const target = id && document.getElementById(id);
   const row = target?.closest('.signal-figure');
   const activeArticle = row ? signalPanel : target;
+  const incoming = activeArticle === signalPanel && !details.hidden && !signalPanel.hidden
+    ? signalRows.find(signal => signal.hidden && (!row || signal === row))
+    : activeArticle;
   hero.classList.toggle('is-reading', !!button);
   details.hidden = !button;
   closeTopic.hidden = !button;
@@ -248,14 +259,16 @@ function showTopic(button, { focus = false, scroll = focus } = {}) {
       titleMorph = title.animate([
         { transform: `translate(${x}px, ${y}px) scale(${scale})`, transformOrigin: 'center top' },
         { transform: 'none', transformOrigin: 'center top' },
-      ], { duration: 620, easing: 'ease-in-out' });
-      if (button) {
-        detailReveal?.cancel();
-        // Let the title clear the detail panel before its contents appear.
-        detailReveal = details.animate([
-          { opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 },
-        ], { duration: 620 });
-      }
+      ], morphTiming);
+    }
+    if (incoming) {
+      // Give the moving title room to clear the topic before the fade begins.
+      const overlap = start.bottom - incoming.getBoundingClientRect().top;
+      const travel = Math.max(1, start.bottom - end.bottom);
+      const clearAt = Math.max(0, Math.min(.9, overlap / travel));
+      detailReveal = incoming.animate([
+        { opacity: 0 }, { opacity: 0, offset: clearAt }, { opacity: 1 },
+      ], morphTiming);
     }
   }
   if (button) {
