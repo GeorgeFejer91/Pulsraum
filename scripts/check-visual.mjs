@@ -66,31 +66,55 @@ async function checkBluetoothBelt(drawing) {
   assert.ok(Math.abs(end.width - rest.width) <= 1, 'The strap must return to its resting width');
 }
 
-async function checkHealthFeedback(drawing) {
+async function checkLocalRecording(drawing) {
   const frames = await drawing.evaluate(async svg => {
     const animations = svg.getAnimations({ subtree: true });
     animations.forEach(animation => animation.pause());
     await Promise.all(animations.map(animation => animation.ready));
     const style = selector => getComputedStyle(svg.querySelector(selector));
-    const chartRight = svg.querySelector('.health-indicator').getBoundingClientRect().right;
-    return [.46, .63, .71, .85, 1.01].map(fraction => {
+    return [.04, .23, .46, .65, 1.01].map(fraction => {
       for (const animation of animations) animation.currentTime = fraction * animation.effect.getTiming().duration;
       return {
-        values: Number(style('.metric-values').opacity),
-        draw: parseFloat(style('.health-trend').strokeDashoffset),
-        smile: svg.querySelector('.reaction-smile').getBoundingClientRect().height,
-        pluses: [...svg.querySelectorAll('.power-up use')].map(plus => Number(getComputedStyle(plus).opacity)),
-        clearOfChart: svg.querySelector('.power-up').getBoundingClientRect().left > chartRight,
+        packet: new DOMMatrix(style('.sync-packet').transform).e,
+        trace: parseFloat(style('.sync-received').strokeDashoffset),
+        rates: Number(style('.metric-values').opacity),
+        gap: Number(style('.recording-gap').opacity),
       };
     });
   });
-  const [readings, rising, reacting, reward, restart] = frames;
-  assert.ok(readings.values === 1 && readings.draw === 100);
-  assert.ok(rising.draw < readings.draw && rising.draw > reacting.draw && reward.draw === 0);
-  assert.ok(Math.abs(rising.smile - readings.smile) < .1 && reacting.smile > rising.smile && reward.smile > reacting.smile);
-  assert.ok(rising.pluses.every(opacity => opacity === 0) && reward.pluses.length === 3 && reward.pluses.every(opacity => opacity === 1));
-  assert.ok(reacting.clearOfChart && reward.clearOfChart, 'The plus signs must rise by the face, clear of the chart');
-  assert.ok(restart.values === 0 && restart.draw === 100 && restart.pluses.every(opacity => opacity === 0));
+  const [start, received, rates, gap, restart] = frames;
+  assert.ok(start.packet < received.packet && start.trace === 100 && start.rates === 0);
+  assert.ok(rates.trace === 0 && rates.rates === 1 && rates.gap === 0);
+  assert.ok(gap.rates === 1 && gap.gap === 1 && restart.gap === 0);
+}
+
+async function checkOvernightRecording(drawing) {
+  const frames = await drawing.evaluate(async svg => {
+    const animations = svg.getAnimations({ subtree: true });
+    animations.forEach(animation => animation.pause());
+    await Promise.all(animations.map(animation => animation.ready));
+    const period = animations[0].effect.getTiming().duration;
+    return [0, .5, 1].map(fraction => {
+      for (const animation of animations) animation.currentTime = period * fraction;
+      const scale = selector => new DOMMatrix(getComputedStyle(svg.querySelector(selector)).transform);
+      return { sweep: scale('.night-sweep').a, chest: scale('.sleep-breath').d };
+    });
+  });
+  const [start, peak, next] = frames;
+  assert.ok(start.sweep === 0 && Math.abs(peak.sweep - .5) < .01 && next.sweep === 0);
+  assert.ok(peak.chest > start.chest && Math.abs(next.chest - start.chest) < .01,
+    'The bedside traces advance over the same breath as the phone on the abdomen');
+}
+
+async function checkPhaseFacts(stage, index, english = false) {
+  const expected = english
+    ? ['Goal', index < 2 ? 'Deliverable' : 'Planned deliverable', 'Builds on']
+    : ['Ziel', index < 2 ? 'Ergebnis' : 'Geplantes Ergebnis', 'Vorarbeiten'];
+  const facts = stage.locator('.milestone-facts > div');
+  assert.deepEqual(await facts.locator('dt').allTextContents(), expected);
+  const descriptions = await facts.locator('dd p').allTextContents();
+  assert.equal(descriptions.length, 3);
+  assert.ok(descriptions.every(text => text.trim().length > 0));
 }
 
 async function checkValidationBreath(drawing) {
@@ -1403,11 +1427,14 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await image.decode();
       return image.naturalWidth > 0;
     }), 'Phase 01 must show the Polar Stream logo');
+    assert.equal(await stages.nth(1).getByRole('link', { name: 'Lyn Phans Prototyp' }).getAttribute('href'),
+      'https://github.com/lynphan/Mobile-Phone-Breathing-Detection');
     for (const index of [1, 4]) {
-      assert.equal(await stages.nth(index).getByRole('link', { name: 'SleepAp-Studie lesen' }).getAttribute('href'),
+      assert.equal(await stages.nth(index).getByRole('link', { name: 'SleepAp-Studie', exact: true }).getAttribute('href'),
         'https://doi.org/10.1109/JBHI.2014.2307913');
     }
     for (const [index, stage] of (await stages.all()).entries()) {
+      await checkPhaseFacts(stage, index);
       const completed = index < 2;
       const status = stage.getByRole('checkbox', { name: completed ? 'Abgeschlossen' : 'Geplant', exact: true });
       assert.equal(await status.isChecked(), completed);
@@ -1444,7 +1471,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     }
     if (mode === 'large-text') {
       await page.evaluate(() => {
-        const elements = [...document.querySelectorAll('a, button, p, h1, h2, h3, figcaption, .milestone-status, .milestone-phase, .menu-switch, .topic-person-name')];
+        const elements = [...document.querySelectorAll('a, button, p, h1, h2, h3, dt, figcaption, .milestone-status, .milestone-phase, .menu-switch, .topic-person-name')];
         const sizes = elements.map(element => Number.parseFloat(getComputedStyle(element).fontSize));
         elements.forEach((element, index) => { element.style.fontSize = `${sizes[index] * 2}px`; });
       });
@@ -1596,15 +1623,16 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         if (await drawing.evaluate(svg => svg.matches('.h10-transfer'))) await checkBluetoothBelt(drawing);
         if (await drawing.locator('.breathing-rig').count()) await checkBreathingPhases(drawing);
         if (await drawing.evaluate(svg => svg.matches('.validation-phone'))) await checkValidationBreath(drawing);
-        if (await drawing.evaluate(svg => svg.matches('.local-analysis'))) await checkHealthFeedback(drawing);
+        if (await drawing.evaluate(svg => svg.matches('.local-analysis'))) await checkLocalRecording(drawing);
+        if (await drawing.evaluate(svg => svg.matches('.sleep-recording'))) await checkOvernightRecording(drawing);
       }
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
     await checkLayout(page);
-    assert.ok(await stages.nth(3).locator('.health-indicator').evaluate(group =>
+    assert.ok(await stages.nth(3).locator('.recording-gap').evaluate(group =>
       group.querySelector('text').getBoundingClientRect().right + 1 < group.querySelector('path').getBoundingClientRect().left),
-    'The health label must leave space for the trend, including with increased letter spacing');
+    'The gap label must leave space for the interrupted trace, including with increased letter spacing');
     await checkTeamExpansion(page, phone, mode, { width, height });
     const validation = stages.nth(2).locator('.validation-phone');
     const streams = await validation.locator('.trace').evaluateAll(paths => paths.map(path => {
@@ -1675,6 +1703,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       const timeline = englishMenu.getByRole('link', { name: 'Project timeline' });
       assert.equal(await timeline.getAttribute('href'), '#projektverlauf');
       const englishStages = page.getByRole('region', { name: 'Project timeline' }).getByRole('listitem');
+      for (const [index, stage] of (await englishStages.all()).entries()) await checkPhaseFacts(stage, index, true);
       assert.equal(await englishStages.getByRole('checkbox', { name: 'Completed', checked: true }).count(), 2);
       assert.equal(await englishStages.getByRole('checkbox', { name: 'Planned', checked: false }).count(), 3);
       assert.equal(await page.getByRole('link', { name: 'Vernier Go Direct Spirometer' }).count(), 1);

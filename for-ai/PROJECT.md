@@ -157,7 +157,10 @@ and use the established miniature GitHub widget where available.
   and planned milestones are empty.
   Visitors can read these statuses in either language. Keep the
   distinction between completed prototypes and planned measurement validation.
-  Each card illustrates its step with one inline SVG. Entering the viewport
+  Each card names the goal, the completed or planned deliverable, and the existing
+  work it builds on, in German and English. Keep relevant sources with the
+  prior work. One animated scene shows the outcome on the right, or below the
+  text when the columns stack. Each scene uses one inline SVG. Entering the viewport
   starts a continuous loop when the visitor allows motion.
   Reduced motion and JavaScript-free views show the complete still diagram.
   In the Bluetooth ECG card the Polar H10 strap widens and its pod moves
@@ -199,10 +202,10 @@ and use the established miniature GitHub widget where available.
   the ECG and breathing rate from the respiratory trace. The cartoon has
   an oval head and two dot eyes facing the monitor. One foot reaches forward
   and the other tucks back, so both legs are visible. After the traces
-  and rates appear, a simulated health trend rises. The person's neutral
-  mouth curves into a smile and three small red plus signs float up around
-  their head. The still diagram shows the readings, rising trend, smile and
-  plus signs together.
+  arrive, the monitor shows the rates and marks a gap in the recording.
+  The final phase depicts the proposed overnight setup for a comparison
+  protocol and phone holder. Access to a clinical reference monitor and
+  overnight validation are future steps.
 - **Team** shows four compact profile cards with matching circular portraits,
   project roles and summaries, icon link buttons and affiliations. Use localized
   institute wordmarks and keep them legible in both themes. Show affiliations

@@ -311,16 +311,35 @@
             </label>
             <div class="milestone-layout">
               <div>
-                <h3 class="box-title" data-measure data-en="Connect the Polar H10 via Bluetooth">Polar H10 per Bluetooth anbinden</h3>
-                <p data-measure data-en="The Polar H10 chest strap connects to the browser via Bluetooth, making ECG and heart rate data available to web apps.">Die Bluetooth-Anbindung verbindet den EKG-Brustgurt Polar H10 mit dem Browser und stellt EKG- und Herzfrequenzdaten für Web-Apps bereit.</p>
-                <a class="inline-link polar-stream-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Polar-Stream">
-                  <img class="link-mark" src="assets/illustrations/polar-stream-logo.png" alt="" width="24" height="24">
-                  <span data-measure data-en="Polar Stream on GitHub">Polar Stream auf GitHub</span>
-                  <svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg>
-                </a>
+                <h3 class="box-title" data-measure data-en="ECG from the chest strap">EKG vom Brustgurt</h3>
+                <dl class="milestone-facts">
+                  <div>
+                    <dt data-measure data-en="Goal">Ziel</dt>
+                    <dd>
+                      <p data-measure data-en="Make the Polar H10’s ECG and heart rate available to web apps.">EKG und Herzfrequenz des Polar H10 für Web-Apps zugänglich machen.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Deliverable">Ergebnis</dt>
+                    <dd>
+                      <p data-measure data-en="A browser prototype receives both signals live over Bluetooth.">Ein Browserprototyp empfängt beide Signale live per Bluetooth.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Builds on">Vorarbeiten</dt>
+                    <dd>
+                      <p data-measure><span data-en="Polar Stream provides raw H10 data and builds on the approach used in">Polar Stream überträgt die Rohdaten des H10 und baut auf dem Ansatz von</span> <a class="text-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/luisqtr/exciteometer"><span data-en="Excite-O-Meter">Excite-O-Meter</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a><span data-en="."> auf.</span></p>
+                      <a class="inline-link polar-stream-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/Polar-Stream">
+                        <img class="link-mark" src="assets/illustrations/polar-stream-logo.png" alt="" width="24" height="24">
+                        <span data-measure data-en="Polar Stream on GitHub">Polar Stream auf GitHub</span>
+                        <svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg>
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
               </div>
               <svg class="milestone-figure h10-transfer" viewBox="0 0 320 144" role="img" aria-labelledby="h10-figure">
-                <title id="h10-figure" data-en="The Polar H10 sends an ECG to the browser via Bluetooth. The strap expands and the pod moves forward on inhalation. Both return on exhalation. The lettering flashes red at each ECG peak.">Der Polar H10 sendet das EKG per Bluetooth an den Browser. Beim Einatmen weitet sich der Gurt und der Sensor bewegt sich nach vorn. Beim Ausatmen gehen beide zurück. Der Schriftzug pulsiert bei den EKG-Spitzen rot.</title>
+                <title id="h10-figure" data-en="The Polar H10 sends an ECG and heart rate to the browser over Bluetooth. The browser draws the ECG and shows an example heart rate of 72 beats per minute.">Der Polar H10 sendet EKG und Herzfrequenz per Bluetooth an den Browser. Dieser zeichnet das EKG und zeigt als Beispiel 72 Herzschläge pro Minute.</title>
                 <defs>
                   <clipPath id="h10-belt-frame"><rect width="344" height="140"/></clipPath>
                   <g id="h10-belt" clip-path="url(#h10-belt-frame)">
@@ -350,6 +369,7 @@
                   <rect class="device-face" x="182" y="32" width="121" height="80" rx="5"/>
                   <path class="detail" d="M183 47h119m-111-7h2m5 0h2m5 0h2"/>
                   <path class="guide" d="M190 81h105"/>
+                  <text x="294" y="61" text-anchor="end" class="plot-label">72/min</text>
                   <path class="trace signal-ecg trace-draw" pathLength="100" d="M191 81h12q4-6 9 0h4l4 5 5-23 5 32 5-14h6q7-10 15 0h6l4 4 4-18 4 25 4-11h15"/>
                 </g>
               </svg>
@@ -365,9 +385,27 @@
             </label>
             <div class="milestone-layout">
               <div>
-                <h3 class="box-title" data-measure data-en="Track breathing movements with a smartphone">Atembewegungen mit dem Smartphone erfassen</h3>
-                <p data-measure data-en="The browser app reads the smartphone’s accelerometer to detect breathing movements.">Die Browseranwendung liest den Beschleunigungssensor des Smartphones aus, um Atembewegungen zu erfassen.</p>
-                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span data-measure data-en="Read the SleepAp study">SleepAp-Studie lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+                <h3 class="box-title" data-measure data-en="Breathing trace from a phone">Atemkurve vom Smartphone</h3>
+                <dl class="milestone-facts">
+                  <div>
+                    <dt data-measure data-en="Goal">Ziel</dt>
+                    <dd>
+                      <p data-measure data-en="Measure breathing movements with a phone resting on the upper abdomen.">Atembewegungen mit einem Smartphone am Oberbauch erfassen.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Deliverable">Ergebnis</dt>
+                    <dd>
+                      <p data-measure data-en="A browser prototype displays the accelerometer readings as a breathing trace.">Ein Browserprototyp zeigt die Daten des Beschleunigungssensors als Atemkurve.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Builds on">Vorarbeiten</dt>
+                    <dd>
+                      <p data-measure><a class="text-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/lynphan/Mobile-Phone-Breathing-Detection"><span data-en="Lyn Phan’s prototype">Lyn Phans Prototyp</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a> <span data-en="shows how phone movement can reveal individual breaths. The">zeigt, wie sich Atemzüge aus der Bewegung des Smartphones erkennen lassen. Die</span> <a class="text-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><span data-en="SleepAp study">SleepAp-Studie</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a> <span data-en="describes smartphone screening for sleep apnoea.">beschreibt ein Smartphone-Verfahren zum Schlafapnoe-Screening.</span></p>
+                    </dd>
+                  </div>
+                </dl>
               </div>
               <svg class="milestone-figure" viewBox="0 0 320 160" role="img" aria-labelledby="breath-figure">
                 <title id="breath-figure" data-en="As the person inhales, blue air particles flow into the mouth, the abdomen lifts the phone, and the dot draws a rising blue line. As the person exhales, ochre particles flow out, the abdomen settles, and the dot draws the falling ochre line.">Beim Einatmen strömen blaue Luftteilchen in den Mund, der Bauch hebt das Smartphone und der Punkt zeichnet die ansteigende blaue Kurve. Beim Ausatmen strömen ockerfarbene Teilchen aus dem Mund, der Bauch senkt sich und der Punkt zeichnet die abfallende ockerfarbene Kurve.</title>
@@ -448,8 +486,27 @@
             </label>
             <div class="milestone-layout">
               <div>
-                <h3 class="box-title" data-measure data-en="Validate smartphone breathing measurements">Smartphone-Atemmessung validieren</h3>
-                <p data-measure><span data-en="During each breath, we plan to compare the movement of the phone on the upper abdomen with chest acceleration measured by the Polar H10. Our">Wir wollen bei jedem Atemzug die Bewegung des Smartphones am Oberbauch mit der Beschleunigung vergleichen, die der Polar H10 am Brustkorb erfasst. Unser</span> <a class="text-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://www.vernier.com/product/go-direct-spirometer/"><span data-en="Vernier Go Direct Spirometer">Go Direct Spirometer von Vernier</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a> <span data-en="will measure airflow and volume at the same time for reference.">soll gleichzeitig Atemfluss und Atemvolumen als Referenz messen.</span></p>
+                <h3 class="box-title" data-measure data-en="Comparison with a spirometer">Vergleich mit dem Spirometer</h3>
+                <dl class="milestone-facts">
+                  <div>
+                    <dt data-measure data-en="Goal">Ziel</dt>
+                    <dd>
+                      <p data-measure data-en="Test how accurately the phone and the Polar H10 each detect breaths and measure breathing rate.">Prüfen, wie genau Smartphone und Polar H10 einzelne Atemzüge und die Atemfrequenz erfassen.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Planned deliverable">Geplantes Ergebnis</dt>
+                    <dd>
+                      <p data-measure data-en="Recordings on a shared timeline and a report on each sensor’s accuracy during movement and gaps in the data.">Messkurven auf einer gemeinsamen Zeitachse und ein Bericht zur Genauigkeit jedes Sensors bei Bewegung und Messlücken.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Builds on">Vorarbeiten</dt>
+                    <dd>
+                      <p data-measure><span data-en="The two sensor prototypes provide the starting point. The">Grundlage sind die beiden Sensorprototypen. Das</span> <a class="text-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://www.vernier.com/product/go-direct-spirometer/"><span data-en="Vernier Go Direct Spirometer">Go Direct Spirometer von Vernier</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a> <span data-en="provides reference measurements of airflow and volume.">misst Atemfluss und Atemvolumen als Referenz.</span></p>
+                    </dd>
+                  </div>
+                </dl>
               </div>
               <svg class="milestone-figure validation-phone" viewBox="0 0 420 264" role="img" aria-labelledby="validation-figure" aria-describedby="validation-description">
                 <title id="validation-figure" data-en="One breath on the body and on the phone">Ein Atemzug am Körper und auf dem Smartphone</title>
@@ -512,16 +569,34 @@
             </label>
             <div class="milestone-layout">
               <div>
-                <h3 class="box-title" data-measure data-en="Analyze health data on your device">Lokale Gesundheitsauswertung entwickeln</h3>
-                <p data-measure data-en="You could analyze your recordings on your phone or send them directly to your home computer without using the cloud. The app would calculate heart rate from the ECG and breathing rate from the breathing trace so you could see how both change over time. We plan to offer the open-source software as a browser app, an installable progressive web app (PWA), and apps for Android and iPhone.">Du sollst deine Messdaten auf dem Smartphone auswerten oder ohne Cloud direkt an deinen Heim-PC senden können. Die Anwendung soll aus dem EKG deinen Puls und aus der Atemkurve deine Atemfrequenz berechnen. So könntest du verfolgen, wie sich beide Werte im Laufe der Zeit verändern. Wir planen die Open-Source-Anwendung als Browserversion, als installierbare Progressive Web App (PWA) und als App für Android und iPhone.</p>
+                <h3 class="box-title" data-measure data-en="On-device analysis">Lokale Auswertung</h3>
+                <dl class="milestone-facts">
+                  <div>
+                    <dt data-measure data-en="Goal">Ziel</dt>
+                    <dd>
+                      <p data-measure data-en="Track heart rate and breathing rate during an exercise on your phone or home computer.">Puls und Atemfrequenz während einer Übung auf dem Smartphone oder Heim-PC verfolgen.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Planned deliverable">Geplantes Ergebnis</dt>
+                    <dd>
+                      <p data-measure data-en="An installable web app with trend charts, marked recording gaps and data export. The game interface comes with source code, a guide and sample data.">Eine installierbare Web-App mit Verlaufskurven, markierten Messlücken und Datenexport. Zur offenen Spielschnittstelle gehören Quellcode, Anleitung und Beispieldaten.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Builds on">Vorarbeiten</dt>
+                    <dd>
+                      <p data-measure><span data-en="The app combines the signals from phases 01 and 02.">Die App führt die Signale aus Phase 01 und 02 zusammen.</span> <a class="text-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://github.com/GeorgeFejer91/ECGaming"><span data-en="EC Gaming">EC Gaming</span><svg class="link-icon" aria-hidden="true"><use href="#link-github"/></svg></a> <span data-en="shows how a game can respond to each heartbeat.">zeigt, wie ein Spiel auf Herzschläge reagieren kann.</span></p>
+                    </dd>
+                  </div>
+                </dl>
               </div>
               <svg class="milestone-figure local-analysis" viewBox="0 0 360 204" role="img" aria-labelledby="analysis-figure">
-                <title id="analysis-figure" data-en="A phone sends ECG and breathing signals directly to a home PC without using the cloud. The monitor shows two example values, 72 heartbeats and 14 breaths per minute. A simulated health indicator rises from these readings. The person at the PC smiles and little red plus signs float up around their head.">Ein Smartphone sendet EKG und Atemkurve ohne Cloud direkt an den Heim-PC. Der Monitor zeigt zwei Beispielwerte, 72 Herzschläge und 14 Atemzüge pro Minute. Aus diesen Werten entsteht eine simulierte Gesundheitsanzeige. Als die Kurve steigt, lächelt die Person am PC und kleine rote Pluszeichen steigen um ihren Kopf auf.</title>
+                <title id="analysis-figure" data-en="A phone sends one recording directly to a home PC. The screen shows example rates of 72 heartbeats and 14 breaths per minute and marks a gap in the recording.">Ein Smartphone sendet eine Aufnahme direkt an den Heim-PC. Der Bildschirm zeigt als Beispiel 72 Herzschläge und 14 Atemzüge pro Minute und markiert eine Lücke in der Aufnahme.</title>
                 <g class="device">
                   <defs>
                     <path id="sync-ecg" pathLength="100" d="M0 0h5q2-4 5 0h3l2 3 3-15 3 21 3-9h3q3-6 6 0h5"/>
                     <path id="sync-breath" pathLength="100" d="M0 0c4 0 5-7 10-7s6 14 11 14S27-7 32-7s5 7 8 7"/>
-                    <path id="health-plus" d="M-1.5-4.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z"/>
                   </defs>
                   <path class="detail" d="M57 88h47m-5-5 5 5-5 5"/>
                   <g class="sync-packet">
@@ -553,9 +628,10 @@
                     <text x="175" y="63">72/min</text>
                     <text x="175" y="98">14/min</text>
                   </g>
-                  <g class="health-indicator">
-                    <text x="121" y="121" class="metric-label" data-en="Health">Gesundheit</text>
-                    <path class="health-trend" pathLength="100" d="M215 122h4l5-3 4 2 7-7 4 2 6-6h3l5-5"/>
+                  <g class="recording-gap">
+                    <text x="121" y="121" class="metric-label" data-en="Gap">Messlücke</text>
+                    <path class="trace signal-resp" d="M214 118q5-8 10 0t8 2m10-4q5-5 10 2"/>
+                    <path class="detail" stroke-dasharray="2 3" d="M233 109v15m8-15v15"/>
                   </g>
                   <path class="detail" d="M164 143h42"/>
                   <path class="device-face" d="M211 141h47l4 6h-55z"/>
@@ -585,12 +661,7 @@
                     <ellipse cx="287.5" cy="68.6" rx="1.15" ry="1.55"/>
                     <ellipse cx="294" cy="68" rx="1.2" ry="1.65"/>
                   </g>
-                  <path class="reaction-smile" d="M287.8 78.4q5.2 2.7 9.2-3.4"/>
-                  <g class="power-up">
-                    <g transform="translate(282 37)"><use href="#health-plus"/></g>
-                    <g transform="translate(306 23)"><use href="#health-plus"/></g>
-                    <g transform="translate(332 39)"><use href="#health-plus"/></g>
-                  </g>
+                  <path d="M287.8 78.4q5.2 2.7 9.2-3.4"/>
                 </g>
               </svg>
             </div>
@@ -605,12 +676,33 @@
             </label>
             <div class="milestone-layout">
               <div>
-                <h3 class="box-title" data-measure data-en="Test sleep monitoring at home">Schlafmessung zu Hause erproben</h3>
-                <p data-measure data-en="We want to develop a comfortable smartphone holder that is easy to put on and keeps the phone in place overnight. To assess whether our breathing and heart rate measurements could help diagnose sleep disorders, we plan to compare at-home recordings with simultaneous measurements from a medical cardiorespiratory reference device.">Wir wollen eine komfortable, leicht anzulegende Smartphone-Halterung entwickeln, die das Gerät über Nacht in einer stabilen Position hält. Für die Auswertung von Schlafdaten zu Hause wollen wir die Messprotokolle für Atmung und Herzfrequenz mit parallelen Messungen eines medizinischen kardiorespiratorischen Referenzgeräts vergleichen und ihre Eignung für die Schlafdiagnostik untersuchen.</p>
-                <a class="inline-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><svg class="link-icon" aria-hidden="true"><use href="#link-paper"/></svg><span data-measure data-en="Read the SleepAp study">SleepAp-Studie lesen</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a>
+                <h3 class="box-title" data-measure data-en="Sleep recordings at home">Schlafmessung zu Hause</h3>
+                <dl class="milestone-facts">
+                  <div>
+                    <dt data-measure data-en="Goal">Ziel</dt>
+                    <dd>
+                      <p data-measure data-en="Plan how to compare overnight breathing and heart rate recordings with a clinical sleep monitor.">Einen Vergleich von Atmung und Herzfrequenz über Nacht mit einem schlafmedizinischen Referenzgerät vorbereiten.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Planned deliverable">Geplantes Ergebnis</dt>
+                    <dd>
+                      <p data-measure data-en="A design for a comfortable phone holder and a protocol for simultaneous recordings at home.">Ein Entwurf für eine bequem sitzende Smartphone-Halterung und ein Protokoll für die zeitgleiche Aufzeichnung zu Hause.</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-measure data-en="Builds on">Vorarbeiten</dt>
+                    <dd>
+                      <p data-measure><span data-en="The breathing prototype from phase 02 provides the phone measurement. The">Der Atemprototyp aus Phase 02 liefert die Smartphone-Messung. Die</span> <a class="text-link" target="_blank" rel="noopener" aria-describedby="new-window" href="https://doi.org/10.1109/JBHI.2014.2307913"><span data-en="SleepAp study">SleepAp-Studie</span><svg class="link-icon" aria-hidden="true"><use href="#link-external"/></svg></a> <span data-en="describes earlier work on smartphone sleep monitoring.">beschreibt einen früheren Ansatz für Schlafmessungen per Smartphone.</span></p>
+                    </dd>
+                  </div>
+                </dl>
               </div>
-              <svg class="milestone-figure" viewBox="0 0 320 144" role="img" aria-labelledby="sleep-figure">
-                <title id="sleep-figure" data-en="A holder keeps a smartphone against a sleeping person’s abdomen. Beside them, a reference device records breathing and heart signals.">Eine Halterung hält das Smartphone am Bauch einer schlafenden Person. Daneben zeichnet ein Referenzgerät Atem- und Herzsignal auf.</title>
+              <svg class="milestone-figure sleep-recording" viewBox="0 0 320 144" role="img" aria-labelledby="sleep-figure">
+                <title id="sleep-figure" data-en="Proposed overnight recording setup. A holder keeps the phone against the sleeper’s moving abdomen while a bedside reference monitor records breathing and heart signals over the same interval.">Geplanter Messaufbau für die Nacht. Eine Halterung hält das Smartphone am Bauch der schlafenden Person. Gleichzeitig zeichnet das Referenzgerät am Bett Atem- und Herzsignale auf.</title>
+                <defs>
+                  <clipPath id="night-window"><rect class="night-sweep" x="237" y="50" width="59" height="41"/></clipPath>
+                </defs>
                 <g class="device">
                   <path class="device-shell" d="M41 22a13 13 0 1 0 14 17A15 15 0 0 1 41 22Z"/>
                   <path class="device-shell" d="M20 96h191v12H20Z"/>
@@ -625,9 +717,11 @@
                   </g>
                   <rect class="device-face" x="232" y="44" width="68" height="52" rx="4"/>
                   <path class="detail" d="M261 96v10m10-10v10m-20 1h31"/>
-                  <path class="trace signal-resp trace-draw" pathLength="100" d="M238 60c5 0 6-6 11-6s7 12 12 12 7-12 12-12 7 12 12 12q4 0 8-6"/>
-                  <path class="trace signal-ecg trace-draw" pathLength="100" d="M238 81h14l3 3 4-11 4 15 3-7h7q4-5 8 0h12"/>
-                  <path class="detail" d="M227 112h79"/>
+                  <g clip-path="url(#night-window)">
+                    <path class="trace signal-resp" d="M238 65c12 0 15-12 28-12s16 12 28 12"/>
+                    <path class="trace signal-ecg" d="M238 81h5l2 2 2-7 2 10 2-5h7l2 2 2-7 2 10 2-5h7l2 2 2-7 2 10 2-5h12"/>
+                  </g>
+                  <text x="266" y="125" text-anchor="middle" class="plot-label" data-en="Reference">Referenz</text>
                 </g>
               </svg>
             </div>
