@@ -946,29 +946,18 @@ a:is(:hover, :focus-visible) .link-icon,
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: milestone;
-}
-.milestones > li {
-  counter-increment: milestone;
-  display: grid;
-  gap: inherit;
-}
-.milestone-phase {
-  color: var(--muted);
-  font-weight: 600;
-  text-align: center;
 }
 .milestone-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: var(--card-space);
 }
-.milestone-card::before {
+.milestone-phase {
   align-self: start;
-  content: counter(milestone, decimal-leading-zero) / "";
   font: bold italic clamp(2.25rem, 4vw, 3rem)/1 Georgia, serif;
   font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
 }
 .milestone-status {
   justify-self: end;
@@ -1014,7 +1003,8 @@ a:is(:hover, :focus-visible) .link-icon,
   gap: var(--card-space);
   align-items: center;
 }
-@container (max-width: 15rem) {
+@container (max-width: 24rem) {
+  .milestone-card { grid-template-columns: minmax(0, 1fr) auto; }
   .milestone-status { display: contents; }
   .milestone-status input {
     grid-area: 1 / 2;

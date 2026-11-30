@@ -117,10 +117,10 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   The Polar Stream GitHub link uses the original app logo in a clickable box
   with the same reduced-motion-aware hover glow as the team profiles.
 - **Projektverlauf** presents the five milestones in an ordered list. Each card
-  shows its number at the top left and its labeled progress checkbox at the
-  top right. At the default text size, the checkbox is at least 44 CSS pixels
-  square. Completed milestones are checked and planned milestones are empty.
-  A centered “Phase” label sits between adjacent cards in both languages.
+  shows “Phase 01” through “Phase 05” at the top left in both languages. A
+  labeled progress checkbox sits at the top right and is at least 44 CSS
+  pixels square at the default text size. Completed milestones are checked
+  and planned milestones are empty.
   Visitors can read these statuses in either language. Keep the
   distinction between completed prototypes and planned measurement validation.
   Each card illustrates its step with one inline SVG. Entering the viewport

@@ -994,7 +994,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     const polar = buildingBlocks.getByRole('link', { name: 'Polar Stream auf GitHub' });
     assert.ok(await polar.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
       'The Polar Stream logo must load inside the link');
-    const milestones = page.getByRole('region', { name: 'Projektverlauf' });
+    const milestones = page.getByRole('region', { name: /^(Projektverlauf|Project timeline)$/ });
     if (mode !== 'no-js') {
       await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
       if (name === 'chromium') await page.keyboard.press('Tab');
@@ -1149,15 +1149,15 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await checkTopicTeam(details, 'atemsignal');
       await details.locator('button.close-topic').press('Enter');
     }
-    const phaseLabels = milestones.getByText('Phase', { exact: true });
-    assert.equal(await phaseLabels.count(), 4, 'Every gap between timeline cards needs a Phase label');
-    const cards = milestones.locator('.knowledge-box');
+    const phaseLabels = stages.locator('.milestone-card > .milestone-phase');
+    const expectedPhases = ['Phase 01', 'Phase 02', 'Phase 03', 'Phase 04', 'Phase 05'];
+    assert.deepEqual(await phaseLabels.allTextContents(), expectedPhases);
+    assert.equal(await milestones.getByText('Phase', { exact: true }).count(), 0);
     for (const [index, phase] of (await phaseLabels.all()).entries()) {
       const label = await phase.boundingBox();
-      const previous = await cards.nth(index).boundingBox();
-      const next = await cards.nth(index + 1).boundingBox();
-      assert.ok(label && previous.y + previous.height < label.y && label.y + label.height < next.y,
-        'The Phase label must sit between the cards');
+      const checkbox = await stages.nth(index).getByRole('checkbox').boundingBox();
+      assert.ok(label && checkbox && label.x + label.width <= checkbox.x + 1,
+        'The phase label must fit beside the status checkbox');
     }
     await checkNavigation(page, phone);
     if (mode === 'default' && (width === 1440 || (name === 'webkit' && width === 390))) {
@@ -1389,6 +1389,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         'https://ec-games.space/');
       if (mode === 'dark' && phone) await details.locator('.flight-preview').screenshot({ path: `${prefix}-flight.png` });
       await checkTopicTeam(details, 'kreatives-biofeedback', { english: true });
+      assert.deepEqual(await phaseLabels.allTextContents(), expectedPhases);
       await page.evaluate(() => window.scrollTo(0, 0));
       await checkLayout(page);
       await page.screenshot({ path: `${prefix}-en.png`, fullPage: true });
