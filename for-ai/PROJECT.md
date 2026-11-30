@@ -58,6 +58,8 @@ Current website update:
 - [x] Remove the team dropdown control from interactive cards. The rendered
   suite checks the five-second mouse hover delay and cancellation alongside
   the existing click, touch, and keyboard interactions.
+- [x] Share the illustrations and resource boxes between matching topics and
+  phases. Each illustrated link opens its counterpart in the other section.
 
 Use the most recent successful [Pages workflow run](https://github.com/GeorgeFejer91/Pulsraum/actions/workflows/pages.yml) and the live visual review to verify publication.
 
@@ -124,8 +126,8 @@ use their existing bordered anchors.
   gauge and the plane's altitude. It links to EC Games and shows a still
   flight when motion is reduced or JavaScript is unavailable.
   The heart and lungs animate inside their nodes. Each reveals its own trace.
-  The heart topic shows one link to Polar Stream Mini’s quick start and signal
-  reference, using the Mini app logo. The lung topic links to Lyn Phan’s smartphone
+  The heart topic and Phase 01 show Polar Stream Mini’s quick start and signal
+  reference alongside the Polar Stream and Excite-O-Meter repositories. The lung topic links to Lyn Phan’s smartphone
   accelerometer project before the SleepAp citation, which uses the same
   citation box as the Team publications. Respyra 2.0 links to the method
   through Polar Mini’s waveform documentation.
@@ -170,6 +172,11 @@ use their existing bordered anchors.
   prior work. One animated scene shows the outcome on the right, or below the
   text when the columns stack. Each scene uses one inline SVG. Entering the viewport
   starts a continuous loop when the visitor allows motion.
+  The ECG, breathing, sensor benchmark and open-source data topics reuse the
+  illustrations from phases 01, 02, 03 and 04 respectively. Each illustration
+  links to its counterpart. The shared resource boxes include the SleepAp
+  citation in the breathing topic and phases 02 and 05, and the EC Gaming
+  repository in creative biofeedback and phase 04.
   Reduced motion and JavaScript-free views show the complete still diagram.
   In the Bluetooth ECG card the Polar H10 strap widens and its pod moves
   forward over two seconds, then returns over two seconds. The pod tint

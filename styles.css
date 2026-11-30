@@ -216,7 +216,7 @@ a:is(:hover, :focus-visible) .link-icon,
 .map-wave { position: absolute; z-index: -1; pointer-events: none; }
 .idea-map:has(.map-wave.signal-resp:not([hidden])) .map-spoke.signal-resp,
 .idea-map:has(.map-wave.signal-ecg:not([hidden])) .map-spoke.signal-ecg { opacity: 0; }
-.map-benchmark, .benchmark-icon { color: var(--validation-flow); }
+.map-benchmark { color: var(--validation-flow); }
 .map-creative { color: var(--validation-polar); }
 .map-source { --x: 50%; --y: 18%; --drift-period: 8s; }
 .idea-node.signal-resp { --x: 19.6%; --y: 40.1%; --drift-period: 9.5s; --drift-phase: -3s; }
@@ -318,7 +318,6 @@ a:is(:hover, :focus-visible) .link-icon,
   text-align: center;
 }
 .overview-details p { color: var(--muted); }
-.benchmark-icon { display: block; width: min(100%, 5rem); height: auto; }
 .flight-preview {
   width: min(100%, 28rem, max(19rem, 65svh));
   min-width: 0;
@@ -361,7 +360,8 @@ a:is(:hover, :focus-visible) .link-icon,
 .hero.is-reading .topic-hint { visibility: hidden; }
 .signal-panel:has(.signal-figure[hidden]) .suite-intro { display: none; }
 .interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .signal-note,
-.hero:not(.interactive-map) .signal-panel:target .signal-note { display: none; }
+.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .model-link,
+.hero:not(.interactive-map) .signal-panel:target :is(.signal-note, .model-link) { display: none; }
 .signal-note {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -369,6 +369,18 @@ a:is(:hover, :focus-visible) .link-icon,
   gap: .75rem;
   margin-block-start: .75rem;
 }
+.signal-media, .signal-reference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--box-gap);
+  width: 100%;
+}
+.signal-media .model-link { flex: 0 1 15rem; }
+.topic-copy > .model-link { max-width: 25rem; }
+.signal-readout, .signal-reference p { flex: 1 1 min(100%, 14rem); min-width: 0; }
+.signal-reference .inline-link { max-width: 100%; }
 .signal-note .publication-card { max-inline-size: min(100%, 34rem); }
 .topic-team {
   display: flex;
@@ -1143,6 +1155,30 @@ a:is(:hover, :focus-visible) .link-icon,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.model-link {
+  display: grid;
+  justify-self: center;
+  width: min(100%, 28rem);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--box-paper);
+  border: 1px solid var(--box-rule);
+  text-decoration: none;
+}
+.model-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .45rem .75rem;
+  border-top: 1px solid var(--rule);
+  font-size: .875rem;
+  text-align: center;
+}
+.milestone-layout .model-caption .link-icon { rotate: 180deg; }
+.model-link:is(:hover, :focus-visible) { border-color: var(--focus); }
+.model-link:is(:hover, :focus-visible) .model-caption { text-decoration: underline; }
+.model-link > .milestone-figure { border: 0; max-width: none; }
 .milestone-figure {
   display: block;
   width: 100%;
@@ -1232,8 +1268,8 @@ a:is(:hover, :focus-visible) .link-icon,
   transform: scaleY(calc(.8 + var(--belly-travel) * .12));
 }
 .phone-waves { stroke: currentColor; }
-.breathing-rig.is-recording .breath-plot { clip-path: url(#breath-reveal); }
-#breath-reveal rect { width: calc(var(--breath-x) * 1px); }
+.breathing-rig.is-recording .breath-plot { clip-path: var(--plot-clip); }
+.breath-reveal rect { width: calc(var(--breath-x) * 1px); }
 .mouth-air {
   stroke: currentColor;
   stroke-dashoffset: calc(var(--breath-y) * -1px);
@@ -1275,22 +1311,22 @@ a:is(:hover, :focus-visible) .link-icon,
     transform-origin: center;
     animation: beat-heart var(--signal-period) ease-out infinite;
   }
-  .in-view .trace-draw {
+  .milestone-figure.in-view .trace-draw {
     stroke-dasharray: 100;
     animation: draw-trace 3.8s linear infinite;
   }
   .local-analysis { --analysis-period: 8s; }
-  .in-view .sync-packet { animation: send-measurement var(--analysis-period) linear infinite; }
-  .in-view .sync-received {
+  .milestone-figure.in-view .sync-packet { animation: send-measurement var(--analysis-period) linear infinite; }
+  .milestone-figure.in-view .sync-received {
     stroke-dasharray: 100;
     animation: receive-measurement var(--analysis-period) linear infinite;
   }
-  .in-view .metric-values { animation: show-metrics var(--analysis-period) ease-out infinite; }
-  .in-view .recording-gap { animation: show-gap var(--analysis-period) ease-out infinite; }
+  .milestone-figure.in-view .metric-values { animation: show-metrics var(--analysis-period) ease-out infinite; }
+  .milestone-figure.in-view .recording-gap { animation: show-gap var(--analysis-period) ease-out infinite; }
   .validation-phone.in-view { animation: validation-breath 4.5s linear infinite; }
   .h10-transfer.in-view { animation: expand-h10 2s steps(48) infinite alternate; }
-  .in-view .pod-breath { opacity: var(--h10-travel); }
-  .in-view .pod-beat { animation: h10-beat 3.8s linear infinite; }
+  .milestone-figure.in-view .pod-breath { opacity: var(--h10-travel); }
+  .milestone-figure.in-view .pod-beat { animation: h10-beat 3.8s linear infinite; }
   .sleep-recording { --night-period: 3.8s; }
   .in-view .night-sweep {
     transform-origin: 237px 0;

@@ -112,7 +112,7 @@ async function checkPhaseFacts(stage, index, english = false) {
     : ['Ziel', index < 2 ? 'Ergebnis' : 'Geplantes Ergebnis', 'Vorarbeiten'];
   const facts = stage.locator('.milestone-facts > div');
   assert.deepEqual(await facts.locator('dt').allTextContents(), expected);
-  const descriptions = await facts.locator('dd p').allTextContents();
+  const descriptions = await facts.locator('dd > p').allTextContents();
   assert.equal(descriptions.length, 3);
   assert.ok(descriptions.every(text => text.trim().length > 0));
 }
@@ -664,6 +664,39 @@ const primaryFoundationLinks = {
   atemsignal: 'https://github.com/lynphan/Mobile-Phone-Breathing-Detection',
 };
 
+// Each pair has one authored drawing and the same resource boxes in both contexts.
+async function checkSharedTopics(page) {
+  for (const [topic, phase] of [['herzsignal', 1], ['atemsignal', 2], ['sensorvergleich', 3], ['anwendungen', 4]]) {
+    const foundation = page.locator('#' + topic);
+    const milestone = page.locator('.milestone-card').nth(phase - 1);
+    const drawing = foundation.locator('.milestone-figure');
+    assert.equal(await drawing.count(), 1, topic + ' must contain the matching phase illustration');
+    assert.equal(await drawing.getAttribute('viewBox'), await milestone.locator('.milestone-figure').getAttribute('viewBox'));
+    const title = await drawing.locator('title').textContent();
+    assert.equal(title, await milestone.locator('.milestone-figure title').textContent());
+    for (const link of await foundation.locator('a.inline-link').all()) {
+      const copy = milestone.locator('a.inline-link[href="' + await link.getAttribute('href') + '"]');
+      assert.equal(await copy.count(), 1, 'The phase must contain one matching resource box');
+      assert.equal((await copy.textContent()).trim(), (await link.textContent()).trim());
+    }
+    const phaseId = await milestone.getAttribute('id');
+    const toTopic = milestone.locator('.model-link');
+    const toPhase = foundation.locator('.model-link');
+    assert.equal(await toTopic.getAttribute('href'), '#' + topic);
+    assert.equal(await toPhase.getAttribute('href'), '#' + phaseId);
+    await toTopic.press('Enter');
+    assert.ok(await foundation.locator('h2').evaluate(el => el === document.activeElement));
+    assert.ok(await drawing.isVisible());
+    await toPhase.press('Enter');
+    assert.ok(await milestone.evaluate(el => el === document.activeElement));
+  }
+  const repeatedIds = await page.locator('[id]').evaluateAll(elements => {
+    const ids = elements.map(element => element.id);
+    return ids.filter((id, i) => ids.indexOf(id) !== i);
+  });
+  assert.deepEqual(repeatedIds, [], 'Each instance needs independent SVG and accessible label IDs');
+}
+
 async function checkFoundationLinks(details, topic) {
   const visible = await details.locator('a:visible').evaluateAll(links => links.map(link => link.href));
   const topicLinks = [...Object.values(primaryFoundationLinks), ...Object.values(foundationLinks)];
@@ -673,7 +706,7 @@ async function checkFoundationLinks(details, topic) {
   if (topic === 'herzsignal') {
     const ecg = details.locator('#herzsignal');
     const mini = ecg.getByRole('link', { name: 'Polar Stream Mini', exact: true });
-    assert.equal(await ecg.getByRole('link').count(), 1, 'The ECG topic must show one link');
+    assert.equal(await mini.count(), 1, 'Show the quick start once alongside the upstream projects');
     assert.ok(await mini.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
       'The Polar Stream Mini logo must load inside the link');
   }
@@ -697,8 +730,9 @@ async function checkBenchmarkTopic(details, english = false) {
     : /Beschleunigungssignale.*Smartphone.*Polar H10.*Vernier-Spirometer.*Atemfluss und Atemvolumen/s);
   assert.equal(await topic.getByRole('link', { name: english ? 'Vernier Go Direct Spirometer' : 'Go Direct Spirometer von Vernier' }).getAttribute('href'),
     'https://www.vernier.com/product/go-direct-spirometer/');
-  const icon = topic.locator('.benchmark-icon use');
-  assert.ok(await icon.evaluate(element => element.getBBox().width > 0), 'The benchmark infographic must render');
+  const drawing = topic.locator('.validation-phone');
+  assert.ok(await drawing.getByText('Smartphone', { exact: true }).isVisible());
+  assert.ok(await drawing.locator('.avatar-frames').evaluate(image => image.getBBox().width > 0));
 }
 
 async function checkTopicFit(details) {
@@ -800,7 +834,8 @@ async function checkOverviewAutoplay(browser) {
       const expected = intro[key] + (compact[key] - intro[key]) / 4;
       assert.ok(Math.abs(quarter[key] - expected) < 1, 'Overview title must make one quarter of its movement in one quarter of the morph');
     }
-    await details.evaluate(panel => panel.getAnimations({ subtree: true }).forEach(animation => animation.finish()));
+    await details.evaluate(panel => panel.getAnimations({ subtree: true })
+      .filter(animation => animation.effect.getTiming().iterations !== Infinity).forEach(animation => animation.finish()));
     await hero.screenshot({ path: `${screenshots}/overview-autoplay.png` });
 
     const panelHeight = await details.evaluate(panel => panel.offsetHeight);
@@ -1189,7 +1224,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         assert.ok(lastNode <= menu.y, 'All overview topics should clear the bottom menu in landscape');
       }
       const copy = await page.locator('.milestone-layout > div').first().boundingBox();
-      const art = await page.locator('.milestone-figure').first().boundingBox();
+      const art = await page.locator('#projektverlauf .milestone-figure').first().boundingBox();
       assert.ok(copy.x + copy.width <= art.x, 'Milestone illustrations should sit beside the text at this width');
     }
     const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' });
@@ -1259,6 +1294,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     const publications = page.locator('.publication-card');
     assert.deepEqual(await publications.locator('a').evaluateAll(links => links.map(link => link.href)), [
       'https://doi.org/10.1109/JBHI.2014.2307913',
+      'https://doi.org/10.1109/JBHI.2014.2307913',
+      'https://doi.org/10.1109/JBHI.2014.2307913',
       'https://doi.org/10.1145/3780045.3780061',
       'https://doi.org/10.18420/muc2025-mci-ws11-174',
       'https://doi.org/10.1111/psyp.70278',
@@ -1323,7 +1360,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
           assert.match(await target.locator('.topic-copy').innerText(), /quelloffen.*ohne Cloud/s);
         }
         if (topic === 'sensorvergleich') await checkBenchmarkTopic(details);
-        if ((topic in foundationLinks || topic === 'sensorvergleich') && (width === 1440 || mode === 'dark')) {
+        if (width === 1440 || mode === 'dark') {
           await details.screenshot({ path: `${prefix}-${topic}.png` });
         }
         panelHeight ??= await details.evaluate(panel => panel.offsetHeight);
@@ -1358,6 +1395,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await page.locator('#anwendungen:visible').waitFor();
       await map.getByRole('link', { name: 'Atemsensoren im Vergleich' }).click();
       await checkBenchmarkTopic(details);
+      await details.locator('#sensorvergleich .model-link').click();
+      assert.ok(await page.locator('#phase-03:target').isVisible());
+      await page.locator('#phase-03 .model-link').click();
+      assert.ok(await details.locator('#sensorvergleich:target .validation-phone').isVisible());
       await map.locator('.idea-node.map-creative').click();
       await checkFoundationLinks(details, 'kreatives-biofeedback');
       assert.ok(await details.locator('.flight-preview').isVisible());
@@ -1436,7 +1477,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.equal(await stages.nth(1).getByRole('link', { name: 'Lyn Phans Projekt auf GitHub' }).getAttribute('href'),
       'https://github.com/lynphan/Mobile-Phone-Breathing-Detection');
     for (const index of [1, 4]) {
-      assert.equal(await stages.nth(index).getByRole('link', { name: 'SleepAp-Studie lesen', exact: true }).getAttribute('href'),
+      assert.equal(await stages.nth(index).getByRole('link', { name: /^SleepAp-Studie lesen/ }).getAttribute('href'),
         'https://doi.org/10.1109/JBHI.2014.2307913');
     }
     assert.equal(await stages.nth(3).getByRole('link', { name: 'EC Gaming auf GitHub' }).getAttribute('href'),
@@ -1449,7 +1490,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.ok(await status.isDisabled(), 'Milestone progress is read-only');
       const card = await stage.locator('.milestone-card').boundingBox();
       const mark = await status.boundingBox();
-      const heading = await stage.getByRole('heading').boundingBox();
+      const heading = await stage.locator('h3.box-title').boundingBox();
       assert.ok(mark.width >= 44 && mark.height >= 44 && mark.y > card.y &&
         mark.y + mark.height <= heading.y && mark.x + mark.width < card.x + card.width &&
         mark.x > card.x + card.width / 2, 'Each card needs a large status checkbox at the upper right');
@@ -1659,7 +1700,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       'Each phone label must match its trace and leave the plot clear');
     const phoneShell = await validation.locator('.device-shell').boundingBox();
     const avatarEdge = await validation.locator('#validation-avatar-frame rect').evaluate(rect => {
-      const group = document.querySelector('.validation-avatar');
+      const group = rect.ownerSVGElement.querySelector('.validation-avatar');
       return new DOMPoint(rect.width.baseVal.value, 0).matrixTransform(group.getScreenCTM()).x;
     });
     assert.ok(avatarEdge < phoneShell.x, 'The unified breathing model must appear to the left of the phone');
@@ -1747,6 +1788,13 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       if (phone) await benchmark.tap();
       else await benchmark.press('Enter');
       await checkBenchmarkTopic(details, true);
+      const comparison = details.locator('#sensorvergleich .model-link');
+      if (phone) await comparison.tap();
+      else await comparison.press('Enter');
+      const returnLink = page.locator('#phase-03 .model-link');
+      if (phone) await returnLink.tap();
+      else await returnLink.press('Enter');
+      assert.ok(await details.getByRole('link', { name: 'View Phase 03', exact: true }).isVisible());
       await checkTopicFit(details);
       await details.screenshot({ path: `${prefix}-sensorvergleich-en.png` });
       const creative = map.getByRole('button', { name: 'Creative biofeedback' });
@@ -1829,6 +1877,7 @@ async function checkExternalLinks(browser, name) {
   });
   try {
     await page.goto(url);
+    await checkSharedTopics(page);
     const unboxed = await page.locator('a[href]').evaluateAll(links => links.filter(link => {
       if (link.origin === location.origin) return false;
       const style = getComputedStyle(link);

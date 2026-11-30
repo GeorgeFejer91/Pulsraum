@@ -340,6 +340,22 @@ function openLinkedTopic() {
   const topic = target?.closest('.signal-figure, .overview-details > article');
   showTopic(cloudNodes.find(node => node.getAttribute('aria-controls') === topic?.id));
 }
+// Reveal a linked topic before moving focus, even when its hash is already current.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a.model-link');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+  const node = cloudNodes.find(button => button.getAttribute('aria-controls') === link.hash.slice(1));
+  if (node) showTopic(node, { focus: true });
+  else {
+    showTopic(null);
+    const phase = document.getElementById(link.hash.slice(1));
+    phase.focus({ preventScroll: true });
+    phase.scrollIntoView({ block: 'start' });
+  }
+});
 hero.classList.add('interactive-map');
 measureLayout();
 openLinkedTopic();
@@ -610,20 +626,21 @@ function animateMapSignal({ wave, curve, trace, organ }, points) {
 
 // Run the demonstrations while any part of the drawing is visible.
 if ('IntersectionObserver' in window) {
-  const rig = document.querySelector('.breathing-rig');
-  const figure = rig.ownerSVGElement;
-  const breath = createBreathAnimation(rig);
+  const breathClocks = new Map([...document.querySelectorAll('.breathing-rig')].map(rig =>
+    [rig.ownerSVGElement, createBreathAnimation(rig)]));
   const syncSpokes = trackMapSpokes();
   animateMapSignals().catch(() => {
     // The original curved connection remains visible if the sample asset is unavailable.
   });
-  function syncBreathPlayback() {
+  function syncBreathPlayback(figure, clock) {
     const recording = figure.classList.contains('in-view') && !reducedMotion.matches;
-    rig.classList.toggle('is-recording', recording);
-    if (recording) breath.play();
-    else breath.cancel();
+    clock.effect.target.classList.toggle('is-recording', recording);
+    if (recording) clock.play();
+    else clock.cancel();
   }
-  reducedMotion.addEventListener('change', syncBreathPlayback);
+  reducedMotion.addEventListener('change', () => {
+    for (const [figure, clock] of breathClocks) syncBreathPlayback(figure, clock);
+  });
   const drawings = new IntersectionObserver(entries => {
     for (const entry of entries) {
       entry.target.classList.toggle('in-view', entry.isIntersecting);
@@ -631,7 +648,8 @@ if ('IntersectionObserver' in window) {
         syncSpokes();
         scheduleNextTopic();
       }
-      if (entry.target === figure) syncBreathPlayback();
+      const clock = breathClocks.get(entry.target);
+      if (clock) syncBreathPlayback(entry.target, clock);
     }
   });
   document.querySelectorAll('.hero, .milestone-figure').forEach(element => drawings.observe(element));
