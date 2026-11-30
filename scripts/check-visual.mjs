@@ -610,8 +610,17 @@ async function checkNavigation(page, phone) {
   const initial = await navigation.boundingBox();
   const affiliation = page.locator('.site-header .sidebar-affiliation');
   const logo = await affiliation.boundingBox();
-  if (phone) assert.equal(logo, null, 'The affiliation belongs in the desktop sidebar');
-  else {
+  const references = page.locator('.sidebar-references');
+  if (phone) {
+    assert.equal(logo, null, 'The affiliation belongs in the desktop sidebar');
+    assert.equal(await references.isVisible(), false);
+  } else {
+    const destinations = await page.locator('#projekt .inline-link[href^="https://"]').evaluateAll(links => links.map(a => a.href));
+    const shortcuts = await references.getByRole('link').evaluateAll(links => links.map(a => a.href));
+    assert.deepEqual(shortcuts.sort(), [...new Set(destinations)].sort(), 'Each Foundations destination needs one sidebar box');
+    const list = await references.boundingBox();
+    assert.ok(list && logo && list.y >= initial.y + initial.height && list.y + list.height <= logo.y,
+      'The references must sit between the main menu and the MPI wordmark');
     assert.ok(logo && logo.y >= initial.y + initial.height && logo.y + logo.height <= page.viewportSize().height,
       'The MPI link must be visible below the desktop menu');
     assert.equal(await affiliation.getByRole('img', { name: 'Max-Planck-Institut für Bildungsforschung' }).getAttribute('src'),
@@ -1775,6 +1784,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.deepEqual(await sections.allTextContents(), ['Pulsraum', 'Project timeline', 'Team']);
       const englishMenu = page.getByRole('navigation', { name: 'Main navigation' });
       if (!phone) {
+        const references = page.getByRole('region', { name: 'References', exact: true });
+        assert.ok(await references.getByRole('link', { name: 'SleepAp study' }).isVisible());
         const affiliate = page.locator('.site-header').getByRole('link', { name: 'Max Planck Institute for Human Development' });
         assert.equal(await affiliate.getAttribute('href'), 'https://www.mpib-berlin.mpg.de/en');
         assert.equal(await affiliate.locator('img').getAttribute('src'), 'assets/team/mpib-en.svg');
@@ -1937,6 +1948,21 @@ async function checkExternalLinks(browser, name) {
     assert.ok(Math.abs(left.height - right.height) < 1, 'Polar Stream and GitHub must have equal-size marks');
     assert.ok(Math.abs(link.x + link.width / 2 - label.x - label.width / 2) < 1,
       'The two marks must balance the centered label');
+
+    await page.setViewportSize({ width: 960, height: 500 });
+    const references = page.locator('.sidebar-references');
+    const lastReference = references.getByRole('link').last();
+    await lastReference.focus();
+    await page.waitForFunction(link => {
+      const list = link.closest('.sidebar-references');
+      const bounds = list.getBoundingClientRect();
+      const item = link.getBoundingClientRect();
+      return document.activeElement === link && list.scrollTop > 0 &&
+        item.top >= bounds.top - 1 && item.bottom <= bounds.bottom + 1;
+    }, await lastReference.elementHandle(), { timeout: 3000 });
+    const wordmark = await page.locator('.sidebar-affiliation').boundingBox();
+    assert.ok(wordmark && wordmark.y >= 0 && wordmark.y + wordmark.height <= 500,
+      'Scrolling to the last reference must keep the MPI wordmark in view');
 
     await page.setViewportSize({ width: 320, height: 844 });
     await page.addStyleTag({ content: `

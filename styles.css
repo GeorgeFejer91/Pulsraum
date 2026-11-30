@@ -993,7 +993,7 @@ a:is(:hover, :focus-visible) .link-icon,
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.sidebar-affiliation { display: none; }
+.sidebar-references, .sidebar-affiliation { display: none; }
 @media (min-width: 52rem) and (pointer: fine) {
   body {
     display: grid;
@@ -1023,10 +1023,35 @@ a:is(:hover, :focus-visible) .link-icon,
   .site-header nav a { padding-inline: 8px; }
   .site-header nav a:hover { background: var(--tint); }
   .menu-switches { margin-block-start: .5rem; }
+  .sidebar-references {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+    min-block-size: 7rem;
+    overflow-y: auto;
+    margin-block-start: auto;
+  }
+  .sidebar-references h2 {
+    font-size: .875rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    color: var(--muted);
+  }
+  .sidebar-references .inline-link {
+    grid-template-columns: var(--link-mark-size) minmax(0, 1fr) var(--link-mark-size);
+    column-gap: .25rem;
+    margin: 0;
+    padding: .3rem .5rem;
+    font-size: .875rem;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .sidebar-references .inline-link:focus-visible { outline-offset: -3px; }
   .sidebar-affiliation {
     display: grid;
     place-items: center;
-    margin-block-start: auto;
+    flex: none;
+    margin-block-start: .75rem;
     padding: .5rem;
   }
   .sidebar-affiliation img { display: block; width: 100%; height: auto; }

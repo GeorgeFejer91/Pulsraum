@@ -259,7 +259,10 @@ Use destination-specific actions and keep DOI and URN text with the citation.
 Center milestone copy and art within their cells below the corner markers.
 Menu bars use edge anchors. On desktop, start the sidebar at the top and align
 the brand and link text to the leading side. Anchor the localized MPI Berlin
-affiliation link at the foot of the desktop sidebar. On phones, anchor the brand to the
+affiliation link at the foot of the desktop sidebar. Immediately above it,
+show one compact reference box for each distinct external resource in
+Grundlagen. Let the reference list scroll on short desktop screens.
+On phones, anchor the brand to the
 leading edge of the header and pin navigation to the bottom. The narrow grid
 centers link labels within their cells. Center the switch pair horizontally
 below the links at all viewport sizes.
