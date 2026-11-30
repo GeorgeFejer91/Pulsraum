@@ -80,9 +80,14 @@ Add project-specific non-goals only after they prevent a plausible wrong turn.
 
 Keep supporting text, images, and links with their subject. Use connected
 nodes in Grundlagen and separate boxes for milestones and people.
-Reuse existing project and repository links in the overview topics and timeline
-cards they directly support. Keep each link in the box with the relevant copy
-and use the established miniature GitHub widget where available.
+Every external link has a visible border around the entire clickable anchor.
+Use the Polar Stream link box (`.inline-link`) for projects, repositories,
+studies, products and other resources across the site, including every
+Vorarbeiten field and team biography. Place the boxes directly beneath the
+relevant explanation, one per destination. Use a local logo or source icon,
+a descriptive German/English label and the destination icon. Group adjacent
+links in a wrapping `.related-links` row. Profile icons and affiliation logos
+use their existing bordered anchors.
 
 - **Grundlagen** connects five illustrated concepts to the planned open
   software suite on both desktop and phone. Open-source data, breathing, the
@@ -157,6 +162,9 @@ and use the established miniature GitHub widget where available.
   and planned milestones are empty.
   Visitors can read these statuses in either language. Keep the
   distinction between completed prototypes and planned measurement validation.
+  Give each phase a concise professional title in both languages that names
+  the technical or research objective. Describe the specific instrument or
+  implementation in the fields below and put its link with the prior work.
   Each card names the goal, the completed or planned deliverable, and the existing
   work it builds on, in German and English. Keep relevant sources with the
   prior work. One animated scene shows the outcome on the right, or below the

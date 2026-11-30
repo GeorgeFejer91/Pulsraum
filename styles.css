@@ -66,7 +66,7 @@ main { container: content / inline-size; }
   fill: currentColor;
   vertical-align: -.16em;
 }
-:is(.text-link, .skip-link) .link-icon { margin-inline-start: .3em; }
+.skip-link .link-icon { margin-inline-start: .3em; }
 a:is(:hover, :focus-visible) .link-icon,
 .wordmark:is(:hover, :focus-visible) svg { color: var(--focus); }
 
@@ -1071,7 +1071,10 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 .milestone-facts dt { font-weight: 700; }
 .milestone-facts dd { margin: 0; }
-.milestone-facts .inline-link { margin-top: .5rem; }
+.milestone-facts .related-links {
+  justify-content: flex-start;
+  margin-block-start: .5rem;
+}
 .milestone-phase {
   align-self: start;
   font: bold italic clamp(2.25rem, 4vw, 3rem)/1 Georgia, serif;

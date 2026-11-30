@@ -695,7 +695,9 @@ async function checkBenchmarkTopic(details, english = false) {
   assert.match(await topic.locator('.topic-copy p').innerText(), english
     ? /acceleration.*phone.*Polar H10.*Vernier spirometer.*airflow and breath volume/s
     : /Beschleunigungssignale.*Smartphone.*Polar H10.*Vernier-Spirometer.*Atemfluss und Atemvolumen/s);
-  const icon = topic.locator('.topic-copy svg use');
+  assert.equal(await topic.getByRole('link', { name: english ? 'Vernier Go Direct Spirometer' : 'Go Direct Spirometer von Vernier' }).getAttribute('href'),
+    'https://www.vernier.com/product/go-direct-spirometer/');
+  const icon = topic.locator('.benchmark-icon use');
   assert.ok(await icon.evaluate(element => element.getBBox().width > 0), 'The benchmark infographic must render');
 }
 
@@ -1267,8 +1269,10 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     assert.equal(await publications.locator('h3, h4, h5').count(), await publications.count());
     assert.equal(await publications.locator('.publication-meta').count(), await publications.count());
     for (const image of await page.locator('#team img').all()) {
-      await image.scrollIntoViewIfNeeded();
-      assert.ok(await image.evaluate(element => element.complete && element.naturalWidth > 0), 'Published images must load');
+      assert.ok(await image.evaluate(async element => {
+        await element.decode();
+        return element.naturalWidth > 0;
+      }), 'Published images must load, including logos inside collapsed profiles');
     }
     const milestones = page.getByRole('region', { name: /^(Projektverlauf|Project timeline)$/ });
     if (mode !== 'no-js') {
@@ -1427,12 +1431,16 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       await image.decode();
       return image.naturalWidth > 0;
     }), 'Phase 01 must show the Polar Stream logo');
-    assert.equal(await stages.nth(1).getByRole('link', { name: 'Lyn Phans Prototyp' }).getAttribute('href'),
+    assert.equal(await stages.nth(0).getByRole('link', { name: 'Excite-O-Meter auf GitHub' }).getAttribute('href'),
+      'https://github.com/luisqtr/exciteometer');
+    assert.equal(await stages.nth(1).getByRole('link', { name: 'Lyn Phans Projekt auf GitHub' }).getAttribute('href'),
       'https://github.com/lynphan/Mobile-Phone-Breathing-Detection');
     for (const index of [1, 4]) {
-      assert.equal(await stages.nth(index).getByRole('link', { name: 'SleepAp-Studie', exact: true }).getAttribute('href'),
+      assert.equal(await stages.nth(index).getByRole('link', { name: 'SleepAp-Studie lesen', exact: true }).getAttribute('href'),
         'https://doi.org/10.1109/JBHI.2014.2307913');
     }
+    assert.equal(await stages.nth(3).getByRole('link', { name: 'EC Gaming auf GitHub' }).getAttribute('href'),
+      'https://github.com/GeorgeFejer91/ECGaming');
     for (const [index, stage] of (await stages.all()).entries()) {
       await checkPhaseFacts(stage, index);
       const completed = index < 2;
@@ -1706,7 +1714,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       for (const [index, stage] of (await englishStages.all()).entries()) await checkPhaseFacts(stage, index, true);
       assert.equal(await englishStages.getByRole('checkbox', { name: 'Completed', checked: true }).count(), 2);
       assert.equal(await englishStages.getByRole('checkbox', { name: 'Planned', checked: false }).count(), 3);
-      assert.equal(await page.getByRole('link', { name: 'Vernier Go Direct Spirometer' }).count(), 1);
+      assert.equal(await englishStages.nth(2).getByRole('link', { name: 'Vernier Go Direct Spirometer' }).count(), 1);
       assert.match(await page.locator('#h10-figure').textContent(), /ECG/);
       assert.deepEqual(await signals.locator('h2').allTextContents(), ['Breathing signal', 'ECG']);
       assert.deepEqual(await signals.locator('.signal-rate').allTextContents(), ['Simulated · 15 breaths/min', 'Simulated · 72 beats/min']);
@@ -1772,7 +1780,7 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       else await german.press('Space');
       assert.equal(await page.locator('html').getAttribute('lang'), 'de');
       assert.ok(await language.isVisible());
-      assert.equal(await page.getByRole('link', { name: 'Go Direct Spirometer von Vernier' }).count(), 1);
+      assert.equal(await stages.nth(2).getByRole('link', { name: 'Go Direct Spirometer von Vernier' }).count(), 1);
     }
     if (mode === 'dark') {
       if (phone) await theme.tap();
@@ -1821,6 +1829,13 @@ async function checkExternalLinks(browser, name) {
   });
   try {
     await page.goto(url);
+    const unboxed = await page.locator('a[href]').evaluateAll(links => links.filter(link => {
+      if (link.origin === location.origin) return false;
+      const style = getComputedStyle(link);
+      return link.closest('p') || ['Top', 'Right', 'Bottom', 'Left'].some(side =>
+        parseFloat(style[`border${side}Width`]) < 1 || style[`border${side}Style`] === 'none');
+    }).map(link => link.href));
+    assert.deepEqual(unboxed, [], 'Every external destination needs a separate, fully bordered anchor');
     const polar = page.locator('#projektverlauf').getByRole('link', { name: 'Polar Stream auf GitHub' });
     const link = await polar.boundingBox();
     const left = await polar.locator('img').boundingBox();
@@ -1838,7 +1853,7 @@ async function checkExternalLinks(browser, name) {
     ` });
     await page.locator('.person').filter({ hasText: 'Alexandros Kastrinogiannis' }).locator('summary').press('Enter');
     const dissertation = page.locator('.publication-card').filter({ has: page.locator('a[href^="https://nbn-resolving.org/"]') });
-    for (const target of [polar, dissertation]) {
+    for (const target of [...await page.locator('.milestone-facts a').all(), dissertation]) {
       const box = await target.boundingBox();
       assert.ok(box && box.x >= 0 && box.x + box.width <= 320,
         'External links must fit at 320 CSS px with enlarged and spaced text');
