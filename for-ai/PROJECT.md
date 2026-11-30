@@ -72,7 +72,9 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   ECG and creative biofeedback sit inside one dashed circle. The five nodes
   and central suite use icons with accessible names in German and English.
   Choosing a node turns the cloud toward its inline explanation while the
-  icons stay upright.
+  icons stay upright. The wheel and following section keep their positions
+  through topic changes, including opening and closing the panel. The panel
+  reserves one responsive height and scrolls longer topics within that space.
   The visible overview advances through the five spokes every 15 seconds
   and starts a fresh countdown after a manual selection. It preserves keyboard
   focus and scroll position, and honors reduced motion. On desktop, the title

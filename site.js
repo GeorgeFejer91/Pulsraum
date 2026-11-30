@@ -180,6 +180,7 @@ team.addEventListener('keydown', event => {
 const signalPanel = details.querySelector('.signal-panel');
 const signalRows = [...signalPanel.querySelectorAll('.signal-figure')];
 const articles = [...details.querySelectorAll(':scope > article')];
+for (const article of articles) article.tabIndex = 0;
 const mapSignals = signalRows.map(row => {
   const channel = row.matches('.signal-resp') ? '.signal-resp' : '.signal-ecg';
   return {
@@ -228,11 +229,12 @@ function showTopic(button, { focus = false, scroll = focus } = {}) {
   select.value = id ?? '';
   const target = id && document.getElementById(id);
   const row = target?.closest('.signal-figure');
+  const activeArticle = row ? signalPanel : target;
   hero.classList.toggle('is-reading', !!button);
   details.hidden = !button;
   closeTopic.hidden = !button;
   for (const node of cloudNodes) node.setAttribute('aria-expanded', String(node === button));
-  for (const article of articles) article.hidden = article !== (row ? signalPanel : target);
+  for (const article of articles) article.hidden = article !== activeArticle;
   for (const signal of signalRows) signal.hidden = !!row && signal !== row;
 
   measure();
@@ -257,13 +259,14 @@ function showTopic(button, { focus = false, scroll = focus } = {}) {
     }
   }
   if (button) {
+    activeArticle.scrollTop = 0;
     alignSignalClocks();
+    const heading = target.querySelector('h2');
     if (focus) {
-      const heading = target.querySelector('h2');
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
-    if (scroll) details.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    if (scroll) heading.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   } else if (previous && focus) previous.focus();
   scheduleNextTopic();
 }

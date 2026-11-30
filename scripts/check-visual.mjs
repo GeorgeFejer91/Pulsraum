@@ -577,6 +577,15 @@ async function checkWheelLabels(map, { english = false, role = 'button' } = {}) 
   }
 }
 
+async function overviewPosition(page) {
+  return page.evaluate(() => {
+    const wheel = document.querySelector('.idea-map').getBoundingClientRect();
+    const foundations = document.querySelector('.hero + section').getBoundingClientRect();
+    return [wheel.x + wheel.width / 2, wheel.y + wheel.height / 2 + scrollY,
+      foundations.top + scrollY].map(Math.round);
+  });
+}
+
 async function checkOverviewAutoplay(browser) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   try {
@@ -591,6 +600,7 @@ async function checkOverviewAutoplay(browser) {
     const details = hero.locator('.overview-details');
     const selection = () => hero.locator('button[aria-expanded="true"]').getAttribute('aria-controls', { timeout: 1000 });
     const intro = await title.boundingBox();
+    const position = await overviewPosition(page);
     const introScroll = await page.evaluate(() => window.scrollY);
     await hero.screenshot({ path: `${screenshots}/overview-intro.png` });
     await page.clock.runFor(14999);
@@ -608,6 +618,7 @@ async function checkOverviewAutoplay(browser) {
       await morph.ready;
       morph.currentTime = morph.effect.getTiming().duration / 2;
     });
+    assert.deepEqual(await overviewPosition(page), position, 'The wheel and next section must stay in place during the title morph');
     const mid = await title.boundingBox();
     await hero.screenshot({ path: `${screenshots}/overview-morph.png` });
     await title.evaluate(heading => heading.getAnimations()[0].finish());
@@ -617,8 +628,11 @@ async function checkOverviewAutoplay(browser) {
     await details.evaluate(panel => Promise.all(panel.getAnimations().map(animation => animation.finished)));
     await hero.screenshot({ path: `${screenshots}/overview-autoplay.png` });
 
+    const panelHeight = await details.evaluate(panel => panel.offsetHeight);
     for (const id of ['lokale-daten', 'kreatives-biofeedback', 'herzsignal', 'atemsignal', 'anwendungen']) {
       await page.clock.runFor(15000);
+      assert.deepEqual(await overviewPosition(page), position, 'Autoplay must keep the wheel and following section in place');
+      assert.equal(await details.evaluate(panel => panel.offsetHeight), panelHeight, 'All topics must share one panel height');
       assert.equal(await selection(), id, 'Autoplay must visit the spokes in order and wrap around');
     }
 
@@ -994,6 +1008,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     if (mode !== 'no-js') {
       await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
       assert.ok(await details.isHidden());
+      const position = await overviewPosition(page);
+      const panelHeight = await details.evaluate(panel => panel.offsetHeight);
       for (const node of await map.locator('.idea-node').all()) {
         await node.press('Enter');
         const topic = await node.getAttribute('aria-controls');
@@ -1004,11 +1020,16 @@ async function checkPage(browser, name, width, height, mode = 'default') {
         if (await target.evaluate(el => el.matches('.signal-figure'))) assert.equal(await details.locator('.signal-figure:visible').count(), 1);
         assert.ok(await target.locator('h2').evaluate(el => el === document.activeElement));
         await checkTopicTeam(details, topic);
+        assert.deepEqual(await overviewPosition(page), position, 'Manual topic selection must keep the wheel and following section in place');
+        assert.equal(await details.evaluate(panel => panel.offsetHeight), panelHeight);
       }
       await page.keyboard.press('Escape');
       assert.ok(await details.isHidden());
       assert.ok(await map.locator('.idea-node.map-creative').evaluate(el => el === document.activeElement));
+      assert.deepEqual(await overviewPosition(page), position, 'Dismissing a topic must keep the layout in place');
       await hub.press('Space');
+      assert.deepEqual(await overviewPosition(page), position, 'The hub must occupy the same layout as other topics');
+      assert.equal(await details.evaluate(panel => panel.offsetHeight), panelHeight);
     } else {
       assert.ok(await details.isHidden());
       await map.locator('.idea-node.map-creative').click();
@@ -1024,6 +1045,18 @@ async function checkPage(browser, name, width, height, mode = 'default') {
     await checkTopicTeam(details, 'signale', { measured: mode !== 'no-js' });
     const signalPanel = page.locator('#projekt .signal-panel');
     assert.equal(await signalPanel.count(), 1, 'Both time series belong together');
+    if (width === 390 && mode === 'dark') {
+      await signalPanel.press('End');
+      await page.waitForFunction(panel => panel.scrollTop >= panel.scrollHeight - panel.clientHeight - 1,
+        await signalPanel.elementHandle());
+      const lastProfile = signalPanel.locator('.topic-team li').last();
+      const panel = await signalPanel.boundingBox();
+      const profile = await lastProfile.boundingBox();
+      assert.ok(profile.y + profile.height <= panel.y + panel.height, 'Keyboard scrolling must reach the full topic');
+      await map.locator('button.signal-ecg').press('Enter');
+      assert.equal(await signalPanel.evaluate(article => article.scrollTop), 0, 'Switching signals must start at the top of the panel');
+      await hub.press('Space');
+    }
     const signals = signalPanel.locator('.signal-figure');
     assert.equal(await signals.count(), 2);
     assert.deepEqual(await signals.locator('h2').allTextContents(), ['Atemsignal', 'EKG']);
