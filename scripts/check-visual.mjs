@@ -1197,12 +1197,8 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.equal(await page.locator('a[href$=".blend"]').count(), 0);
       assert.deepEqual(await stages.nth(2).locator('.validation-phone text').allTextContents(),
         ['Smartphone', 'Polar H10', 'Spirometer']);
-      const film = stages.nth(2).getByRole('link', { name: 'Animation ansehen', exact: true });
-      assert.equal(await film.count(), 1, 'The synchronized film must be available from the validation card');
-      const video = await page.request.get(new URL(await film.getAttribute('href'), url).href);
-      assert.equal(video.status(), 200);
-      assert.match(video.headers()['content-type'], /^video\/mp4/);
-      assert.equal((await video.body()).toString('ascii', 4, 8), 'ftyp');
+      assert.equal(await page.locator('a[href*="polar-h10-worn.mp4"]').count(), 0,
+        'The inline validation animation needs no separate video link');
     }
     if (mode === 'dark') assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     if (mode === 'spacing') {

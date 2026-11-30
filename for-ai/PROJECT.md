@@ -164,7 +164,7 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   advances the atlas and the phone traces. The traces
   illustrate displacement, filtered chest acceleration and spirometer flow.
   Flow is negative during inspiration and positive during expiration.
-  The card links to the film. The editable Blender source lives in the repository.
+  The editable Blender source lives in the repository.
   The local-analysis card shows a measurement moving directly from the user's
   smartphone to their home PC. Both devices and the one-way arrow remain
   visible in the still diagram. The planned sync uses no cloud service. A
@@ -233,7 +233,7 @@ The visual direction uses warm light surfaces, deep green type, compact document
 
 The main navigation stays visible as a left sidebar on wide screens with a mouse or trackpad and as a bottom menu on phones and narrow screens. Native anchor links scroll smoothly when the visitor allows motion. The bottom menu leaves room to reach the footer and its links. This layout shipped in `f1a6ab7` and passed the live Brave, Chromium, and WebKit checks. [Pages deployment](https://github.com/GeorgeFejer91/Pulsraum/actions/runs/45833362433)
 
-Links to other pages and the standalone video open in a new tab or window.
+Links to other pages open in a new tab or window.
 Same-page links navigate within the current tab.
 
 ## Current verified state
