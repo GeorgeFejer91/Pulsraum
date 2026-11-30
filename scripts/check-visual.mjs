@@ -327,6 +327,52 @@ async function checkMapMotion(map) {
   });
 }
 
+async function checkZoomedMapSignals(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: .5 });
+  try {
+    await page.goto(url);
+    const map = page.locator('.idea-map');
+    for (const wave of await map.locator('.map-wave').all()) await wave.waitFor({ state: 'visible' });
+    const results = await map.evaluate(async figure => {
+      const paint = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const results = [];
+      for (const channel of ['signal-resp', 'signal-ecg']) {
+        const wave = figure.querySelector(`.map-wave.${channel}`);
+        const clock = figure.querySelector(`.idea-node.${channel} .organ-motion`).getAnimations()[0];
+        const ctx = wave.getContext('2d');
+        const pixels = () => ctx.getImageData(0, 0, wave.width, wave.height).data;
+        clock.pause();
+        await clock.ready;
+        const duration = clock.effect.getTiming().duration;
+        clock.currentTime = duration * .3;
+        await paint();
+        clock.currentTime = duration * .6;
+        await paint();
+        const afterPreviousFrame = pixels();
+
+        // Compare the same frame after explicitly clearing the entire bitmap.
+        ctx.save();
+        ctx.resetTransform();
+        ctx.clearRect(0, 0, wave.width, wave.height);
+        ctx.restore();
+        await new Promise(done => requestAnimationFrame(done));
+        const cleanFrame = pixels();
+        const painted = cleanFrame.some((alpha, i) => i % 4 === 3 && alpha > 16);
+        const leftover = afterPreviousFrame.filter((alpha, i) => i % 4 === 3 && alpha - cleanFrame[i] > 16).length;
+        results.push({ channel, painted, leftover });
+      }
+      return results;
+    });
+    for (const { channel, painted, leftover } of results) {
+      assert.ok(painted, `${channel} must draw at 50% pixel scale`);
+      assert.equal(leftover, 0, `${channel} must clear its previous frame at 50% pixel scale`);
+    }
+    console.log('Chromium 50% pixel scale: waveform frames clear completely');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkLayout(page) {
   const issues = await page.evaluate(() => {
     const issues = [];
@@ -1520,6 +1566,7 @@ await mkdir(screenshots, { recursive: true });
 try {
   const browser = await chromium.launch();
   try {
+    await checkZoomedMapSignals(browser);
     await checkOverviewAutoplay(browser);
     await checkTeamMorph(browser, 'chromium', { width: 1440, height: 900 });
     await checkPage(browser, 'chromium', 320, 568);

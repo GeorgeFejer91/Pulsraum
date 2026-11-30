@@ -514,6 +514,7 @@ function animateMapSignal({ wave, curve, trace, organ }, points) {
   const baseline = trace.querySelector('.signal-baseline').getPointAtLength(0).y;
   const gain = .32;
   const gutter = 2 + Math.ceil(gain * Math.max(...samples.map(p => Math.abs(baseline - p.y))));
+  let width, height;
   let stations = [];
   let visible = false;
   let frame;
@@ -531,7 +532,8 @@ function animateMapSignal({ wave, curve, trace, organ }, points) {
       // half a plot-window older. Traverse backwards in space, forwards in time.
       const newest = rightEdge + ((time % cycleMs) / cycleMs) * period;
       let index = 0;
-      ctx.clearRect(0, 0, wave.width, wave.height);
+      // The drawing transform expects CSS pixels even when zoom makes the bitmap smaller.
+      ctx.clearRect(0, 0, width, height);
       ctx.beginPath();
       for (let i = stations.length - 1; i >= 0; i--) {
         const station = stations[i];
@@ -566,8 +568,8 @@ function animateMapSignal({ wave, curve, trace, organ }, points) {
     if (!sx || !sy) return;
     const bounds = curve.getBBox();
     const left = Math.floor(bounds.x * sx) - gutter, top = Math.floor(bounds.y * sy) - gutter;
-    const width = Math.ceil((bounds.x + bounds.width) * sx) + gutter - left;
-    const height = Math.ceil((bounds.y + bounds.height) * sy) + gutter - top;
+    width = Math.ceil((bounds.x + bounds.width) * sx) + gutter - left;
+    height = Math.ceil((bounds.y + bounds.height) * sy) + gutter - top;
     stations = mapSignalStations(curve, sx, sy, left, top);
     Object.assign(wave.style, {
       left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`,
