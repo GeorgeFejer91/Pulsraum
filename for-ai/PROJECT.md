@@ -110,7 +110,7 @@ nodes in the overview and separate boxes for foundations, milestones and people.
   float. The breathing and ECG spokes each draw the same NeuroKit2 samples as
   their scrolling plot and share its playback clock. The waveforms travel from
   the lung and heart icons toward the suite along their moving spokes.
-  The breathing waveform replaces the static breathing stroke during playback.
+  Each waveform replaces its static connector during playback.
   The breathing trace sits above the ECG. The lungs expand and contract with it,
   and the heart pulses as each R peak arrives at the right edge. Each row
   shows its source and simulated rate. Reduced-motion and JavaScript-free

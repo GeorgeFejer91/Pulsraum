@@ -190,8 +190,8 @@ a:is(:hover, :focus-visible) .link-icon,
 .map-ring { color: var(--box-rule); stroke-dasharray: 4 6; }
 .map-spoke { opacity: .72; }
 .map-wave { position: absolute; z-index: -1; pointer-events: none; }
-.idea-map:has(.map-wave.signal-resp:not([hidden])) .map-spoke.signal-resp { opacity: 0; }
-.idea-map:has(.map-wave.signal-ecg:not([hidden])) .map-spoke.signal-ecg { opacity: .25; }
+.idea-map:has(.map-wave.signal-resp:not([hidden])) .map-spoke.signal-resp,
+.idea-map:has(.map-wave.signal-ecg:not([hidden])) .map-spoke.signal-ecg { opacity: 0; }
 .map-data { color: var(--validation-flow); }
 .map-creative { color: var(--validation-polar); }
 .map-source { --x: 50%; --y: 18%; --drift-period: 8s; }
