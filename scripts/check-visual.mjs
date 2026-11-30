@@ -10,7 +10,7 @@ const screenshots = process.env.PULSRAUM_VISUAL_DIR ?? '.for-ai-local/visual';
 const contentTypes = { html: 'text/html', css: 'text/css', js: 'text/javascript', webp: 'image/webp', mp4: 'video/mp4', png: 'image/png', svg: 'image/svg+xml', blend: 'application/octet-stream' };
 const server = createServer(async (request, response) => {
   const pathname = request.url === '/' ? '/index.html' : request.url;
-  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|(?:polar-stream|excite-o-meter)-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane|polar-stream-mini|breathing-benchmark)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
+  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|(?:polar-stream|excite-o-meter)-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane|polar-stream-mini|breathing-benchmark|polar-plane-logo|ec-gaming-logo)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
     response.writeHead(404).end();
     return;
   }
@@ -1885,6 +1885,18 @@ async function checkExternalLinks(browser, name) {
         parseFloat(style[`border${side}Width`]) < 1 || style[`border${side}Style`] === 'none');
     }).map(link => link.href));
     assert.deepEqual(unboxed, [], 'Every external destination needs a separate, fully bordered anchor');
+    for (const [href, logo] of [
+      ['https://ec-games.space/', 'polar-plane-logo.svg'],
+      ['https://github.com/GeorgeFejer91/ECGaming', 'ec-gaming-logo.svg'],
+    ]) {
+      const links = await page.locator(`a[href="${href}"]`).all();
+      assert.ok(links.length, `Missing link to ${href}`);
+      for (const anchor of links) {
+        const mark = anchor.locator('img.link-mark:first-child');
+        assert.equal(await mark.getAttribute('src'), `assets/illustrations/${logo}`);
+        await mark.evaluate(image => image.decode());
+      }
+    }
     const polar = page.locator('#projektverlauf').getByRole('link', { name: 'Polar Stream auf GitHub' });
     const link = await polar.boundingBox();
     const left = await polar.locator('img').boundingBox();

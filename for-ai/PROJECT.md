@@ -132,7 +132,9 @@ use their existing bordered anchors.
   citation box as the Team publications. Respyra 2.0 links to the method
   through Polar Mini’s waveform documentation.
   The gamepad topic links to the EC Gaming repository beside the Polar Plane
-  link. The Excite-O-Meter project link includes the original logo and credits
+  link. Polar Plane uses the airplane and ring from its game artwork. The EC
+  Gaming repository links use the project’s ECG pulse logo throughout the site.
+  The Excite-O-Meter project link includes the original logo and credits
   it as the foundation for Polar Stream Mini and EC Gaming that Pulsraum
   continues to build on.
   The hub shows both stacked traces. The old `#bausteine` bookmark
