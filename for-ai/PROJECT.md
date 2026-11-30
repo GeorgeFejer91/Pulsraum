@@ -156,6 +156,8 @@ use their existing bordered anchors.
   and the heart pulses as each R peak arrives at the right edge. Each row
   shows its source and simulated rate. Reduced-motion and JavaScript-free
   views show the map, organs and traces at rest.
+  Beside the breathing topic's trace, a lung pictogram sits inside a Polar H10
+  strap. Both expand and contract with the simulated breath.
   The ECG models a resting chest-strap signal at 130 Hz with variable beat
   spacing, breathing-related baseline drift and intermittent contact noise.
   Regenerate the checked-in paths with `python scripts/generate-signals.py`.
@@ -180,9 +182,8 @@ use their existing bordered anchors.
   citation in the breathing topic and phases 02 and 05, and the EC Gaming
   repository in creative biofeedback and phase 04.
   Reduced motion and JavaScript-free views show the complete still diagram.
-  In the Bluetooth ECG card the Polar H10 strap widens and its pod moves
-  forward over two seconds, then returns over two seconds. The pod tint
-  follows this breath and the lettering pulses with the ECG trace.
+  In the Bluetooth ECG card the Polar H10 strap stays still and the pod
+  lettering pulses with the ECG trace.
   The smartphone breathing diagram uses the same dot-eyed cartoon as the
   home PC scene, standing with both feet visible. The plotted breath samples
   drive the mouth opening, airflow, abdomen, phone and graph cursor together.

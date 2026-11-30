@@ -291,7 +291,7 @@
             <figure id="atemsignal" class="signal-figure signal-resp" aria-labelledby="respiration-title">
               <figcaption>
                 <h2 id="respiration-title" class="box-title" data-measure data-en="Breathing signal">Atemsignal</h2>
-                <p data-measure data-en="Tracking breathing with a smartphone">Atembewegung per Smartphone</p>
+                <p data-measure data-en="Chest and abdominal movement during breathing">Atembewegung an Brustkorb und Bauch</p>
               </figcaption>
               <div class="signal-media">
                 <a class="model-link" href="#phase-02" aria-labelledby="phase-02-from-atemsignal">
@@ -367,11 +367,20 @@
                   <span class="model-caption"><span data-measure id="phase-02-from-atemsignal" data-en="View Phase 02">Phase 02 ansehen</span><svg class="link-icon" aria-hidden="true"><use href="#link-section"/></svg></span>
                 </a>
                 <div class="signal-readout">
-                  <div class="signal-drawing" aria-hidden="true">
-                    <svg class="signal-trace" viewBox="0 0 1760 104" preserveAspectRatio="none">
-                      <path class="signal-baseline" d="M0 52H1760"/>
-                      <use href="assets/illustrations/signals.svg#respiration"/>
-                      <use href="assets/illustrations/signals.svg#respiration" x="880"/>
+                  <div class="respiration-playback">
+                    <div class="signal-drawing" aria-hidden="true">
+                      <svg class="signal-trace" viewBox="0 0 1760 104" preserveAspectRatio="none">
+                        <path class="signal-baseline" d="M0 52H1760"/>
+                        <use href="assets/illustrations/signals.svg#respiration"/>
+                        <use href="assets/illustrations/signals.svg#respiration" x="880"/>
+                      </svg>
+                    </div>
+                    <svg class="h10-respiration" viewBox="0 -120 344 258" role="img" aria-labelledby="respiration-belt-title">
+                      <title id="respiration-belt-title" data-en="The lungs and Polar H10 chest strap expand together during inhalation and contract during exhalation.">Lunge und Polar-H10-Brustgurt dehnen sich beim Einatmen gemeinsam aus und ziehen sich beim Ausatmen zusammen.</title>
+                      <svg width="344" height="140" overflow="hidden">
+                        <image class="h10-belt-frames" href="assets/illustrations/polar-h10-breathing.webp" width="344" height="6860"/>
+                      </svg>
+                      <use class="belt-lungs" href="assets/illustrations/overview-icons.svg#lungs" x="92" y="-112" width="160" height="160" fill="currentColor"/>
                     </svg>
                   </div>
                   <p class="signal-rate" data-measure data-en="Simulated · 15 breaths/min">Simuliert · 15 Atemzüge/min</p>
@@ -405,28 +414,15 @@
                   <svg class="milestone-figure h10-transfer" viewBox="0 0 320 144" role="img" aria-labelledby="ecg-h10-figure">
                     <title id="ecg-h10-figure" data-en="The Polar H10 sends an ECG and heart rate to the browser over Bluetooth. The browser draws the ECG and shows an example heart rate of 72 beats per minute.">Der Polar H10 sendet EKG und Herzfrequenz per Bluetooth an den Browser. Dieser zeichnet das EKG und zeigt als Beispiel 72 Herzschläge pro Minute.</title>
                     <defs>
-                      <clipPath id="ecg-h10-belt-frame"><rect width="344" height="140"/></clipPath>
-                      <g id="ecg-h10-belt" clip-path="url(#ecg-h10-belt-frame)">
-                        <image class="h10-belt-frames" href="assets/illustrations/polar-h10-breathing.webp" width="344" height="6860"/>
-                      </g>
-                      <clipPath id="ecg-h10-pod-contour">
-                        <path d="M109 123C110 91 133 59 168 60c32 0 119 9 143 12 35 5 60 31 64 68 4 40-19 72-55 76-19 3-144-11-164-15-32-7-50-42-47-78Z"/>
-                      </clipPath>
-                      <mask id="ecg-h10-pod-whites" maskUnits="userSpaceOnUse" x="0" y="0" width="344" height="140">
+                      <image id="ecg-h10-belt" href="assets/illustrations/polar-h10.webp" width="560" height="221"/>
+                      <mask id="ecg-h10-pod-whites" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="221">
                         <use href="#ecg-h10-belt"/>
                       </mask>
                     </defs>
                     <g class="device">
-                      <g transform="translate(0 45) scale(.355)">
+                      <g transform="translate(11 49) scale(.178)">
                         <use href="#ecg-h10-belt"/>
-                        <g mask="url(#ecg-h10-pod-whites)">
-                          <g transform="translate(32 11) scale(.5)">
-                            <g class="h10-light" clip-path="url(#ecg-h10-pod-contour)">
-                              <rect class="pod-breath signal-resp" x="107" y="58" width="272" height="162"/>
-                              <rect class="pod-beat signal-ecg" x="143" y="104" width="188" height="83"/>
-                            </g>
-                          </g>
-                        </g>
+                        <rect class="pod-beat signal-ecg" mask="url(#ecg-h10-pod-whites)" x="143" y="104" width="188" height="83"/>
                       </g>
                       <path class="detail" stroke-dasharray="2 5" d="M121 72h17m21 0h19"/>
                       <path id="ecg-bluetooth-symbol" d="m142 65 13 13-8 6V59l8 7-13 13"/>
@@ -621,28 +617,15 @@
                 <svg class="milestone-figure h10-transfer" viewBox="0 0 320 144" role="img" aria-labelledby="h10-figure">
                   <title id="h10-figure" data-en="The Polar H10 sends an ECG and heart rate to the browser over Bluetooth. The browser draws the ECG and shows an example heart rate of 72 beats per minute.">Der Polar H10 sendet EKG und Herzfrequenz per Bluetooth an den Browser. Dieser zeichnet das EKG und zeigt als Beispiel 72 Herzschläge pro Minute.</title>
                   <defs>
-                    <clipPath id="h10-belt-frame"><rect width="344" height="140"/></clipPath>
-                    <g id="h10-belt" clip-path="url(#h10-belt-frame)">
-                      <image class="h10-belt-frames" href="assets/illustrations/polar-h10-breathing.webp" width="344" height="6860"/>
-                    </g>
-                    <clipPath id="h10-pod-contour">
-                      <path d="M109 123C110 91 133 59 168 60c32 0 119 9 143 12 35 5 60 31 64 68 4 40-19 72-55 76-19 3-144-11-164-15-32-7-50-42-47-78Z"/>
-                    </clipPath>
-                    <mask id="h10-pod-whites" maskUnits="userSpaceOnUse" x="0" y="0" width="344" height="140">
+                    <image id="h10-belt" href="assets/illustrations/polar-h10.webp" width="560" height="221"/>
+                    <mask id="h10-pod-whites" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="221">
                       <use href="#h10-belt"/>
                     </mask>
                   </defs>
                   <g class="device">
-                    <g transform="translate(0 45) scale(.355)">
+                    <g transform="translate(11 49) scale(.178)">
                       <use href="#h10-belt"/>
-                      <g mask="url(#h10-pod-whites)">
-                        <g transform="translate(32 11) scale(.5)">
-                          <g class="h10-light" clip-path="url(#h10-pod-contour)">
-                            <rect class="pod-breath signal-resp" x="107" y="58" width="272" height="162"/>
-                            <rect class="pod-beat signal-ecg" x="143" y="104" width="188" height="83"/>
-                          </g>
-                        </g>
-                      </g>
+                      <rect class="pod-beat signal-ecg" mask="url(#h10-pod-whites)" x="143" y="104" width="188" height="83"/>
                     </g>
                     <path class="detail" stroke-dasharray="2 5" d="M121 72h17m21 0h19"/>
                     <path id="bluetooth-symbol" d="m142 65 13 13-8 6V59l8 7-13 13"/>

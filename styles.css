@@ -359,9 +359,8 @@ a:is(:hover, :focus-visible) .link-icon,
 .topic-hint { color: var(--muted); font-size: .875rem; }
 .hero.is-reading .topic-hint { visibility: hidden; }
 .signal-panel:has(.signal-figure[hidden]) .suite-intro { display: none; }
-.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .signal-note,
-.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) .model-link,
-.hero:not(.interactive-map) .signal-panel:target :is(.signal-note, .model-link) { display: none; }
+.interactive-map .signal-panel:not(:has(.signal-figure[hidden])) :is(.signal-note, .model-link, .h10-respiration),
+.hero:not(.interactive-map) .signal-panel:target :is(.signal-note, .model-link, .h10-respiration) { display: none; }
 .signal-note {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -525,6 +524,16 @@ a:is(:hover, :focus-visible) .link-icon,
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 .overview-details .signal-drawing { height: clamp(4.5rem, 8svh, 6.5rem); }
+.respiration-playback { display: flex; align-items: center; gap: .5rem; }
+.respiration-playback .signal-drawing { flex: 1; min-width: 0; }
+.h10-respiration {
+  width: min(37%, 8rem);
+  height: auto;
+  --belt-frame: round(nearest, calc(var(--breath-volume) * 48), 1);
+  --lung-scale: calc(.77 + .23 * var(--breath-volume));
+}
+.h10-belt-frames { transform: translateY(calc(-140px * var(--belt-frame))); }
+.belt-lungs { transform-origin: 172px 40px; transform: scale(var(--lung-scale)); }
 .signal-baseline, .signal-trace {
   fill: none;
   vector-effect: non-scaling-stroke;
@@ -1224,16 +1233,8 @@ a:is(:hover, :focus-visible) .link-icon,
 .validation-sweep { transform: translateX(calc(-160px * var(--validation-frame) / 54)); }
 .validation-phone .plot-label { fill: currentColor; font-weight: 600; }
 .validation-now { stroke: var(--muted); stroke-width: .9; opacity: .55; }
-@property --h10-pose { syntax: '<integer>'; inherits: true; initial-value: 0; }
-.h10-transfer { --h10-travel: calc((1 - cos(var(--h10-pose) * 3.75deg)) / 2); }
-.h10-belt-frames { transform: translateY(calc(-140px * var(--h10-pose))); }
-/* Follow the pod projection used by scripts/generate-belt.py. */
-.h10-light {
-  transform-origin: 240px 138px;
-  transform: translate(calc(-8px * var(--h10-travel)), calc(22px * var(--h10-travel)))
-             scale(calc(1 + .07 * var(--h10-travel)));
-}
-.h10-light rect {
+@property --breath-volume { syntax: '<number>'; inherits: false; initial-value: 0; }
+.pod-beat {
   fill: color-mix(in srgb, currentColor 76%, white);
   stroke: none;
   opacity: 0;
@@ -1283,14 +1284,11 @@ a:is(:hover, :focus-visible) .link-icon,
 .breath-key text { font-size: 12px; fill: currentColor; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero.in-view .idea-map, .hero.in-view .signal-resp .organ-motion {
+  .hero.in-view :is(.idea-map, .signal-resp .organ-motion, .h10-respiration) {
     animation: inhale-exhale 16s ease-in-out infinite;
   }
   .hero.in-view .idea-map {
-    --breath-rest: scale(.97);
-    --breath-middle: scale(.995);
-    --breath-full: scale(1.02);
-    --breath-start: scale(.9725);
+    transform: scale(calc(.97 + .05 * var(--breath-volume)));
   }
   .hero.in-view .idea-map :is(.idea-node, .map-hub) {
     animation: drift-across var(--drift-period) ease-in-out var(--drift-phase, 0s) infinite,
@@ -1302,10 +1300,7 @@ a:is(:hover, :focus-visible) .link-icon,
   .hero .signal-ecg { --signal-period: 6.666667s; }
   .hero.in-view .signal-resp .organ-motion {
     transform-origin: 50% 35%;
-    --breath-rest: scale(.83, .89);
-    --breath-middle: scale(.95, .975);
-    --breath-full: scale(1.07, 1.06);
-    --breath-start: scale(.842, .8985);
+    transform: scale(calc(.83 + .24 * var(--breath-volume)), calc(.89 + .17 * var(--breath-volume)));
   }
   .hero.in-view .signal-ecg .organ-motion {
     transform-origin: center;
@@ -1324,8 +1319,6 @@ a:is(:hover, :focus-visible) .link-icon,
   .milestone-figure.in-view .metric-values { animation: show-metrics var(--analysis-period) ease-out infinite; }
   .milestone-figure.in-view .recording-gap { animation: show-gap var(--analysis-period) ease-out infinite; }
   .validation-phone.in-view { animation: validation-breath 4.5s linear infinite; }
-  .h10-transfer.in-view { animation: expand-h10 2s steps(48) infinite alternate; }
-  .milestone-figure.in-view .pod-breath { opacity: var(--h10-travel); }
   .milestone-figure.in-view .pod-beat { animation: h10-beat 3.8s linear infinite; }
   .sleep-recording { --night-period: 3.8s; }
   .in-view .night-sweep {
@@ -1351,10 +1344,10 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 /* Match the breath extrema, holds and R peaks arriving at the right edge of the plot. */
 @keyframes inhale-exhale {
-  0%, 100% { transform: var(--breath-start); }
-  8.3%, 30.9%, 62.8%, 84.1% { transform: var(--breath-full); }
-  17%, 45.6%, 73.5%, 98.6% { transform: var(--breath-rest); }
-  22.5%, 25.5%, 36%, 40%, 50%, 56%, 91.5% { transform: var(--breath-middle); }
+  0%, 100% { --breath-volume: .05; }
+  8.3%, 30.9%, 62.8%, 84.1% { --breath-volume: 1; }
+  17%, 45.6%, 73.5%, 98.6% { --breath-volume: 0; }
+  22.5%, 25.5%, 36%, 40%, 50%, 56%, 91.5% { --breath-volume: .5; }
 }
 @keyframes beat-heart {
   0%, 1.7%, 7%, 13.7%, 19%, 24.7%, 30%, 36.1%, 41.5%, 48.8%, 54.2%,
@@ -1384,7 +1377,6 @@ a:is(:hover, :focus-visible) .link-icon,
   56%, 96% { opacity: 1; }
 }
 @keyframes validation-breath { from { --validation-frame: 0; } to { --validation-frame: 54; } }
-@keyframes expand-h10 { from { --h10-pose: 0; } to { --h10-pose: 48; } }
 /* The R peaks lie at 27.1% and 75.4% of the ECG path's drawn length. */
 @keyframes h10-beat {
   0%, 22%, 39%, 70%, 87%, 100% { opacity: 0; }
