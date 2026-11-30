@@ -205,9 +205,10 @@ and use the established miniature GitHub widget where available.
   institute wordmarks and keep them legible in both themes. Show affiliations
   without wordmarks as named links. Opening a profile enlarges its portrait and
   text, and reveals its biography, publications or projects where available.
-  Pretext measures the target text layout before the card and its visible
-  content morph into place. A wide white halo pulses around the border under a
-  mouse pointer in both themes. Click or tap the card to toggle its disclosure.
+  Pretext measures the text as the card grows and reflows. The biography
+  becomes visible as the space beneath the affiliations expands and retracts
+  with that space on collapse. A wide white halo pulses around the border
+  under a mouse pointer in both themes. Click or tap the card to toggle its disclosure.
   A continuous five-second mouse hover opens a compact card. Leaving the card
   before then cancels the delay. Keyboard focus outlines the whole card, and
   links remain independent. A text-only Profile control stays visible without

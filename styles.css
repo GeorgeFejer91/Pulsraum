@@ -544,19 +544,25 @@ a:is(:hover, :focus-visible) .link-icon,
   --portrait-size: clamp(2.75rem, 20cqi, 4rem);
   --name-size: 1.125rem;
   --description-size: .9375rem;
+  --profile-gap: .625rem;
   --wordmark-size: 2.5rem;
   grid-template-rows: repeat(4, auto) 1fr;
   align-content: start;
-  gap: .625rem;
+  gap: var(--profile-gap);
   container-type: inline-size;
 }
 .team-row:has(.person-details[open]) { align-items: start; }
 @media (min-width: 681px) {
+  .team-row {
+    grid-template-columns: minmax(0, var(--first-profile, 2.5fr)) minmax(0, var(--second-profile, 2.5fr));
+  }
   .team-row:has(> .person:first-child .person-details[open]) {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    --first-profile: 3fr;
+    --second-profile: 2fr;
   }
   .team-row:has(> .person:last-child .person-details[open]) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    --first-profile: 2fr;
+    --second-profile: 3fr;
   }
 }
 .person:has(.person-details[open]) {
@@ -569,7 +575,11 @@ a:is(:hover, :focus-visible) .link-icon,
 [data-profile-cards] .person {
   position: relative;
   grid-template-rows: repeat(4, auto);
+  row-gap: 0;
   cursor: pointer;
+}
+[data-profile-cards] .person > :not(:first-child, .person-details) {
+  margin-block-start: var(--profile-gap);
 }
 [data-profile-cards] .person:has(summary:focus-visible) {
   outline: 3px solid var(--focus);
@@ -596,42 +606,6 @@ a:is(:hover, :focus-visible) .link-icon,
       0 0 32px 12px rgb(255 255 255 / .98),
       0 5px 33px 14px rgb(25 30 27 / .28);
   }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root:active-view-transition-type(team-profile) { view-transition-name: none; }
-  :root:active-view-transition-type(team-profile) .team-row > .person {
-    view-transition-name: match-element;
-    view-transition-class: profile-box;
-  }
-  :root:active-view-transition-type(team-profile) :is(.person-heading > *, .person-description,
-    .profile-links, .affiliations, .site-footer) {
-    view-transition-name: match-element;
-    view-transition-class: profile-content;
-  }
-  :root:active-view-transition-type(team-profile) .person-extra { view-transition-name: match-element; }
-  :root:active-view-transition-type(team-profile) .site-header nav {
-    view-transition-name: profile-navigation;
-    view-transition-class: profile-content;
-  }
-  :root:active-view-transition-type(team-profile)::view-transition-group(*),
-  :root:active-view-transition-type(team-profile)::view-transition-old(*),
-  :root:active-view-transition-type(team-profile)::view-transition-new(*) {
-    animation-duration: var(--morph-duration);
-    animation-timing-function: var(--morph-easing);
-  }
-  :root:active-view-transition-type(team-profile)::view-transition-group(profile-navigation) { z-index: 1; }
-  /* Keep one continuous surface and one image per matched item. */
-  ::view-transition-old(.profile-box), ::view-transition-old(.profile-content) {
-    visibility: hidden;
-    animation: none;
-  }
-  ::view-transition-new(.profile-box), ::view-transition-new(.profile-content) {
-    height: 100%;
-    object-fit: contain;
-    mix-blend-mode: normal;
-    animation: none;
-  }
-  ::view-transition-new(.profile-box) { object-fit: fill; }
 }
 .person-heading {
   display: grid;
@@ -750,11 +724,6 @@ a:is(:hover, :focus-visible) .link-icon,
   outline-offset: 4px;
 }
 /* Keep the native keyboard disclosure when the card itself is the pointer target. */
-[data-profile-cards] .person-details:not([open]) {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
 [data-profile-cards] .person-details summary {
   position: absolute;
   inset: 0 auto auto 0;
@@ -776,6 +745,34 @@ a:is(:hover, :focus-visible) .link-icon,
 }
 .person-details:not([open]) .person-extra { display: none; }
 .person-extra > p { max-width: min(100%, 48ch); }
+
+[data-profile-cards] .person-extra {
+  padding-block-start: calc(var(--box-gap) + var(--profile-gap));
+}
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-profile-cards] .person-details:not([open]) .person-extra { display: grid; }
+    [data-profile-cards] .person-details::details-content {
+      interpolate-size: allow-keywords;
+      content-visibility: visible;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--morph-duration) var(--morph-easing);
+    }
+    [data-profile-cards] .person-details[open]::details-content { block-size: auto; }
+    [data-profile-cards] .person-heading { transition: grid-template-columns var(--morph-duration) var(--morph-easing); }
+    [data-profile-cards] .person-heading .portrait { transition: width var(--morph-duration) var(--morph-easing); }
+    [data-profile-cards] .person :is(.box-title, .person-role, .person-description) {
+      transition: font-size var(--morph-duration) var(--morph-easing);
+    }
+    [data-profile-cards] .affiliation-logos img { transition: height var(--morph-duration) var(--morph-easing); }
+    @media (min-width: 681px) {
+      [data-profile-cards] .team-row {
+        transition: grid-template-columns var(--morph-duration) var(--morph-easing);
+      }
+    }
+  }
+}
 
 :is(.person-publications, .person-projects) {
   display: grid;

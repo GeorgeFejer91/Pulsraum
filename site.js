@@ -147,34 +147,21 @@ const morphTiming = {
   easing: motionStyle.getPropertyValue('--morph-easing').trim(),
 };
 const team = document.querySelector('#team');
-const canMorphProfiles = typeof document.startViewTransition === 'function' &&
-  CSS.supports('selector(:active-view-transition-type(team-profile))') &&
-  CSS.supports('view-transition-name: match-element') && CSS.supports('view-transition-class: profile-content');
-let profileMorph;
 let profileHoverTimer;
 
 function changeProfile(disclosure, close = false) {
   clearTimeout(profileHoverTimer);
-  const update = () => {
-    disclosure.open = !close && !disclosure.open;
-    if (close) disclosure.querySelector('summary').focus();
-    measure();
-  };
-  if (reducedMotion.matches || !canMorphProfiles) {
-    update();
-    return;
-  }
-  const transition = document.startViewTransition({ update, types: ['team-profile'] });
-  profileMorph = transition;
-  // A fresh interaction or viewport change can skip the snapshots.
-  transition.ready.catch(() => {});
-  transition.finished.then(() => {
-    if (profileMorph === transition) profileMorph = undefined;
-  });
+  const previous = team.querySelector('.person-details[open]');
+  disclosure.open = !close && !disclosure.open;
+  if (previous && !previous.open) previous.querySelector('.person-extra').inert = true;
+  if (disclosure.open) disclosure.querySelector('.person-extra').inert = false;
+  if (close) disclosure.querySelector('summary').focus({ preventScroll: true });
+  measure();
 }
 
 for (const profile of team.querySelectorAll('.person')) {
   const disclosure = profile.querySelector('.person-details');
+  disclosure.querySelector('.person-extra').inert = !disclosure.open;
   profile.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'mouse' || disclosure.open) return;
     profileHoverTimer = setTimeout(() => {
@@ -365,7 +352,6 @@ reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) {
     titleMorph?.cancel();
     detailReveal?.cancel();
-    profileMorph?.skipTransition();
   }
   scheduleNextTopic();
 });

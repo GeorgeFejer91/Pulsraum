@@ -917,11 +917,13 @@ async function checkTeamHover(browser) {
   }
 }
 async function checkTeamMorph(browser, name, viewport, phone = false) {
-  const page = await browser.newPage({ viewport, hasTouch: phone, isMobile: phone, reducedMotion: 'no-preference' });
+  const page = await browser.newPage({
+    viewport, hasTouch: phone, isMobile: phone, colorScheme: phone ? 'dark' : 'light', reducedMotion: 'no-preference',
+  });
   try {
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.locator('html[data-text-measurement="ready"]').waitFor({ state: 'attached' });
-    const card = page.locator('#team .person').first();
+    const card = page.locator('#team .person[aria-labelledby="alex-cuthbertson"]');
     const summary = card.locator('summary');
     await card.scrollIntoViewIfNeeded();
     if (!phone) {
@@ -960,60 +962,85 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
       await page.locator('.overview-details button.close-topic').press('Enter');
     }
 
-    const before = await card.boundingBox();
-    if (phone) await card.locator('.portrait').tap();
-    else await summary.press('Enter');
-    await page.waitForFunction(() => document.getAnimations().some(animation =>
-      animation.effect.pseudoElement?.startsWith('::view-transition-group(')));
-    const after = await card.boundingBox();
-    const frames = await page.evaluate(async ({ before, after }) => {
-      const animations = document.getAnimations().filter(animation =>
-        animation.effect.pseudoElement?.startsWith('::view-transition-'));
-      const sameSize = (frame, box) => ['width', 'height'].every(key =>
-        Math.abs(parseFloat(frame[key]) - box[key]) < 1);
-      const morph = animations.find(animation => {
-        const keyframes = animation.effect.getKeyframes();
-        return sameSize(keyframes[0], before) && sameSize(keyframes.at(-1), after);
-      });
-      if (!morph) throw Error('The same card must morph from its compact size to its expanded size');
-      for (const animation of animations) animation.pause();
-      await Promise.all(animations.map(animation => animation.ready));
-      const duration = morph.effect.getTiming().duration;
-      if (duration !== 620 || animations.some(animation => animation.effect.getTiming().duration !== duration)) {
-        throw Error('All parts of the profile morph need the shared duration');
+    const disclosure = card.locator('.person-details');
+    const timing = await disclosure.evaluate(element => {
+      const reveal = getComputedStyle(element, '::details-content');
+      return [reveal.transitionProperty, reveal.transitionDuration, reveal.transitionTimingFunction, reveal.overflow];
+    });
+    assert.deepEqual(timing, ['block-size', '0.62s', 'linear', 'clip']);
+    // Slow the shared clock so the screenshots capture the live transition.
+    await page.addStyleTag({ content: ':root { --morph-ms: 2000; }' });
+    const positionCard = () => card.evaluate(element => window.scrollBy({
+      top: element.getBoundingClientRect().top - 32, behavior: 'instant',
+    }));
+    const toggle = () => phone ? card.locator('.portrait').tap() : summary.press('Enter');
+    const profile = await card.elementHandle();
+    const width = () => card.evaluate(element => element.getBoundingClientRect().width);
+    const frames = async opening => {
+      const results = [];
+      for (const progress of [.25, .5, .75]) {
+        const frame = await page.waitForFunction(({ profile, progress, opening }) => {
+          const disclosure = profile.querySelector('.person-details');
+          const extra = disclosure.querySelector('.person-extra');
+          const visibleHeight = parseFloat(getComputedStyle(disclosure, '::details-content').blockSize);
+          const fraction = visibleHeight / extra.offsetHeight;
+          if (Math.abs((opening ? fraction : 1 - fraction) - progress) > .08) return false;
+          const card = profile.getBoundingClientRect();
+          const biography = disclosure.getBoundingClientRect();
+          const affiliations = profile.querySelector('.affiliations').getBoundingClientRect();
+          const nextRow = profile.parentElement.nextElementSibling.getBoundingClientRect();
+          return {
+            width: card.width,
+            height: biography.height,
+            contained: biography.left >= card.left && biography.right <= card.right &&
+              biography.top >= affiliations.bottom - 1 && biography.bottom <= card.bottom &&
+              card.bottom <= nextRow.top,
+          };
+        }, { profile, progress, opening });
+        results.push(await frame.jsonValue());
+        if (progress === .5) {
+          await page.screenshot({ path: `${screenshots}/${name}-team-morph${opening ? '' : '-close'}.png` });
+        }
       }
-      const pseudo = morph.effect.pseudoElement.replace('match-element',
-        morph.animationName.slice('-ua-view-transition-group-anim-'.length));
-      return [.25, .75, .5].map(progress => {
-        for (const animation of animations) animation.currentTime = duration * progress;
-        const painted = getComputedStyle(document.documentElement, pseudo);
-        return { progress, width: parseFloat(painted.width), height: parseFloat(painted.height) };
-      });
-    }, { before, after });
-    assert.ok(after.height > before.height && (phone || after.width > before.width));
-    for (const frame of frames) {
-      for (const key of ['width', 'height']) {
-        const expected = before[key] + (after[key] - before[key]) * frame.progress;
-        assert.ok(Math.abs(frame[key] - expected) < 1, `The card's ${key} must change at a constant rate`);
-      }
+      await page.waitForFunction(({ profile, opening }) => {
+        const disclosure = profile.querySelector('.person-details');
+        const visible = parseFloat(getComputedStyle(disclosure, '::details-content').blockSize);
+        return opening ? Math.abs(visible - disclosure.querySelector('.person-extra').offsetHeight) < 1 : visible === 0;
+      }, { profile, opening });
+      return results;
+    };
+    await positionCard();
+    const compactWidth = await width();
+    await toggle();
+    const opening = await frames(true);
+    const expandedWidth = await width();
+    assert.ok(phone || expandedWidth > compactWidth, 'The profile widens on desktop');
+    await positionCard();
+    await toggle();
+    const closing = await frames(false);
+    assert.ok(opening[0].height < opening[1].height && opening[1].height < opening[2].height &&
+      closing[0].height > closing[1].height && closing[1].height > closing[2].height,
+    'The biography unfolds and retracts with the card');
+    for (const frame of [...opening, ...closing]) {
+      assert.ok(frame.contained, 'The biography stays below the affiliations and inside its card');
+      assert.ok(phone || (frame.width > compactWidth && frame.width < expandedWidth),
+        'The card changes width throughout the reveal');
     }
-    await page.screenshot({ path: `${screenshots}/${name}-team-morph.png` });
-    await page.evaluate(() => document.getAnimations().filter(animation =>
-      animation.effect.pseudoElement?.startsWith('::view-transition-')).forEach(animation => animation.finish()));
-    const transition = page.locator('html:active-view-transition');
-    await transition.waitFor({ state: 'detached' });
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches &&
       getComputedStyle(document.documentElement).scrollBehavior === 'auto');
-    if (phone) await card.locator('.portrait').tap();
+    await toggle();
+    if (phone) await toggle();
     else {
       await summary.press('Escape');
       assert.ok(await summary.evaluate(control => control === document.activeElement));
     }
     assert.equal(await card.locator('.person-details').getAttribute('open'), null);
     assert.ok(await card.locator('.person-extra').isHidden());
-    assert.equal(await transition.count(), 0, 'Reduced motion must apply the profile state immediately');
+    assert.equal(await disclosure.evaluate(element =>
+      getComputedStyle(element, '::details-content').transitionDuration), '0s',
+    'Reduced motion must apply the profile state immediately');
     console.log(`${name} ${viewport.width}px team morph: passed`);
   } finally {
     await page.close();
