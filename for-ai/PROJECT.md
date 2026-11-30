@@ -35,7 +35,7 @@ Current website update:
   The rendered suite checks placement, selected states, labels, keyboard and
   touch operation, reflow, and persistence across reloads.
 - [x] Combine the overview and foundations into Grundlagen. The heart, lung
-  and gamepad topics show the Polar Stream browser prototype and repository,
+  and gamepad topics show Polar Stream Mini’s quick start and signal reference,
   Lyn Phan’s smartphone breathing repository and the SleepAp publication, and
   EC Gaming respectively. The breathing topic describes the planned comparison
   with simultaneous spirometer measurements of airflow and breath volume.
@@ -114,8 +114,8 @@ and use the established miniature GitHub widget where available.
   gauge and the plane's altitude. It links to EC Games and shows a still
   flight when motion is reduced or JavaScript is unavailable.
   The heart and lungs animate inside their nodes. Each reveals its own trace.
-  The heart topic links to the Polar Stream prototype and repository, using the
-  original app logo. The lung topic links to Lyn Phan’s smartphone
+  The heart topic shows one link to Polar Stream Mini’s quick start and signal
+  reference, using the Mini app logo. The lung topic links to Lyn Phan’s smartphone
   accelerometer project before the SleepAp citation, which uses the same
   citation box as the Team publications. Respyra 2.0 links to the method
   through Polar Mini’s waveform documentation.

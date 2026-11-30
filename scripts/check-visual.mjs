@@ -10,7 +10,7 @@ const screenshots = process.env.PULSRAUM_VISUAL_DIR ?? '.for-ai-local/visual';
 const contentTypes = { html: 'text/html', css: 'text/css', js: 'text/javascript', webp: 'image/webp', mp4: 'video/mp4', png: 'image/png', svg: 'image/svg+xml', blend: 'application/octet-stream' };
 const server = createServer(async (request, response) => {
   const pathname = request.url === '/' ? '/index.html' : request.url;
-  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|polar-stream-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
+  if (!/^\/(?:index\.html|styles\.css|site\.js|theme\.js|assets\/pretext\/[\w/-]+\.js|assets\/models\/polar-h10-worn\.blend|assets\/illustrations\/(?:polar-h10(?:-breathing)?\.webp|polar-h10-worn\.mp4|polar-stream-logo\.png|vernier-go-direct-spirometer\.svg|breathing-validation\.webp|(?:signals|overview-icons|polar-plane|polar-stream-mini)\.svg)|assets\/team\/[\w-]+\.(?:webp|png|svg))$/.test(pathname)) {
     response.writeHead(404).end();
     return;
   }
@@ -632,12 +632,11 @@ async function overviewPosition(page) {
 }
 
 const foundationLinks = {
-  herzsignal: 'https://github.com/GeorgeFejer91/Polar-Stream',
+  herzsignal: 'https://georgefejer91.github.io/polar-stream-mini/',
   atemsignal: 'https://doi.org/10.1109/JBHI.2014.2307913',
   'kreatives-biofeedback': 'https://github.com/GeorgeFejer91/ECGaming',
 };
 const primaryFoundationLinks = {
-  herzsignal: 'https://georgefejer91.github.io/Polar-Stream/',
   atemsignal: 'https://github.com/lynphan/Mobile-Phone-Breathing-Detection',
 };
 
@@ -647,6 +646,13 @@ async function checkFoundationLinks(details, topic) {
   assert.deepEqual(visible.filter(href => topicLinks.includes(href)),
     [primaryFoundationLinks[topic], foundationLinks[topic]].filter(Boolean),
     'Show the links in order in their matching topic');
+  if (topic === 'herzsignal') {
+    const ecg = details.locator('#herzsignal');
+    const mini = ecg.getByRole('link', { name: 'Polar Stream Mini', exact: true });
+    assert.equal(await ecg.getByRole('link').count(), 1, 'The ECG topic must show one link');
+    assert.ok(await mini.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
+      'The Polar Stream Mini logo must load inside the link');
+  }
 }
 
 async function checkTopicFit(details) {
@@ -908,9 +914,7 @@ async function checkTeamMorph(browser, name, viewport, phone = false) {
     await card.scrollIntoViewIfNeeded();
     if (!phone) {
       await page.locator('.idea-map button.signal-ecg').press('Enter');
-      const polar = page.locator('#herzsignal').getByRole('link', { name: 'Polar Stream auf GitHub', exact: true });
-      assert.ok(await polar.locator('img').evaluate(image => image.complete && image.naturalWidth > 0),
-        'The Polar Stream logo must load inside the link');
+      const polar = page.locator('#herzsignal').getByRole('link', { name: 'Polar Stream Mini', exact: true });
       for (const [box, label, theme] of [[polar, 'polar-stream', 'light'], [card, 'team', 'light'], [card, 'team-dark', 'dark']]) {
         await page.emulateMedia({ colorScheme: theme });
         await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: 'attached' });
