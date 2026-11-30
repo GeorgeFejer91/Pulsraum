@@ -608,6 +608,15 @@ async function checkLayout(page) {
 async function checkNavigation(page, phone) {
   const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' });
   const initial = await navigation.boundingBox();
+  const affiliation = page.locator('.site-header .sidebar-affiliation');
+  const logo = await affiliation.boundingBox();
+  if (phone) assert.equal(logo, null, 'The affiliation belongs in the desktop sidebar');
+  else {
+    assert.ok(logo && logo.y >= initial.y + initial.height && logo.y + logo.height <= page.viewportSize().height,
+      'The MPI link must be visible below the desktop menu');
+    assert.equal(await affiliation.getByRole('img', { name: 'Max-Planck-Institut für Bildungsforschung' }).getAttribute('src'),
+      'assets/team/mpib-de.svg');
+  }
   const timeline = navigation.getByRole('link', { name: 'Projektverlauf' });
   if (phone) await timeline.tap();
   else await timeline.press('Enter');
@@ -625,6 +634,7 @@ async function checkNavigation(page, phone) {
   const pinned = await navigation.boundingBox();
   assert.ok(Math.abs(pinned.y - initial.y) < 2, 'The main menu must stay in place when the page scrolls');
   if (!phone) {
+    assert.deepEqual(await affiliation.boundingBox(), logo, 'The MPI link must stay in place when scrolling');
     const content = await page.getByRole('main').boundingBox();
     assert.ok(pinned.x + pinned.width <= content.x, 'The desktop menu must sit to the left of the content');
   } else {
@@ -1764,6 +1774,11 @@ async function checkPage(browser, name, width, height, mode = 'default') {
       assert.match(await page.title(), /Open biosensing/i);
       assert.deepEqual(await sections.allTextContents(), ['Pulsraum', 'Project timeline', 'Team']);
       const englishMenu = page.getByRole('navigation', { name: 'Main navigation' });
+      if (!phone) {
+        const affiliate = page.locator('.site-header').getByRole('link', { name: 'Max Planck Institute for Human Development' });
+        assert.equal(await affiliate.getAttribute('href'), 'https://www.mpib-berlin.mpg.de/en');
+        assert.equal(await affiliate.locator('img').getAttribute('src'), 'assets/team/mpib-en.svg');
+      }
       assert.deepEqual(await englishMenu.getByRole('link').allTextContents(), ['Foundations', 'Project timeline', 'Team']);
       const german = englishMenu.getByRole('switch', { name: 'Website in English', checked: true });
       assert.ok(await german.isVisible(), 'The switch must show English as selected');

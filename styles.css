@@ -173,12 +173,12 @@ a:is(:hover, :focus-visible) .link-icon,
   .inline-link > :first-child { grid-area: 1 / 1; justify-self: end; }
   .inline-link > :last-child { grid-area: 1 / 2; justify-self: start; }
 }
-:is(.inline-link, .profile-links a, .affiliation-logos a) {
+:is(.inline-link, .profile-links a, .affiliation-logos a, .sidebar-affiliation) {
   border: 1px solid var(--box-rule);
   background: var(--paper);
   color: var(--ink);
 }
-:is(.inline-link, .profile-links a, .affiliation-logos a):is(:hover, :focus-visible) {
+:is(.inline-link, .profile-links a, .affiliation-logos a, .sidebar-affiliation):is(:hover, :focus-visible) {
   border-color: var(--focus);
   background: var(--tint);
 }
@@ -723,7 +723,7 @@ a:is(:hover, :focus-visible) .link-icon,
   object-fit: contain;
 }
 .affiliation-logos .inline-link { margin: 0; }
-:root[data-theme="dark"] .affiliation-logos img {
+:root[data-theme="dark"] :is(.affiliation-logos, .sidebar-affiliation) img {
   filter: brightness(0) invert(1);
 }
 
@@ -993,12 +993,15 @@ a:is(:hover, :focus-visible) .link-icon,
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+.sidebar-affiliation { display: none; }
 @media (min-width: 52rem) and (pointer: fine) {
   body {
     display: grid;
     grid-template-columns: clamp(11.5rem, 16vw, 14.5rem) minmax(0, 1fr);
   }
   .site-header {
+    display: flex;
+    flex-direction: column;
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
@@ -1013,13 +1016,20 @@ a:is(:hover, :focus-visible) .link-icon,
   }
   .site-header nav {
     display: grid;
-    margin-block-start: .75rem;
+    margin-block: .75rem;
     padding-block-start: .5rem;
     border-block-start: 1px solid var(--rule);
   }
   .site-header nav a { padding-inline: 8px; }
   .site-header nav a:hover { background: var(--tint); }
   .menu-switches { margin-block-start: .5rem; }
+  .sidebar-affiliation {
+    display: grid;
+    place-items: center;
+    margin-block-start: auto;
+    padding: .5rem;
+  }
+  .sidebar-affiliation img { display: block; width: 100%; height: auto; }
 }
 
 @media (width < 52rem), (pointer: coarse), (pointer: none) {
